@@ -1,5 +1,9 @@
 # История последних изменений HealthDiary Constructor
 
+## Документация: система спецификаций (2026-12-13)
+
+Внедрён каркас spec-driven разработки по концепции `docs/operations/operating-concept-v1.0.md`: корневой `AGENTS.md` (маршрутизатор + уровни A/B/C), навигация `docs/index.md`, паспорта 4 компонентов (`docs/architecture/components/`), доменные спецификации (`docs/domain/`), реестры (`docs/registries/`), `docs/operations/verification.md` и инструкция владельца `docs/operations/owner-guide.md`, вложенные `AGENTS.md` в каждом компоненте. Код продукта не менялся.
+
 ## Репозиторий: перенос и чистка архива (2026-12-13)
 
 Рабочее пространство перенесено из `Programming HealthDiary` в отдельный репозиторий `HealthDiary` (GitHub: приватный `muxin05-cyber/PlatformHealthDiary`, ветка `main`). Код (`HealthDiary_Constructor`, `backend-platform`, `mobile-platform`, `db`, `tools`) не менялся. Удалён архив, не относящийся к коду: скриншоты аудитов `docs/audit-*` и `docs/perf-shots`, разовые «разборы» и стратегические/дипломные материалы в корне и `docs/`. Старое пространство `Programming HealthDiary` сохранено как бэкап.
