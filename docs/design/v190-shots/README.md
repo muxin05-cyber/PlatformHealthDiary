@@ -11,7 +11,7 @@ Backend 8080 и статика 8765 должны быть запущены, де
 ## Запуск
 
 ```powershell
-node docs/design/v190-shots/check-v190.mjs "C:\Program Files\Google\Chrome\Application\chrome.exe" "C:\Users\Паша\Documents\Programming HealthDiary\docs\design\v190-shots"
+node docs/design/v190-shots/check-v190.mjs "C:\Program Files\Google\Chrome\Application\chrome.exe" "C:\Users\Паша\Documents\HealthDiary\docs\design\v190-shots"
 ```
 
 Скрипт без зависимостей: Chrome DevTools Protocol через встроенный WebSocket Node 22+.

@@ -9,7 +9,7 @@ from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-OUT = r"C:\Users\Паша\Documents\Programming HealthDiary\docs\Подсчёт_баллов_и_настройки_вариантов.docx"
+OUT = r"C:\Users\Паша\Documents\HealthDiary\docs\Подсчёт_баллов_и_настройки_вариантов.docx"
 
 INK = RGBColor(0x2E, 0x3A, 0x33)
 ACCENT = RGBColor(0x4F, 0x6F, 0x5A)

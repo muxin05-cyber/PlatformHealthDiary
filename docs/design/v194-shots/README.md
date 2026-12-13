@@ -11,7 +11,7 @@
 ## Запуск
 
 ```powershell
-node docs/design/v194-shots/check-v194.mjs "C:\Program Files\Google\Chrome\Application\chrome.exe" "C:\Users\Паша\Documents\Programming HealthDiary\docs\design\v194-shots"
+node docs/design/v194-shots/check-v194.mjs "C:\Program Files\Google\Chrome\Application\chrome.exe" "C:\Users\Паша\Documents\HealthDiary\docs\design\v194-shots"
 ```
 
 Скрипт без зависимостей: Chrome DevTools Protocol через встроенный WebSocket

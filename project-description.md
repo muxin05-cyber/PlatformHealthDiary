@@ -4,6 +4,8 @@
 > проекта, его архитектуры, документации и текущей организации рабочего пространства.
 > Фиксирует факты на момент осмотра, а не обещания.
 
+> **Обновление 2026-12-13:** проект перенесён в репозиторий `HealthDiary` (GitHub `muxin05-cyber/PlatformHealthDiary`); архив удалён. Разделы 5–6 отражают состояние после чистки; разделы 7–10 описывают состояние и критерии до переноса.
+
 ---
 
 ## Оглавление
@@ -81,7 +83,7 @@
   JSON-строка в ключе `healthdiary_surveys_v3`. Экспорт формируется в момент нажатия «Экспорт JSON».
 - **Движок подсчёта:** `js/scoring-engine.js` экспортирует `window.HealthDiaryScoringEngine`,
   покрыт 42 самотестами, прогоняется в `node:vm` скриптом `tools/check-scoring.mjs`.
-- **Источник правды по компоненту:** `CONTEXT.md` (~297 КБ), читается по заголовкам, целиком — нет.
+- **Источник правды по компоненту:** `CONTEXT.md` (~400 КБ), читается по заголовкам, целиком — нет.
 
 ### 3.2 `backend-platform/` — серверная часть
 
@@ -178,7 +180,7 @@
 
 | Документ | Компонент | Размер | Роль |
 |---|---|---|---|
-| `HealthDiary_Constructor/CONTEXT.md` | веб-конструктор | ~297 КБ | главный источник правды (читается по заголовкам) |
+| `HealthDiary_Constructor/CONTEXT.md` | веб-конструктор | ~400 КБ | главный источник правды (читается по заголовкам) |
 | `HealthDiary_Constructor/CHANGELOG.md` | весь продукт (хронология) | ~3000+ строк | история изменений v122 → v298 |
 | `HealthDiary_Constructor/README.md` | веб-конструктор | небольшой | входная точка |
 | `backend-platform/README.md` | сервер | большой | стек, окружение, запуск, безопасность, API |
@@ -195,28 +197,17 @@
 ### 5.3 Cross-cutting планы и решения в `docs/`
 
 `backend-api-plan.md`, `backend-refactor-plan.md`, `precloud-readiness.md`, `deployment.md`,
-`deployment-beginner.md`, `monetization-strategy.md`, `vologda-go-to-market.md`,
-`doctor-cabinet-concept.md`, `testing-guide.md`, `testing-guide-short.md`, `perf-study.md`,
-`analytics-dynamics-and-ai.md`, `rag-agent-design.md`, `rag-admin-design.md`,
-`rag-transfer-status.md`.
+`deployment-beginner.md`, `doctor-cabinet-concept.md`, `testing-guide.md`,
+`testing-guide-short.md`, `analytics-dynamics-and-ai.md`, `rag-agent-design.md`,
+`rag-admin-design.md`, `rag-transfer-status.md`.
 
 ### 5.4 Аудиты
 
-- Одиночные: `audit-2026-10-24.md`, `code-review-2026-10-25.md`, `system-review-2026-10-25.md`.
-- Пакетный аудит: `audit-2026-11-14/` (13 файлов: `01_INVENTORY` … `12_PENTEST`, `SUMMARY`,
-  `DEFECTS`, `START_HERE`, `AUDIT_PLAN`, `TEMPLATES`).
-- Тематические: `audit-adaptive-ui/`, `audit-canvas-arrows(-before/-after)/`,
-  `audit-delete-survey/`, `audit-import-autolayout/`, `audit-likert-options/`,
-  `audit-likert-typing/`, `audit-schedule/`, `audit-timeline/`, `audit-ux-fixes(-before)/`.
-- Версионные снимки: `audit-v285/` … `audit-v298/` (14 каталогов).
-- Дизайн-снимки: `design/v188-shots/` … `design/v200-shots/`, `design/v201-rag-audit.md`.
+Архивные аудиты, скриншоты багов и разовые «разборы» удалены при миграции (2026-12-13) — см. `CHANGELOG.md`. Из снимков остался только `docs/design/` (дизайн-справка конструктора и мобильного).
 
 ### 5.5 Документы «верхнего уровня» в корне
 
-`PLAN_kommercializaciya_HealthDiary.md`, `ISSLEDOVANIE_otrasli_i_plan_HealthDiary.md`,
-`HealthDiary_POLNYJ_razbor.md`, `HealthDiary_DB_Analysis_v136.md`,
-`HealthDiary_DB_Current_State_Handoff.md`, `Отчет_методология_агентной_разработки.md` (+ `.docx`),
-`Защита_авторских_прав_HealthDiary.docx/.pdf`, C4-диаграммы (PNG), примеры опросников (JSON).
+Осталась живая справка по схеме БД `HealthDiary_DB_Current_State_Handoff.md` (на неё опирается `db/README.md`). Остальное (разборы, стратегии, дипломные материалы, C4-диаграммы, примеры опросников) удалено при миграции.
 
 ---
 
@@ -229,7 +220,7 @@
   переопределения.
 - **Обязательная проверка после правок:** `tools/verify.ps1` (или `node tools/check-project.mjs`).
 - **Дисциплина сессии:** одна задача — одна сессия; по завершении — проверка, `git commit`,
-  обновить `CONTEXT.md` (раздел 9 «История изменений», раздел 10 при изменении техдолга) и
+  обновить `CONTEXT.md` (раздел 9 «История актуальных изменений», раздел 12 при изменении техдолга) и
   `CHANGELOG.md`.
 - **Запрещено без явной просьбы:** фреймворк/сборщик/TypeScript/backend/БД/серверная авторизация;
   удаление исторических переопределений и «неиспользуемых» скриптов; изменение формата
@@ -237,7 +228,7 @@
 - **Экономия контекста:** не читать модули целиком, сначала `grep`, потом точечный `read`;
   минимальный дифф; сложнее двух правок — сначала план.
 
-### 6.2 Методология владельца (из `Отчет_методология_агентной_разработки.md`)
+### 6.2 Методология владельца
 
 Владелец — аудитор ИС, не программист. Работает по петле из пяти шагов:
 
@@ -291,7 +282,7 @@
   (корень, `docs/`, компоненты); связи между ними держатся на памяти человека/агента.
 - **Устаревшие спецификации копятся без статуса.** Нет маркировки «актуально / устарело / архив»
   и процесса вывода документа из эксплуатации.
-- **`CONTEXT.md` слишком велик (~297 КБ).** Агент читает только заголовки и точечно ищет —
+- **`CONTEXT.md` слишком велик (~400 КБ).** Агент читает только заголовки и точечно ищет —
   это и есть «токены на ориентирование», которые растут с каждым изменением.
 - **Аудиты плодят снимки без реестра.** Каждый аудит добавляет каталог `docs/audit-*` и часто
   разовый скрипт в `tools/`, но результаты не сводятся в единый список дефектов.

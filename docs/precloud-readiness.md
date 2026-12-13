@@ -591,7 +591,7 @@ SPA, и её зелёный статус используется как «ср�
       `Execution failed for task ':app:testDebugUnitTest' > Process 'Gradle Test Executor 1'
       finished with non-zero exit value 1`, каталог `app/build/test-results/testDebugUnitTest`
       остаётся **пустым** — ни одного XML-отчёта. Причина та же, что у backend: тестовый воркер
-      Gradle не поднимается при пути с кириллицей (`…\Documents\Programming HealthDiary`), здесь
+      Gradle не поднимается при пути с кириллицей (`…\Documents\HealthDiary`), здесь
       ещё и на Gradle 9.4.1. Цифра 165/165 из `CHANGELOG.md` v177 **на этой машине не
       воспроизводится**; считать её подтверждённой нельзя. Действие: обойти так же, как в backend
       (`JavaExec` + `junit-platform-console-standalone` или собственный `Test`-таск вне воркера) —

@@ -1,5 +1,9 @@
 # История последних изменений HealthDiary Constructor
 
+## Репозиторий: перенос и чистка архива (2026-12-13)
+
+Рабочее пространство перенесено из `Programming HealthDiary` в отдельный репозиторий `HealthDiary` (GitHub: приватный `muxin05-cyber/PlatformHealthDiary`, ветка `main`). Код (`HealthDiary_Constructor`, `backend-platform`, `mobile-platform`, `db`, `tools`) не менялся. Удалён архив, не относящийся к коду: скриншоты аудитов `docs/audit-*` и `docs/perf-shots`, разовые «разборы» и стратегические/дипломные материалы в корне и `docs/`. Старое пространство `Programming HealthDiary` сохранено как бэкап.
+
 ## v298 — одна кнопка ИИ на основной странице пациента, новое окно анализа (данные / картина / факты / гипотезы / литература), лендинг без дубля картинки
 
 Статика (`HealthDiary_Constructor`). Backend и mobile не менялись (новые поля ответа `dataSufficiency`, `overview`, `facts`, `hypotheses`, `sources` сервер добавит в `POST /api/analytics/patients/{id}/ai-analysis` параллельной backend-сессией), JSON-экспорт не менялся, файлы снимков не удалялись.

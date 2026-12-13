@@ -237,12 +237,12 @@ HealthDiary состоит из трёх частей:
 ### 1.1. Самый простой способ — один скрипт
 
 1. Открой папку репозитория:
-   `C:\Users\Паша\Documents\Programming HealthDiary`
+   `C:\Users\Паша\Documents\HealthDiary`
 2. Открой папку `tools`.
 3. Нажми правой кнопкой на `start-testing.ps1` → **«Выполнить с помощью PowerShell»**.
    Если Windows не даёт запустить, открой PowerShell и выполни:
    ```powershell
-   cd "C:\Users\Паша\Documents\Programming HealthDiary"
+   cd "C:\Users\Паша\Documents\HealthDiary"
    powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\start-testing.ps1
    ```
 4. Откроются **два окна PowerShell** и браузер с конструктором:
@@ -255,12 +255,12 @@ HealthDiary состоит из трёх частей:
 Два окна PowerShell, в каждом — своя команда:
 
 ```powershell
-cd "C:\Users\Паша\Documents\Programming HealthDiary"
+cd "C:\Users\Паша\Documents\HealthDiary"
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\start-backend.ps1
 ```
 
 ```powershell
-cd "C:\Users\Паша\Documents\Programming HealthDiary"
+cd "C:\Users\Паша\Documents\HealthDiary"
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\start-constructor.ps1
 ```
 
@@ -561,7 +561,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\start-constructor.ps
    Должен появиться список с твоим устройством (не `unauthorized`).
 5. Установи:
    ```powershell
-   & "C:\Users\Паша\AppData\Local\Android\Sdk\platform-tools\adb.exe" install -r "C:\Users\Паша\Documents\Programming HealthDiary\mobile-platform\app\build\outputs\apk\debug\app-debug.apk"
+   & "C:\Users\Паша\AppData\Local\Android\Sdk\platform-tools\adb.exe" install -r "C:\Users\Паша\Documents\HealthDiary\mobile-platform\app\build\outputs\apk\debug\app-debug.apk"
    ```
 
 **Вариант 2 — файлом:**
@@ -992,7 +992,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\start-constructor.ps
 1. Узнай IP: `ipconfig` → «IPv4-адрес» (например, `192.168.0.100`).
 2. Выполни:
    ```powershell
-   cd "C:\Users\Паша\Documents\Programming HealthDiary\mobile-platform"
+   cd "C:\Users\Паша\Documents\HealthDiary\mobile-platform"
    $env:JAVA_HOME = 'C:\Users\Паша\.jdks\jbr-21.0.11-1'
    $env:GRADLE_USER_HOME = 'C:\gradle-home'
    .\gradlew.bat :app:assembleDebug --no-watch-fs --no-configuration-cache -PapiBaseUrl=http://192.168.0.100:8080/
@@ -1049,7 +1049,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\start-constructor.ps
 байтами UTF-8 и проверяет, что после входа сервер вернул ровно то же имя.
 
 ```powershell
-cd "C:\Users\Паша\Documents\Programming HealthDiary"
+cd "C:\Users\Паша\Documents\HealthDiary"
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\create-test-account.ps1 `
     -DisplayName "Анна Петрова" `
     -Email "anna.test@healthdiary.local" `
@@ -1117,7 +1117,7 @@ $env:PGPASSWORD = '12345'
 ### Тесты (если попросит разработчик)
 
 ```powershell
-cd "C:\Users\Паша\Documents\Programming HealthDiary\backend-platform"
+cd "C:\Users\Паша\Documents\HealthDiary\backend-platform"
 $env:JAVA_HOME = 'C:\Users\Паша\.jdks\corretto-23.0.2'
 $env:GRADLE_USER_HOME = 'C:\gradle-home'
 .\gradlew.bat unitTest --no-watch-fs

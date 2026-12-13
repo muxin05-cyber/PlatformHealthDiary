@@ -10,8 +10,8 @@
 #   VALUES ('<account_id>', 'admin') ON CONFLICT DO NOTHING;
 $ErrorActionPreference = 'Stop'
 $base = 'http://127.0.0.1:8080'
-$fixtures = 'C:\Users\Паша\Documents\Programming HealthDiary\docs\design\v200-shots\fixtures'
-$out = 'C:\Users\Паша\Documents\Programming HealthDiary\docs\design\v200-shots\smoke'
+$fixtures = 'C:\Users\Паша\Documents\HealthDiary\docs\design\v200-shots\fixtures'
+$out = 'C:\Users\Паша\Documents\HealthDiary\docs\design\v200-shots\smoke'
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 $curl = 'curl.exe'
 

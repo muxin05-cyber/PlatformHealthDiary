@@ -323,7 +323,7 @@ Git-хостинг (GitVerse, GitFlic, GitHub) удобнее для регул�
 3. В папке проекта:
 
    ```powershell
-   cd "C:\Users\Паша\Documents\Programming HealthDiary"
+   cd "C:\Users\Паша\Documents\HealthDiary"
    git remote add origin https://github.com/ВАШ_ЛОГИН/healthdiary.git
    git push -u origin master
    ```
