@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>HealthDiary — тип листа и чёткость контура</title>
+<style>
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_semibold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Gelasio'; src: url('../app/src/main/res/font/gelasio_bold.ttf'); font-weight: 700; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #EBE8E1; font-family: 'Fira', 'Segoe UI', sans-serif; color: #2B2C29; padding: 20px 22px; }
+
+  h1 { font-family: 'Gelasio', Georgia, serif; font-size: 20px; margin: 0 0 4px; }
+  .sub { font-size: 12px; color: #6B6E66; margin: 0 0 14px; max-width: 1180px; line-height: 1.45; }
+
+  .grid { display: grid; grid-template-columns: repeat(5, 292px); gap: 16px; }
+  .cell { width: 292px; }
+  .cap { display: flex; align-items: baseline; gap: 7px; margin: 0 2px 6px; }
+  .cap b { font-size: 12.5px; font-weight: 600; }
+  .cap i { font-style: normal; font-size: 10.5px; color: #7A7D74; }
+
+  .panel { position: relative; width: 292px; height: 470px; border-radius: 16px; overflow: hidden;
+           box-shadow: 0 8px 22px rgba(50,55,45,.13); background: #FCFAF5; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  .ghost { position: absolute; left: 15px; right: 15px; border-radius: 13px;
+           background: rgba(255, 253, 248, .96); border: 1px solid rgba(231, 225, 212, .95); }
+  .ghost.pale { background: rgba(233, 241, 235, .94); border-color: rgba(207, 220, 210, .9); }
+
+  .zone { margin-bottom: 6px; font-size: 11px; color: #6B6E66; }
+  .zone b { color: #2B2C29; }
+</style>
+</head>
+<body>
+
+<h1>Тип листа и чёткость контура</h1>
+<p class="sub">
+  Одна композиция и одна палитра (бумага <code>#FCFAF5 → #F2E8D4</code>, тушь <code>#578759</code>).
+  Верхний ряд — чёткий контур (1.6 px, без размытия), нижний — мягкий (1.45 px, размытие ~2.4 px).
+  Меняется только форма листа.
+</p>
+
+<div class="grid" id="grid"></div>
+
+<script src="variants-data.js"></script>
+<script>
+/* 9 мест под листья — одинаковые для всех форм */
+const FORM_SLOTS = [
+  [0.00, 0.99, 0.46, 0.20, -34, 1.00],
+  [0.93, 0.09, 0.44, 0.19, 148, 0.95],
+  [0.89, 0.94, 0.32, 0.14, -146, 0.90],
+  [0.02, 0.22, 0.24, 0.10, -26, 0.80],
+  [0.03, 0.66, 0.34, 0.14, -62, 0.90],
+  [0.46, 1.00, 0.24, 0.10, -6, 0.78],
+  [0.93, 0.42, 0.30, 0.13, 104, 0.82],
+  [0.28, 0.12, 0.20, 0.09, 16, 0.68],
+  [0.80, 0.70, 0.17, 0.08, 50, 0.55]
+];
+
+/* форма листа и поправки пропорций */
+const FORMS = [
+  { name: '1. Широкий',       shape: 'broad',    kw: 1.00, kh: 1.55 },
+  { name: '2. Остроконечный', shape: 'pointed',  kw: 0.96, kh: 0.85 },
+  { name: '3. Овальный',      shape: 'oval',     kw: 0.95, kh: 1.05 },
+  { name: '4. Линейный',      shape: 'linear',   kw: 1.00, kh: 0.72 },
+  { name: '5. Зубчатый',      shape: 'serrated', kw: 1.00, kh: 1.35 }
+];
+
+const EDGES = [
+  { name: 'чёткий контур', blur: 0,     strokeWidth: 1.60, strokeAlpha: 0.62, fillAlpha: 0.10 },
+  { name: 'мягкий, карандаш', blur: 0.035, strokeWidth: 1.45, strokeAlpha: 0.50, fillAlpha: 0.06 },
+  { name: 'жирная тушь', blur: 0,       strokeWidth: 2.30, strokeAlpha: 0.74, fillAlpha: 0.14 }
+];
+
+function makeVariant(form, edge) {
+  return {
+    stops: ['#FCFAF5', '#F8F2E6', '#F2E8D4'],
+    orbs: [
+      { x: .12, y: .03, r: .62, c: '255,253,246', a: .28 },
+      { x: .94, y: .08, r: .60, c: '205,198,164', a: .08 },
+      { x: .97, y: 1.02, r: .95, c: '166,178,132', a: .11 }
+    ],
+    leafColor: '#578759',
+    veins: 'line',
+    shape: form.shape,
+    blur: edge.blur,
+    strokeWidth: edge.strokeWidth,
+    strokeAlpha: edge.strokeAlpha,
+    fillAlpha: edge.fillAlpha,
+    stems: [],
+    leaves: FORM_SLOTS.map(s => L(s[0], s[1], s[2] * form.kw, s[3] * form.kh, s[4], s[5]))
+  };
+}
+
+const grid = document.getElementById('grid');
+
+EDGES.forEach(edge => {
+  FORMS.forEach(form => {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.innerHTML = `
+      <div class="cap"><b>${form.name}</b><i>${edge.name}</i></div>
+      <div class="panel">
+        <canvas></canvas>
+        <div class="ghost pale" style="top:78px;height:62px"></div>
+        <div class="ghost" style="top:166px;height:56px"></div>
+      </div>`;
+    grid.appendChild(cell);
+    drawBackground(cell.querySelector('canvas'), makeVariant(form, edge));
+  });
+});
+</script>
+</body>
+</html>

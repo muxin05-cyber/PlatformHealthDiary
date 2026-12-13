@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Экран «Опросы»: «Мои врачи», согласие врача, уведомление — v287</title>
+<!--
+  Макет: что стало с вкладкой «Мои опросы» после v287.
+
+  Шесть кадров, ширина 390 px, тёмная тема, px = dp:
+  1. «Опросы» → раздел «Мои опросы»: шапка экрана и переключатель
+     разделов над списком (переключатель остаётся на месте при
+     прокрутке списка).
+  2. «Опросы» → раздел «Мои врачи»: подтверждённый врач (имя,
+     специальность · клиника, «Пациент с 05.11.2026») и ожидающий
+     ответа запрос.
+  3. «Мои врачи» без врачей: «Вас ещё не добавил ни один врач».
+  4. Окно согласия, шаг 1: «Врач Иванова Мария хочет добавить вас в
+     пациенты», перечень данных, «Не разрешать» / «Разрешить».
+  5. Окно согласия, шаг 2: предупреждение «Врач увидит: имя, возраст,
+     город, хронические заболевания, ваши опросы и ответы» и
+     «Назад» / «Подтвердить».
+  6. Уведомление в канале «Системные»: «Разрешить» / «Открыть».
+
+  Цвета — токены тёмной темы (`Color.kt` / `Theme.kt`): DarkBackground
+  #17231D, DarkSurface #203028, DarkSurfaceSoft #293A30, DarkBorder
+  #3B4C42, DarkGreen #86AB96, DarkText #F1F3EE, DarkTextSecondary
+  #B9C5BC, DarkErrorSoft #3B2723.
+
+  Скриншот снят headless-Chrome:
+  chrome --headless=new --force-device-scale-factor=2 --window-size=… --screenshot=…
+-->
+<style>
+  :root {
+    --bg: #17231D;
+    --surface: #203028;
+    --surface-soft: #293A30;
+    --outline: #3B4C42;
+    --primary: #86AB96;
+    --on-primary: #17231D;
+    --primary-container: #314A3C;
+    --text: #F1F3EE;
+    --text-2: #B9C5BC;
+    --error: #E0A79B;
+    --error-soft: #3B2723;
+    --nav: #202D26;
+    --nav-border: #3B4C42;
+    --pending-card: #2C4838;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 28px 26px 40px;
+    background: #101A15;
+    color: var(--text);
+    font-family: "Fira Sans", "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .col { width: 390px; flex: none; }
+
+  .frame-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    color: #C6D2C9;
+    margin: 0 0 8px 4px;
+  }
+
+  .frame-title small {
+    display: block;
+    font-family: "Fira Sans", sans-serif;
+    font-size: 11.5px;
+    color: #8C9C92;
+    margin-top: 2px;
+  }
+
+  .screen {
+    background: var(--bg);
+    border: 1px solid #2B3B32;
+    border-radius: 26px;
+    padding: 16px 18px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .emblem {
+    width: 34px; height: 34px;
+    flex: none;
+    border-radius: 10px;
+    background: var(--primary-container);
+    display: grid; place-items: center;
+    color: var(--primary);
+    font-size: 17px;
+  }
+
+  .header h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  /* Переключатель разделов: выбранный — «пилюля» primary. */
+  .tabs {
+    display: flex;
+    padding: 4px;
+    border: 1px solid var(--outline);
+    border-radius: 16px;
+    background: var(--surface);
+    margin-bottom: 12px;
+  }
+
+  .tab {
+    flex: 1;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-2);
+  }
+
+  .tab.is-on {
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 600;
+  }
+
+  .tab .dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 10.5px;
+    font-weight: 600;
+    display: grid; place-items: center;
+  }
+
+  .tab.is-on .dot {
+    background: var(--on-primary);
+    color: var(--primary);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 10px;
+  }
+
+  .card.pending { background: var(--pending-card); }
+
+  .card-head {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .avatar {
+    width: 46px; height: 46px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--primary-container);
+    color: var(--text);
+    display: grid; place-items: center;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .doctor-name {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+    margin: 0;
+  }
+
+  .doctor-sub { font-size: 13.5px; color: var(--text-2); margin-top: 4px; }
+  .doctor-since { font-size: 13.5px; color: var(--text-2); margin-top: 6px; }
+
+  .btn {
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 14px;
+    width: 100%;
+  }
+
+  .btn-primary { background: var(--primary); color: var(--on-primary); }
+  .btn-outline { border: 1px solid var(--outline); color: var(--text); }
+  .btn-danger { border: 1px solid rgba(224, 167, 155, .6); color: var(--error); }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--primary-container);
+    color: var(--text);
+    margin-top: 8px;
+  }
+
+  .section-title {
+    font-size: 14px;
+    color: var(--text-2);
+    margin: 8px 2px 4px;
+  }
+
+  .muted { font-size: 13px; color: var(--text-2); line-height: 19px; }
+
+  /* Окно поверх затемнённого экрана. */
+  .overlay {
+    position: relative;
+    min-height: 620px;
+    border-radius: 26px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 14, 11, .66);
+    z-index: 1;
+  }
+
+  .dialog {
+    position: relative;
+    z-index: 2;
+    margin: 52px 18px;
+    background: var(--surface);
+    border-radius: 28px;
+    padding: 22px;
+    text-align: center;
+  }
+
+  .dialog .icon-round {
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: var(--primary-container);
+    color: var(--primary);
+    display: grid; place-items: center;
+    margin: 0 auto 14px;
+    font-size: 26px;
+  }
+
+  .dialog h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 27px;
+  }
+
+  .dialog .lead {
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 20px;
+  }
+
+  .doctor-plate {
+    margin-top: 18px;
+    background: var(--surface-soft);
+    border-radius: 16px;
+    padding: 10px 14px;
+    text-align: left;
+  }
+
+  .doctor-plate .name { font-size: 14px; font-weight: 600; }
+  .doctor-plate .sub { font-size: 12.5px; color: var(--text-2); margin-top: 2px; }
+
+  .scopes {
+    margin-top: 14px;
+    text-align: left;
+  }
+
+  .scopes .caption {
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .scope {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    margin-top: 4px;
+    font-size: 12.5px;
+    line-height: 18px;
+    color: var(--text-2);
+  }
+
+  .scope .check { color: var(--primary); flex: none; }
+
+  .hint {
+    margin-top: 12px;
+    font-size: 11.5px;
+    line-height: 16px;
+    color: var(--text-2);
+    text-align: left;
+  }
+
+  .dialog-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .dialog-actions .btn { margin-top: 0; }
+
+  /* Шторка уведомлений. */
+  .shade {
+    margin-top: 14px;
+    background: #0E1713;
+    border-radius: 20px;
+    padding: 12px;
+  }
+
+  .notif {
+    background: #1C2A22;
+    border-radius: 18px;
+    padding: 14px;
+    border: 1px solid #2B3B32;
+  }
+
+  .notif-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--text-2);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+
+  .notif-app {
+    width: 16px; height: 16px;
+    border-radius: 5px;
+    background: var(--primary-container);
+    display: grid; place-items: center;
+    font-size: 9px;
+    color: var(--primary);
+  }
+
+  .notif h4 { margin: 8px 0 0; font-size: 14.5px; font-weight: 600; }
+  .notif p { margin: 4px 0 0; font-size: 12.5px; color: var(--text-2); line-height: 18px; }
+
+  .notif-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #2B3B32;
+  }
+
+  .notif-action {
+    flex: 1;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--primary);
+    padding: 6px 0;
+  }
+
+  .note {
+    max-width: 1020px;
+    font-size: 12.5px;
+    line-height: 19px;
+    color: var(--text-2);
+  }
+
+  .note b { color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- 1. «Мои опросы»: шапка и разделы -->
+<div class="col">
+  <p class="frame-title">1. «Опросы» → «Мои опросы»<small>шапка называет экран, переключатель — раздел</small></p>
+  <div class="screen">
+    <div class="header">
+      <div class="emblem">❦</div>
+      <h2>Опросы</h2>
+    </div>
+
+    <div class="tabs">
+      <div class="tab is-on">Мои опросы</div>
+      <div class="tab">Мои врачи <span class="dot">1</span></div>
+    </div>
+
+    <div class="card">
+      <div style="height:44px;border-radius:14px;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;">⌕ Найти опрос</div>
+    </div>
+
+    <div class="section-title">Активные</div>
+
+    <div class="card">
+      <p class="doctor-name">Опросник тревожности</p>
+      <div class="doctor-sub">Врач: Петрова А.</div>
+      <div class="muted" style="margin-top:6px;">Публичный ID 481 902 · 12 вопросов</div>
+      <div class="doctor-since" style="margin-top:12px;">Ещё не проходили</div>
+      <div class="badge">К прохождению</div>
+    </div>
+
+    <div class="section-title">Завершённые</div>
+
+    <div class="card" style="background:#24332B;">
+      <p class="doctor-name">Шкала сна</p>
+      <div class="doctor-sub">Вы сами</div>
+      <div class="doctor-since" style="margin-top:12px;">Первое прохождение: 05.11.2026</div>
+      <div class="badge" style="background:#314A3C;">Пройден</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. «Мои врачи»: карточки -->
+<div class="col">
+  <p class="frame-title">2. «Опросы» → «Мои врачи»<small>кто видит данные, с какой даты; удаление — с подтверждением</small></p>
+  <div class="screen">
+    <div class="header">
+      <div class="emblem">❦</div>
+      <h2>Опросы</h2>
+    </div>
+
+    <div class="tabs">
+      <div class="tab">Мои опросы</div>
+      <div class="tab is-on">Мои врачи <span class="dot">1</span></div>
+    </div>
+
+    <div class="section-title">Ждут вашего ответа</div>
+
+    <div class="card pending">
+      <div class="card-head">
+        <div class="avatar">ПИ</div>
+        <div>
+          <p class="doctor-name">Петров Иван Сергеевич</p>
+          <div class="doctor-sub">Невролог · Клиника «Здоровье»</div>
+          <div class="badge">Ждёт вашего ответа</div>
+        </div>
+      </div>
+      <div class="muted" style="margin-top:10px;">Пока вы не разрешите, врач не видит ваши данные.</div>
+      <div class="btn btn-primary">Ответить на запрос</div>
+    </div>
+
+    <div class="section-title">Видят ваши данные</div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="avatar">ИМ</div>
+        <div>
+          <p class="doctor-name">Иванова Мария Сергеевна</p>
+          <div class="doctor-sub">Кардиолог · Клиника «Здоровье»</div>
+          <div class="doctor-since">Пациент с 05.11.2026</div>
+        </div>
+      </div>
+      <div class="btn btn-danger">⌀ Удалить из пациентов</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Пустое состояние -->
+<div class="col">
+  <p class="frame-title">3. «Мои врачи» без врачей<small>ответ на «почему здесь ничего нет»</small></p>
+  <div class="screen">
+    <div class="header">
+      <div class="emblem">❦</div>
+      <h2>Опросы</h2>
+    </div>
+
+    <div class="tabs">
+      <div class="tab">Мои опросы</div>
+      <div class="tab is-on">Мои врачи</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="avatar" style="border-radius:12px;">✚</div>
+        <div>
+          <p class="doctor-name" style="font-size:16px;">Вас ещё не добавил ни один врач</p>
+          <div class="muted" style="margin-top:6px;">Когда врач отправит запрос на добавление, здесь появится его карточка, а вы решите, открывать ли ему данные.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Окно согласия, шаг 1 -->
+<div class="col">
+  <p class="frame-title">4. Согласие: шаг 1 — вопрос<small>кто просит и какие данные откроются</small></p>
+  <div class="overlay">
+    <div class="screen" style="border:none;box-shadow:none;">
+      <div class="header">
+        <div class="emblem">❦</div>
+        <h2>Опросы</h2>
+      </div>
+      <div class="tabs">
+        <div class="tab">Мои опросы</div>
+        <div class="tab is-on">Мои врачи <span class="dot">1</span></div>
+      </div>
+      <div class="card"><div class="muted">…</div></div>
+    </div>
+    <div class="scrim"></div>
+    <div class="dialog">
+      <div class="icon-round">✚</div>
+      <h3>Врач Иванова Мария<br>хочет добавить вас в пациенты</h3>
+      <div class="lead">Если разрешите, врач увидит данные, перечисленные ниже, и сможет назначать вам опросы.</div>
+
+      <div class="doctor-plate">
+        <div class="name">Иванова Мария Сергеевна</div>
+        <div class="sub">Кардиолог · Клиника «Здоровье»</div>
+        <div class="sub" style="margin-top:6px;">Запрос от 02.12.2026</div>
+      </div>
+
+      <div class="scopes">
+        <div class="caption">Врач увидит:</div>
+        <div class="scope"><span class="check">✓</span> Профиль: имя, возраст, город, хронические заболевания</div>
+        <div class="scope"><span class="check">✓</span> Ваши опросы: назначенные и пройденные</div>
+        <div class="scope"><span class="check">✓</span> Ответы на вопросы анкет</div>
+        <div class="scope"><span class="check">✓</span> Динамика и статистика по опросам</div>
+      </div>
+
+      <div class="hint">Если не разрешите, доступ закрыт: врач не увидит ваши данные и сможет отправить запрос позже.</div>
+
+      <div class="dialog-actions">
+        <div class="btn btn-outline" style="flex:1;">Не разрешать</div>
+        <div class="btn btn-primary" style="flex:1;">Разрешить</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. Окно согласия, шаг 2 -->
+<div class="col">
+  <p class="frame-title">5. Согласие: шаг 2 — предупреждение<small>«Разрешить» не открывает доступ сразу</small></p>
+  <div class="overlay">
+    <div class="screen" style="border:none;box-shadow:none;">
+      <div class="header">
+        <div class="emblem">❦</div>
+        <h2>Опросы</h2>
+      </div>
+      <div class="tabs">
+        <div class="tab">Мои опросы</div>
+        <div class="tab is-on">Мои врачи <span class="dot">1</span></div>
+      </div>
+      <div class="card"><div class="muted">…</div></div>
+    </div>
+    <div class="scrim"></div>
+    <div class="dialog">
+      <div class="icon-round">⛨</div>
+      <h3>Подтвердить доступ?</h3>
+      <div class="lead">Врач увидит: имя, возраст, город, хронические заболевания, ваши опросы и ответы</div>
+
+      <div class="doctor-plate">
+        <div class="name">Иванова Мария Сергеевна</div>
+        <div class="sub">Кардиолог · Клиника «Здоровье»</div>
+      </div>
+
+      <div class="dialog-actions">
+        <div class="btn btn-outline" style="flex:1;">Назад</div>
+        <div class="btn btn-primary" style="flex:1;">Подтвердить</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. Уведомление -->
+<div class="col">
+  <p class="frame-title">6. Уведомление о запросе<small>канал «Системные», «Разрешить» / «Открыть»</small></p>
+  <div class="screen">
+    <div class="shade">
+      <div class="notif">
+        <div class="notif-head">
+          <span class="notif-app">❦</span> Дневник здоровья · Системные
+        </div>
+        <h4>Врач хочет добавить вас в пациенты</h4>
+        <p>Иванова Мария просит доступ к вашим данным. Откройте «Опросы» → «Мои врачи», чтобы ответить</p>
+        <div class="notif-actions">
+          <div class="notif-action">Разрешить</div>
+          <div class="notif-action">Открыть</div>
+        </div>
+      </div>
+    </div>
+    <div class="muted" style="margin-top:12px;">Обе кнопки открывают приложение: подтверждение доступа — два шага. Один тап в шторке, в том числе с экрана блокировки, доступ не открывает.</div>
+  </div>
+</div>
+
+<div class="note">
+  <b>Что здесь главное.</b> Переключатель разделов стоит над списком: при прокрутке длинного
+  списка опросов он остаётся на месте, а шапка называет экран — «Опросы». В карточке врача
+  есть только то, что важно для решения: имя, специальность и клиника, «Пациент с 05.11.2026».
+  Удаление — это доступ, а не история: ответы и прохождения остаются у врача, а новый запрос
+  он сможет отправить позже.
+</div>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthDiary — Конструктор опроса</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+/* v270: облегчённый режим для слабых машин (hd-lite на <html> до отрисовки):
+   4 и меньше ядер, 4 ГБ памяти и меньше или prefers-reduced-motion.
+   Ручная проверка: localStorage healthdiary_lite_mode_v1 = '1' | '0'. */
+(function(){
+  var lite=false;
+  try{
+    var manual=localStorage.getItem('healthdiary_lite_mode_v1');
+    if(manual==='1')lite=true;
+    else if(manual!=='0'){
+      var cores=Number(navigator.hardwareConcurrency)||8;
+      var memory=Number(navigator.deviceMemory)||8;
+      var still=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      lite=cores<=4||memory<=4||still;
+    }
+  }catch(e){}
+  if(lite)document.documentElement.classList.add('hd-lite');
+})();
+</script>
+<!-- Каскад 01→08: те же файлы, что @import в css/style.css, но без последовательных запросов.
+     css/style.css остаётся точкой входа-описанием и проверяется tools/check-project.mjs. -->
+<link rel="stylesheet" href="css/01-core-dashboard-builder.css">
+<link rel="stylesheet" href="css/02-auth-roles-create-analytics.css">
+<link rel="stylesheet" href="css/03-platform-and-builder-foundation.css">
+<link rel="stylesheet" href="css/04-profile-and-global-refinements.css">
+<link rel="stylesheet" href="css/05-design-system-and-canvas.css">
+<link rel="stylesheet" href="css/06-builder-connections.css">
+<link rel="stylesheet" href="css/07-question-settings-and-scoring.css">
+<link rel="stylesheet" href="css/08-medical-dialogs-and-final-overrides.css">
+<script>
+/* v227: тема, размер текста и язык кабинета архитектора читаются до первой
+   отрисовки — тот же механизм, что в dashboard.html/analytics.html — иначе при
+   переходе в конструктор мелькала светлая тема. Настройки те же, что у
+   переключателей «Настройки → Тема и язык» (localStorage
+   healthdiary_creator_settings_v1). Здесь же — предпочтения конструктора:
+   сетка холста и подсказки (data-hd-canvas-grid / data-hd-builder-hints). */
+(function(){
+  var theme='light',font='normal',lang='ru',grid='on',hints='on';
+  try{
+    var saved=JSON.parse(localStorage.getItem('healthdiary_creator_settings_v1')||'{}')||{};
+    if(saved.theme==='dark'||saved.theme==='light')theme=saved.theme;
+    if(saved.fontSize==='large'||saved.fontSize==='xlarge')font=saved.fontSize;
+    if(saved.language==='en')lang='en';
+    if(saved.canvasGrid===false)grid='off';
+    if(saved.builderHints===false)hints='off';
+  }catch(e){}
+  var root=document.documentElement;
+  root.setAttribute('data-hd-theme',theme);
+  root.setAttribute('data-hd-font',font);
+  root.setAttribute('data-hd-lang',lang);
+  root.setAttribute('data-hd-canvas-grid',grid);
+  root.setAttribute('data-hd-builder-hints',hints);
+  root.setAttribute('lang',lang);
+  root.style.colorScheme=theme;
+})();
+</script></head>
+<body data-page="builder">
+<div class="screen active" id="builderScreen">
+<header class="app-header">
+<div class="header-left"><button class="icon-button back-button" onclick="openDashboard()" title="Мои опросы" type="button">←</button><div class="brand-mark small-mark"><svg viewbox="0 0 64 64"><path d="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"></path><path d="M17 49C27 38 34 28 44 17"></path></svg></div><div class="builder-heading"><div class="header-kicker">Конструктор опросов</div><div class="header-title" id="builderTitle">Новый опрос</div><div class="header-subtitle"><span id="builderSubtitle">Без категории</span><span class="header-separator">•</span><span id="builderTypePill">Ежедневный</span></div></div></div>
+<div class="header-builder-tools"><button class="header-zoom-button" type="button" onclick="resetZoom()" title="Сбросить масштаб (67%)">67%</button></div><div class="actions"><button class="header-action" onclick="undoLastAction()" title="Отменить последнее действие"><span class="ui-icon">↶</span> Отменить</button><button class="icon-button auto-layout-button" type="button" onclick="hdAutoArrangeQuestions()" title="Автораскладка вопросов" aria-label="Автораскладка вопросов"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.3" y="3.3" width="6.6" height="6.6" rx="1.9" fill="none" stroke="currentColor" stroke-width="1.6"></rect><rect x="14.1" y="3.3" width="6.6" height="6.6" rx="1.9" fill="none" stroke="currentColor" stroke-width="1.6"></rect><rect x="3.3" y="14.1" width="6.6" height="6.6" rx="1.9" fill="none" stroke="currentColor" stroke-width="1.6"></rect><rect x="14.1" y="14.1" width="6.6" height="6.6" rx="1.9" fill="none" stroke="currentColor" stroke-width="1.6"></rect></svg></button><button class="header-action" onclick="makeSequential()" title="Соединить вопросы по порядку внутри каждого раздела (1→2→3), ветвления и разделы не меняются"><span class="ui-icon">→</span> Последовательно</button><button class="header-action" onclick="preview()"><span class="ui-icon">◉</span> Предпросмотр</button><button class="header-action fullscreen-toggle" onclick="toggleBuilderFullscreen()" title="Перейти в полноэкранный режим"><span class="ui-icon">⛶</span> Полный экран</button><button class="header-action save-action" onclick="saveSurvey()" title="Сохранить опрос"><span class="ui-icon floppy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h11.8L20.5 7v13.5H5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 3.5v6h8v-6M8.5 20.5v-5h7v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17.5 4.5h1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Сохранить</button><button class="header-action primary publish-action" onclick="publishSurvey()"><span class="ui-icon">✓</span> Опубликовать</button></div>
+</header>
+<main class="builder-main">
+<aside class="left" id="leftPanel">
+<div class="panel-heading"><div><span class="eyebrow">Структура</span><h2>Опрос</h2></div><button class="panel-collapse-btn panel-collapse-left" onclick="toggleBuilderPanel('left')" title="Свернуть панель" type="button">‹</button></div>
+<div class="structure-actions"><button onclick="window.addSection()">＋ Раздел</button><button onclick="window.addQuestionToActiveSection()">＋ Вопрос</button><button class="structure-import-btn" type="button" onclick="openImportQuestions142()" title="Загрузить вопросы и ответы из текста, CSV или JSON">⇪ Импорт</button><button class="structure-data-btn" type="button" onclick="window.returnToCreateData()" title="Вернуться к экрану с данными опроса: название, категория, описание, разделы">✎ Данные опроса</button><button class="structure-data-btn access-builder-btn" type="button" onclick="openAccessSettings('draft')" title="Изменить доступность опроса"><span class="access-builder-dot" aria-hidden="true"></span>Доступ: закрытый/публичный</button></div>
+<div class="structure-repeat-note hidden" id="builderRepeatNote" role="status"></div>
+<div class="structure-adaptive hidden" id="builderAdaptiveBlock" role="group" aria-labelledby="builderAdaptiveTitle">
+<div class="structure-adaptive-head"><span class="structure-adaptive-dot" aria-hidden="true"></span><span class="structure-adaptive-title" id="builderAdaptiveTitle">Адаптивный режим</span></div>
+<p class="structure-adaptive-status" id="builderAdaptiveStatus">Расписание не задано — пациент проходит все вопросы каждый день</p>
+<button class="structure-adaptive-btn" id="builderAdaptiveBtn" onclick="openRepeatTimeline()" title="Настроить расписание прохождений по дням" type="button"><span class="structure-adaptive-btn-icon" aria-hidden="true">⏱</span><span class="structure-adaptive-btn-text">Настроить расписание</span></button>
+</div>
+<div class="section-list" id="sectionList"></div>
+</aside>
+<section class="canvas-area">
+
+<div id="canvasWrapper"><div id="canvasStage"><svg id="svgLayer"></svg></div></div>
+<div class="canvas-legend"><span><i class="legend-dot input"></i> Связь вопроса</span><span><i class="legend-dot output"></i> Выход по варианту</span><span>Потяните от правого края вопроса или от варианта ответа</span></div>
+<div class="zoom-control"><button onclick="changeZoom(-0.1)" type="button">−</button><span id="zoomLabel">67%</span><button onclick="changeZoom(0.1)" type="button">＋</button><button class="fit-button" onclick="fitCanvas()" title="Подогнать схему" type="button">⌗</button></div>
+</section>
+<aside class="right" id="properties"><button class="panel-collapse-btn right-collapse" onclick="toggleBuilderPanel('right')" title="Свернуть панель" type="button">›</button></aside>
+</main>
+</div>
+<div aria-hidden="true" class="modal-backdrop" id="previewModal">
+<div class="preview-modal preview-modal-live">
+<button class="modal-close" onclick="closePreview()" type="button">×</button>
+<div class="preview-brand"><span class="preview-mark"><svg viewbox="0 0 64 64"><path d="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"></path><path d="M17 49C27 38 34 28 44 17"></path></svg></span> HealthDiary</div>
+<div id="previewContent"></div>
+</div>
+</div>
+<div aria-hidden="true" class="modal-backdrop access-settings-backdrop" id="accessSettingsModal">
+<div class="access-settings-modal">
+<button class="modal-close" onclick="closeAccessSettings()" type="button" aria-label="Закрыть">×</button>
+<div class="access-settings-head"><span class="eyebrow">ПУБЛИКАЦИЯ ОПРОСА</span><h2>Настройки доступа</h2><p>Выберите, кто увидит этот опрос после публикации.</p></div>
+<div class="access-options" id="accessOptions">
+<button class="access-option" data-access="public" onclick="selectAccessOption(this)" type="button"><span class="access-option-icon" aria-hidden="true"></span><span><b>Публичный</b><small>Виден всем в поиске, пациенты могут добавить</small></span><i>✓</i></button>
+<button class="access-option active" data-access="closed" onclick="selectAccessOption(this)" type="button"><span class="access-option-icon" aria-hidden="true"></span><span><b>Закрытый</b><small>Виден только по коду доступа</small></span><i>✓</i></button>
+</div>
+<div class="access-settings-actions"><button class="access-cancel" onclick="closeAccessSettings()" type="button">Отмена</button><button class="access-publish" onclick="confirmPublishSurvey()" type="button">Опубликовать опрос <span>→</span></button></div>
+</div></div>
+<div aria-hidden="true" class="modal-backdrop hdsch-backdrop" id="repeatTimelineModal">
+<div aria-describedby="hdschDescription" aria-labelledby="hdschTitle" aria-modal="true" class="hdsch-dialog" role="dialog">
+<button aria-label="Закрыть" class="modal-close hdsch-close" id="hdschClose" onclick="closeRepeatTimeline()" title="Закрыть и сохранить изменения" type="button">×</button>
+<header class="hdsch-head">
+<span class="hdsch-hero" aria-hidden="true">⏱</span>
+<div class="hdsch-head-text"><span class="eyebrow" id="hdschEyebrow">Адаптивный режим</span><h2 id="hdschTitle">Расписание прохождений</h2><p id="hdschDescription">Что пациент проходит по дням: все вопросы, только то, что ниже нормы, или итоговый опрос.</p></div>
+</header>
+<div class="hdsch-top">
+<div class="hdsch-anchor" id="hdschAnchor" role="radiogroup" aria-label="Отсчёт дней">
+<label class="hdsch-radio"><input checked name="hdschAnchoring" onchange="hdtlSetAnchoring('cycle')" type="radio" value="cycle"/><span data-hdsch-anchor-label>Дни цикла (от даты назначения)</span></label>
+<label class="hdsch-radio"><input name="hdschAnchoring" onchange="hdtlSetAnchoring('calendar')" type="radio" value="calendar"/><span data-hdsch-anchor-label>Календарные дни</span></label>
+</div>
+</div>
+<div class="hdsch-empty" id="hdschEmpty">
+<p class="hdsch-empty-text" id="hdschEmptyText">Расписание пока не задано. Сейчас пациент проходит все вопросы каждый день. Добавьте периоды или возьмите готовое.</p>
+<div class="hdsch-empty-actions"><button class="hdsch-add" id="hdschAddEmpty" onclick="hdtlAddPeriod()" type="button">＋ Добавить период</button><button class="hdsch-add hdsch-add-test" id="hdschAddTestEmpty" onclick="hdtlAddTest()" type="button">＋ Добавить день тестирования</button><span class="hdsch-presets-label" id="hdschPresetsLabel">Взять готовое:</span><button class="hdsch-preset" id="hdschPresetWeek" onclick="hdtlApplyPreset('week')" type="button">Неделя</button><button class="hdsch-preset" id="hdschPresetMonth" onclick="hdtlApplyPreset('month')" type="button">Месяц</button></div>
+<p class="hdsch-empty-hint" id="hdschEmptyHint">«Неделя» — 14 дней: 7 дней все вопросы, 6 дней только ниже нормы (50 %), 1 день итоговый опрос (20 %). «Месяц» — 56 дней: то же четыре раза.</p>
+</div>
+<div class="hdsch-filled" id="hdschFilled" hidden>
+<div class="hdsch-strip" aria-label="Обзор периодов по дням" id="hdschStrip" role="list"></div>
+<p class="hdsch-total" id="hdschTotal" hidden></p>
+<div aria-label="Периоды расписания" class="hdsch-list" id="hdschList" role="group"></div>
+<div class="hdsch-list-actions"><button class="hdsch-add" id="hdschAddFilled" onclick="hdtlAddPeriod()" type="button">＋ Добавить период</button><button class="hdsch-add hdsch-add-test" id="hdschAddTestFilled" onclick="hdtlAddTest()" type="button">＋ Добавить день тестирования</button></div>
+</div>
+<div aria-live="polite" class="hdsch-issues" id="hdschIssues" role="status"></div>
+<footer class="hdsch-footer"><span class="hdsch-hint" id="hdschHint">Длительность, дней — сколько дней идёт период; следующий начинается сразу после него.</span><button class="hdsch-clear" id="hdschClear" onclick="hdtlClearSchedule()" type="button">Очистить расписание</button><button class="hdsch-cancel" id="hdschCancel" onclick="hdtlCancelSchedule()" title="Закрыть без сохранения" type="button">Отмена</button><button class="hdsch-save" id="hdschSave" onclick="saveRepeatTimeline()" type="button">Сохранить</button></footer>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/storage.js" defer></script>
+<script src="js/app-state-dashboard.js" defer></script>
+<script src="js/app-builder-core.js" defer></script>
+<script src="js/app-creation-options-profile.js" defer></script>
+<script src="js/app-auth-and-roles.js" defer></script>
+<script src="js/app-analytics-and-platform.js" defer></script>
+<script src="js/app-creation-flow.js" defer></script>
+<script src="js/builder-interaction-polish.js" defer></script>
+<script src="js/builder-section-frame.js" defer></script>
+<script src="js/builder-section-connection-geometry.js" defer></script>
+<script src="js/builder-connection-routing.js" defer></script>
+<script src="js/builder-answer-routing.js" defer></script>
+<script src="js/builder-question-media-preview.js" defer></script>
+<script src="js/builder-question-settings.js" defer></script>
+<script src="js/builder-branching-scoring.js" defer></script>
+<script src="js/builder-advanced-functions.js" defer></script>
+<script src="js/builder-option-settings-dialog.js" defer></script>
+<script src="js/builder-dialog-behavior.js" defer></script>
+<script src="js/builder-medical-methodology.js" defer></script>
+<script src="js/scoring-engine.js" defer></script>
+<script src="js/scoring-ui.js" defer></script>
+<script src="js/router.js" defer></script>
+<script src="js/builder-preview-fixes.js" defer></script>
+<script src="js/builder-form-polish.js" defer></script>
+</body></html>

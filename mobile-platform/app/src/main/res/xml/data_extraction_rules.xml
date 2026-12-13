@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    Правила извлечения данных для Android 12+ (android:dataExtractionRules):
+    облачная копия и перенос на новое устройство.
+
+    Медицинские данные (диагнозы, препараты, фото, ответы на опросы,
+    история Советчика) не должны покидать устройство ни по одному
+    каналу, поэтому исключены все домены — и обычные, и `device_*`
+    (зашифрованные хранилища вне учётной записи).
+
+    `android:allowBackup="false"` в манифесте выключает облачную копию,
+    но перенос между устройствами на Android 12+ описывается именно
+    этим файлом; пустой набор правил раньше означал «переносить всё».
+
+    См. https://developer.android.com/about/versions/12/backup-restore
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+        <exclude domain="device_root" path="." />
+        <exclude domain="device_file" path="." />
+        <exclude domain="device_database" path="." />
+        <exclude domain="device_sharedpref" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+        <exclude domain="device_root" path="." />
+        <exclude domain="device_file" path="." />
+        <exclude domain="device_database" path="." />
+        <exclude domain="device_sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

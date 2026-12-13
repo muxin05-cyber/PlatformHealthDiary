@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!--
+  Превью окна «Врач рекомендует 09:00» (v253).
+  Статичная копия Compose-вёрстки SurveyReminderDialog: те же цвета
+  тёмной темы (Color.kt / Theme.kt), те же размеры в dp = px при ширине
+  экрана 390 px. Макет для глазной проверки, а не работающее приложение.
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Напоминание — v253</title>
+<style>
+  :root {
+    --bg: #17231D;
+    --surface: #203028;
+    --surface-soft: #293A30;
+    --primary: #86AB96;
+    --on-primary: #17231D;
+    --primary-container: #314A3C;
+    --text: #F1F3EE;
+    --border: #3B4C42;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    margin: 0;
+    background: #0F1713;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+    font-family: "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .phone {
+    position: relative;
+    width: 390px; height: 844px;
+    overflow: hidden;
+    border-radius: 22px;
+    box-shadow: 0 0 0 1px #2B3A32;
+    background: var(--bg);
+  }
+  .app-bg { position: absolute; inset: 0; background: var(--bg); }
+  .scrim {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,.42);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .dialog {
+    width: 358px;
+    background: var(--surface);
+    border-radius: 28px;
+    padding: 22px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .icon-circle {
+    width: 58px; height: 58px; border-radius: 50%;
+    background: var(--primary-container);
+    display: grid; place-items: center;
+  }
+  .icon-circle svg { width: 28px; height: 28px; color: var(--primary); }
+  .dialog-title {
+    margin-top: 14px;
+    font-size: 22px; line-height: 28px; font-weight: 600;
+    color: var(--text); text-align: center;
+  }
+  .dialog-desc {
+    margin-top: 8px;
+    font-size: 14px; line-height: 20px;
+    color: var(--text); text-align: center;
+  }
+  .content { margin-top: 18px; width: 100%; }
+
+  .hero {
+    background: var(--primary-container);
+    border-radius: 20px;
+    padding: 14px 16px;
+  }
+  .hero-top { display: flex; align-items: center; }
+  .alarm-box {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: var(--primary); flex: none;
+    display: grid; place-items: center;
+  }
+  .alarm-box svg { width: 22px; height: 22px; color: var(--on-primary); }
+  .hero-text { margin-left: 12px; }
+  .hero-label { font-size: 12px; line-height: 16px; color: rgba(241,243,238,.75); }
+  .hero-time { font-size: 30px; line-height: 34px; font-weight: 600; color: var(--text); }
+  .hero-title { margin-top: 10px; font-size: 16px; line-height: 21px; font-weight: 500; color: var(--text); }
+
+  .compare {
+    margin-top: 12px;
+    background: var(--surface-soft);
+    border-radius: 18px;
+    padding: 6px 14px;
+  }
+  .row { display: flex; align-items: center; padding: 10px 0; }
+  .row-icon {
+    width: 32px; height: 32px; border-radius: 11px;
+    display: grid; place-items: center; flex: none;
+  }
+  .row-icon svg { width: 17px; height: 17px; }
+  .row-icon.accent { background: rgba(134,171,150,.14); }
+  .row-icon.accent svg { color: var(--primary); }
+  .row-icon.plain { background: var(--surface); }
+  .row-icon.plain svg { color: var(--text); }
+  .row-label { flex: 1; margin-left: 10px; font-size: 14px; line-height: 20px; color: var(--text); }
+  .row-value { font-size: 16px; line-height: 22px; font-weight: 600; }
+  .row-value.accent { color: var(--primary); }
+  .row-value.plain { color: var(--text); }
+  .divider { height: 1px; background: rgba(59,76,66,.30); }
+
+  .explain {
+    margin-top: 12px;
+    font-size: 12px; line-height: 17px;
+    color: var(--text);
+  }
+
+  .buttons { margin-top: 20px; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+  .btn {
+    height: 50px; border-radius: 15px;
+    display: grid; place-items: center;
+    font-size: 14px;
+  }
+  .btn.outline {
+    background: transparent; color: var(--primary);
+    border: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .btn.primary { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="app-bg"></div>
+    <div class="scrim">
+      <div class="dialog">
+
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.2 7.5-2.2 7.5h16.4S18 14.5 18 8.5"/>
+            <path d="M10.3 20a2.2 2.2 0 0 0 3.4 0"/>
+          </svg>
+        </div>
+
+        <div class="dialog-title">Напоминание</div>
+        <div class="dialog-desc">Врач рекомендует проходить этот опрос в 09:00. Присылать уведомление в это время?</div>
+
+        <div class="content">
+
+          <div class="hero">
+            <div class="hero-top">
+              <div class="alarm-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="13" r="7.5"/>
+                  <path d="M12 9.5V13l2.5 1.6"/>
+                  <path d="M5 4.6 3 6.6M19 4.6l2 2"/>
+                </svg>
+              </div>
+              <div class="hero-text">
+                <div class="hero-label">Врач рекомендует</div>
+                <div class="hero-time">09:00</div>
+              </div>
+            </div>
+            <div class="hero-title">Опросник тревожности</div>
+          </div>
+
+          <div class="compare">
+            <div class="row">
+              <div class="row-icon accent">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8.5"/>
+                  <path d="M12 7.5V12l3 1.8"/>
+                </svg>
+              </div>
+              <div class="row-label">Рекомендация</div>
+              <div class="row-value accent">09:00</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="row">
+              <div class="row-icon plain">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.2 7.5-2.2 7.5h16.4S18 14.5 18 8.5"/>
+                  <path d="M10.3 20a2.2 2.2 0 0 0 3.4 0"/>
+                </svg>
+              </div>
+              <div class="row-label">Ваши напоминания</div>
+              <div class="row-value plain">10:00</div>
+            </div>
+          </div>
+
+          <div class="explain">
+            «Оставить мои напоминания» сохранит ваши 10:00: новое правило и будильник на 09:00 не создаются.
+          </div>
+
+        </div>
+
+        <div class="buttons">
+          <div class="btn outline">Оставить мои напоминания</div>
+          <div class="btn primary">Напоминать в 09:00</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>

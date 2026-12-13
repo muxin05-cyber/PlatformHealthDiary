@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthDiary — Выбор роли</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+/* v270: облегчённый режим для слабых машин (hd-lite на <html> до отрисовки):
+   4 и меньше ядер, 4 ГБ памяти и меньше или prefers-reduced-motion.
+   Ручная проверка: localStorage healthdiary_lite_mode_v1 = '1' | '0'. */
+(function(){
+  var lite=false;
+  try{
+    var manual=localStorage.getItem('healthdiary_lite_mode_v1');
+    if(manual==='1')lite=true;
+    else if(manual!=='0'){
+      var cores=Number(navigator.hardwareConcurrency)||8;
+      var memory=Number(navigator.deviceMemory)||8;
+      var still=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      lite=cores<=4||memory<=4||still;
+    }
+  }catch(e){}
+  if(lite)document.documentElement.classList.add('hd-lite');
+})();
+</script>
+<!-- Каскад 01→08: те же файлы, что @import в css/style.css, но без последовательных запросов.
+     css/style.css остаётся точкой входа-описанием и проверяется tools/check-project.mjs. -->
+<link rel="stylesheet" href="css/01-core-dashboard-builder.css">
+<link rel="stylesheet" href="css/02-auth-roles-create-analytics.css">
+<link rel="stylesheet" href="css/03-platform-and-builder-foundation.css">
+<link rel="stylesheet" href="css/04-profile-and-global-refinements.css">
+<link rel="stylesheet" href="css/05-design-system-and-canvas.css">
+<link rel="stylesheet" href="css/06-builder-connections.css">
+<link rel="stylesheet" href="css/07-question-settings-and-scoring.css">
+<link rel="stylesheet" href="css/08-medical-dialogs-and-final-overrides.css"></head>
+<body data-page="roles">
+<div class="screen active" id="roleScreen">
+<div aria-hidden="true" class="role-bg"><div class="soft-orb orb-one"></div><div class="soft-orb orb-two"></div><svg class="decor-leaf role-leaf role-leaf-left" viewbox="0 0 160 220"><path d="M80 210C80 145 81 72 80 12"></path><path d="M80 150C47 143 25 121 20 91C49 92 70 108 80 135"></path><path d="M80 111C110 104 132 84 138 55C111 58 91 75 80 99"></path><path d="M80 181C51 177 31 162 20 138C47 137 67 149 80 168"></path></svg><svg class="decor-leaf role-leaf role-leaf-right" viewbox="0 0 160 220"><path d="M80 210C80 145 81 72 80 12"></path><path d="M80 150C47 143 25 121 20 91C49 92 70 108 80 135"></path><path d="M80 111C110 104 132 84 138 55C111 58 91 75 80 99"></path></svg></div>
+<main class="role-shell">
+<div class="role-brand"><div class="brand-mark role-mark"><svg viewbox="0 0 64 64"><path d="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"></path><path d="M17 49C27 38 34 28 44 17"></path><path d="M28 38C22 38 17 35 14 30"></path></svg></div><div><div class="brand-name">HealthDiary</div><div class="brand-caption">Платформа опросов</div></div></div>
+<section class="role-card">
+<div class="role-intro"><span class="eyebrow">Добро пожаловать</span><h1>Выберите рабочую роль</h1><p>Выберите, с какой частью платформы хотите работать сейчас.</p></div>
+<div class="role-options">
+<a class="role-option role-option-primary" href="login.html?role=creator">
+<span class="role-option-icon">✦</span><span class="role-option-copy"><strong>Архитектор опросов</strong><small>Создавайте структуру, вопросы, разделы и настраивайте логику переходов.</small></span><span class="role-option-arrow">→</span>
+</a>
+<a class="role-option" href="login.html?role=analytics">
+<span class="role-option-icon analytics-icon"><svg aria-hidden="true" viewbox="0 0 32 32"><path d="M6 25V15M13 25V9M20 25V12M27 25V5"></path><path d="M4 25h25"></path></svg></span><span class="role-option-copy"><strong class="analytics-role-title">Аналитик</strong><small>Просматривайте результаты, динамику ответов и показатели опросов.</small></span><span class="role-option-arrow">→</span>
+</a>
+</div>
+</section>
+<div class="role-privacy">HealthDiary · единое рабочее пространство</div><a class="about-link-btn" href="index.html">На главную →</a>
+</main>
+</div>
+
+</body></html>

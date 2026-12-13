@@ -1,0 +1,6 @@
+# Инициализаторы контекста, которые Spring Boot находит до создания бинов.
+# SchemaVerifier проверяет схему БД раньше JPA и встроенного сервера: на
+# пустой или недоступной базе старт падает с понятным сообщением, а не
+# «Started Main …» с последующими 500 у клиентов.
+org.springframework.context.ApplicationContextInitializer=\
+org.backend.config.SchemaVerifier

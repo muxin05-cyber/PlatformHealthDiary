@@ -1,0 +1,497 @@
+{
+  "format": "healthdiary-survey",
+  "formatVersion": 1,
+  "exportedAt": "2026-11-17T19:15:40.048Z",
+  "survey": {
+    "id": "mwl2og9n86dn5",
+    "meta": {
+      "icon": "leaf",
+      "tags": [],
+      "type": "Ежедневно",
+      "title": "йцуке",
+      "access": "public",
+      "author": "",
+      "source": "",
+      "scoring": {
+        "scales": [],
+        "cutoffs": [],
+        "enabled": false,
+        "formula": "",
+        "testCases": [],
+        "variables": [],
+        "formulaMode": "sum",
+        "normalization": {
+          "method": "linear",
+          "rawMax": 100,
+          "rawMin": 0,
+          "enabled": false,
+          "targetMax": 10,
+          "targetMin": 0
+        }
+      },
+      "category": "Неврология",
+      "language": "ru",
+      "schedule": {
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "mode": "daily",
+        "time": "09:00",
+        "times": [
+          "09:00"
+        ],
+        "monthDay": 1,
+        "timezone": "Europe/Moscow",
+        "activeFrom": "",
+        "activeUntil": ""
+      },
+      "activeFrom": "",
+      "instrument": {
+        "type": "questionnaire",
+        "diary": {
+          "fields": [],
+          "frequency": "daily",
+          "periodDays": 14,
+          "timesPerDay": 1,
+          "shareWithDoctor": true
+        },
+        "clinical": {
+          "algorithmDate": "",
+          "algorithmSource": "",
+          "algorithmVersion": "",
+          "rationaleRequired": true,
+          "requireConfirmation": true
+        }
+      },
+      "repeatMode": "adaptive",
+      "repeatPlan": {
+        "blocks": [
+          {
+            "id": "b2",
+            "kind": "test",
+            "toDay": 1,
+            "fromDay": 1,
+            "include": "below",
+            "threshold": {
+              "mode": "percent",
+              "value": 50
+            },
+            "affectsNext": false,
+            "questionIds": [],
+            "patientTitle": "Контрольный срез",
+            "uniformThreshold": true,
+            "questionThresholds": {}
+          },
+          {
+            "id": "b3",
+            "kind": "full",
+            "toDay": 8,
+            "fromDay": 2,
+            "include": "all",
+            "threshold": {
+              "mode": "percent",
+              "value": 50
+            },
+            "affectsNext": false,
+            "questionIds": [],
+            "patientTitle": "Все вопросы",
+            "sourceTestId": "b2",
+            "uniformThreshold": true,
+            "questionThresholds": {}
+          },
+          {
+            "id": "b4",
+            "kind": "test",
+            "toDay": 9,
+            "fromDay": 9,
+            "include": "below",
+            "threshold": {
+              "mode": "absolute",
+              "value": 3
+            },
+            "affectsNext": false,
+            "questionIds": [],
+            "patientTitle": "Контрольный срез",
+            "uniformThreshold": true,
+            "questionThresholds": {
+              "1": {
+                "mode": "absolute",
+                "value": 3
+              },
+              "2": {
+                "mode": "absolute",
+                "value": 3
+              },
+              "3": {
+                "mode": "absolute",
+                "value": 3
+              },
+              "4": {
+                "mode": "absolute",
+                "value": 3
+              },
+              "5": {
+                "mode": "absolute",
+                "value": 3
+              }
+            }
+          },
+          {
+            "id": "b5",
+            "kind": "full",
+            "toDay": 16,
+            "fromDay": 10,
+            "include": "all",
+            "threshold": {
+              "mode": "percent",
+              "value": 50
+            },
+            "affectsNext": false,
+            "questionIds": [],
+            "patientTitle": "Все вопросы",
+            "sourceTestId": "b4",
+            "uniformThreshold": true,
+            "questionThresholds": {}
+          },
+          {
+            "id": "b6",
+            "kind": "test",
+            "toDay": 17,
+            "fromDay": 17,
+            "include": "below",
+            "threshold": {
+              "mode": "percent",
+              "value": 50
+            },
+            "affectsNext": false,
+            "questionIds": [],
+            "patientTitle": "Контрольный срез",
+            "uniformThreshold": true,
+            "questionThresholds": {
+              "2": {
+                "mode": "percent",
+                "value": 50
+              }
+            }
+          },
+          {
+            "id": "b7",
+            "kind": "full",
+            "toDay": 24,
+            "fromDay": 18,
+            "include": "all",
+            "threshold": {
+              "mode": "percent",
+              "value": 50
+            },
+            "affectsNext": false,
+            "questionIds": [],
+            "patientTitle": "Все вопросы",
+            "sourceTestId": "b6",
+            "uniformThreshold": true,
+            "questionThresholds": {}
+          },
+          {
+            "id": "b8",
+            "kind": "test",
+            "toDay": 25,
+            "fromDay": 25,
+            "include": "below",
+            "threshold": {
+              "mode": "percent",
+              "value": 50
+            },
+            "affectsNext": false,
+            "questionIds": [],
+            "patientTitle": "Контрольный срез",
+            "uniformThreshold": true,
+            "questionThresholds": {}
+          },
+          {
+            "id": "b9",
+            "kind": "full",
+            "toDay": 32,
+            "fromDay": 26,
+            "include": "all",
+            "threshold": {
+              "mode": "percent",
+              "value": 50
+            },
+            "affectsNext": false,
+            "questionIds": [],
+            "patientTitle": "Все вопросы",
+            "sourceTestId": "b8",
+            "uniformThreshold": true,
+            "questionThresholds": {}
+          }
+        ],
+        "anchoring": "cycle",
+        "cycleDays": 32
+      },
+      "respondent": "clinician",
+      "activeUntil": "",
+      "description": "",
+      "instruction": "",
+      "methodology": {
+        "code": "",
+        "name": "",
+        "notes": "",
+        "source": "",
+        "purpose": "screening",
+        "version": "",
+        "language": "ru",
+        "rightsStatus": "unchecked",
+        "completionMode": "clinician"
+      },
+      "repeatPeriod": "days",
+      "repeatWeekday": 1,
+      "nextQuestionId": 6,
+      "repeatMonthDay": 1,
+      "repeatCycleDays": 7
+    },
+    "rules": [],
+    "sections": [
+      {
+        "id": 1,
+        "title": "Основной раздел",
+        "collapsed": false,
+        "description": ""
+      },
+      {
+        "id": 2,
+        "title": "Раздел 2",
+        "collapsed": false,
+        "description": "",
+        "__canvasAnchorX": 80,
+        "__canvasAnchorY": 365
+      }
+    ],
+    "questions": [
+      {
+        "x": 80,
+        "y": 100,
+        "id": 1,
+        "text": "",
+        "type": "single",
+        "image": "",
+        "options": [
+          "",
+          ""
+        ],
+        "required": false,
+        "scaleMax": 10,
+        "scaleMin": 1,
+        "likertMax": 5,
+        "likertMin": 1,
+        "numberMax": "",
+        "numberMin": "",
+        "sectionId": 1,
+        "numberStep": 1,
+        "numberUnit": "",
+        "instruction": "",
+        "scoreWeight": 1,
+        "optionHidden": [
+          false,
+          false
+        ],
+        "optionReverse": [
+          false,
+          false
+        ],
+        "optionWeights": [
+          0,
+          0
+        ],
+        "likertLowLabel": "Совсем не согласен",
+        "likertHighLabel": "Полностью согласен",
+        "optionVisibility": [
+          null,
+          null
+        ],
+        "allowCustomOption": false
+      },
+      {
+        "x": 400,
+        "y": 100,
+        "id": 2,
+        "text": "",
+        "type": "single",
+        "image": "",
+        "options": [
+          "",
+          ""
+        ],
+        "required": false,
+        "scaleMax": 10,
+        "scaleMin": 1,
+        "likertMax": 5,
+        "likertMin": 1,
+        "numberMax": "",
+        "numberMin": "",
+        "sectionId": 1,
+        "numberStep": 1,
+        "numberUnit": "",
+        "instruction": "",
+        "scoreWeight": 1,
+        "optionHidden": [
+          false,
+          false
+        ],
+        "optionReverse": [
+          false,
+          false
+        ],
+        "optionWeights": [
+          0,
+          0
+        ],
+        "conditionLogic": null,
+        "likertLowLabel": "Совсем не согласен",
+        "likertHighLabel": "Полностью согласен",
+        "optionVisibility": [
+          null,
+          null
+        ],
+        "allowCustomOption": false
+      },
+      {
+        "x": 720,
+        "y": 100,
+        "id": 3,
+        "text": "",
+        "type": "single",
+        "image": "",
+        "options": [
+          "",
+          ""
+        ],
+        "required": false,
+        "scaleMax": 10,
+        "scaleMin": 1,
+        "likertMax": 5,
+        "likertMin": 1,
+        "numberMax": "",
+        "numberMin": "",
+        "sectionId": 1,
+        "numberStep": 1,
+        "numberUnit": "",
+        "instruction": "",
+        "scoreWeight": 1,
+        "optionHidden": [
+          false,
+          false
+        ],
+        "optionReverse": [
+          false,
+          false
+        ],
+        "optionWeights": [
+          0,
+          0
+        ],
+        "conditionLogic": null,
+        "likertLowLabel": "Совсем не согласен",
+        "likertHighLabel": "Полностью согласен",
+        "optionVisibility": [
+          null,
+          null
+        ],
+        "allowCustomOption": false
+      },
+      {
+        "x": 80,
+        "y": 393,
+        "id": 4,
+        "text": "",
+        "type": "single",
+        "image": "",
+        "options": [
+          "",
+          ""
+        ],
+        "required": false,
+        "scaleMax": 10,
+        "scaleMin": 1,
+        "likertMax": 5,
+        "likertMin": 1,
+        "numberMax": "",
+        "numberMin": "",
+        "sectionId": 2,
+        "numberStep": 1,
+        "numberUnit": "",
+        "instruction": "",
+        "scoreWeight": 1,
+        "optionHidden": [
+          false,
+          false
+        ],
+        "optionReverse": [
+          false,
+          false
+        ],
+        "optionWeights": [
+          0,
+          0
+        ],
+        "conditionLogic": null,
+        "likertLowLabel": "Совсем не согласен",
+        "likertHighLabel": "Полностью согласен",
+        "optionVisibility": [
+          null,
+          null
+        ],
+        "allowCustomOption": false
+      },
+      {
+        "x": 400,
+        "y": 393,
+        "id": 5,
+        "text": "",
+        "type": "single",
+        "image": "",
+        "options": [
+          "",
+          ""
+        ],
+        "required": false,
+        "scaleMax": 10,
+        "scaleMin": 1,
+        "likertMax": 5,
+        "likertMin": 1,
+        "numberMax": "",
+        "numberMin": "",
+        "sectionId": 2,
+        "numberStep": 1,
+        "numberUnit": "",
+        "instruction": "",
+        "scoreWeight": 1,
+        "optionHidden": [
+          false,
+          false
+        ],
+        "optionReverse": [
+          false,
+          false
+        ],
+        "optionWeights": [
+          0,
+          0
+        ],
+        "conditionLogic": null,
+        "likertLowLabel": "Совсем не согласен",
+        "likertHighLabel": "Полностью согласен",
+        "optionVisibility": [
+          null,
+          null
+        ],
+        "allowCustomOption": false
+      }
+    ]
+  }
+}

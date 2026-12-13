@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Уведомления по образцу VK/MAX — v262</title>
+<!--
+  Макет: что стало с уведомлениями после правки v262.
+
+  Три кадра, ширина 390 px, px = dp:
+  1. Настройки → «Уведомления»: три категории + «Только важные»,
+     разрешение и подсказка про «Не беспокоить».
+  2. Шторка: группа «Опросы» — сводка «Новых опросов: 2» и две строки
+     с кнопками «Пройти» / «Позже».
+  3. Нижняя панель с индикатором непросмотренных на «Моих опросах».
+
+  Источники образца: справка MAX (уведомления по категориям) и
+  инструкция VK (в каждой категории — «все / только важные / никакие»,
+  звук и вибрация отдельно). Ссылки — в README, раздел «Уведомления».
+-->
+<style>
+  :root {
+    --bg: #F8F5ED;
+    --surface: #FFFDF8;
+    --surface-variant: #F3EFE6;
+    --outline: #E7E1D4;
+    --primary: #6F947F;
+    --secondary: #466957;
+    --text: #292B28;
+    --text-2: #646660;
+    --nav: #FCF9F2;
+    --nav-border: #EDE7DA;
+    --badge: #466957;
+    --badge-fg: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 28px 26px 40px;
+    background: #EDE8DC;
+    color: var(--text);
+    font-family: "Fira Sans", "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .col { width: 390px; flex: none; }
+
+  .frame-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    color: #4A544C;
+    margin: 0 0 8px 4px;
+  }
+
+  .frame-title small {
+    display: block;
+    font-family: "Fira Sans", sans-serif;
+    font-size: 11.5px;
+    color: #7A8078;
+    margin-top: 2px;
+  }
+
+  .screen {
+    background: var(--bg);
+    border: 1px solid #DED7C7;
+    border-radius: 26px;
+    padding: 16px 18px 20px;
+    box-shadow: 0 10px 30px rgba(41, 43, 40, .12);
+  }
+
+  .screen h2 {
+    margin: 2px 0 14px;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px 10px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: var(--text);
+  }
+
+  .row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--outline);
+  }
+
+  .row .icon {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--surface-variant);
+    display: grid; place-items: center;
+    flex: none;
+    color: var(--secondary);
+    font-size: 15px;
+  }
+
+  .row .texts { flex: 1; min-width: 0; }
+
+  .row .name { font-size: 14.5px; line-height: 20px; color: var(--text); }
+
+  .row .desc {
+    font-size: 12.5px;
+    line-height: 17px;
+    color: var(--text-2);
+    margin-top: 2px;
+  }
+
+  .switch {
+    width: 42px; height: 24px;
+    border-radius: 12px;
+    background: #CFD8D0;
+    position: relative;
+    flex: none;
+    margin-top: 4px;
+  }
+
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(0,0,0,.18);
+  }
+
+  .switch.on { background: var(--primary); }
+  .switch.on::after { left: auto; right: 2px; }
+
+  .hint {
+    padding: 10px 16px 14px;
+    font-size: 12px;
+    line-height: 17px;
+    color: var(--text-2);
+    border-top: 1px solid var(--outline);
+  }
+
+  /* ── Шторка ────────────────────────────────────────────────── */
+  .shade {
+    background: linear-gradient(180deg, #22322A, #17231D 55%, #17231D);
+    border-radius: 26px;
+    padding: 14px 12px 18px;
+    border: 1px solid #3B4C42;
+    color: #F1F3EE;
+  }
+
+  .shade .clock {
+    text-align: center;
+    font-size: 12px;
+    color: #B9C5BC;
+    margin-bottom: 10px;
+  }
+
+  .group {
+    background: rgba(32, 48, 40, .96);
+    border: 1px solid #3B4C42;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .notif-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px 6px;
+    font-size: 12px;
+    color: #B9C5BC;
+  }
+
+  .notif-head .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #86AB96;
+  }
+
+  .notif-head .count {
+    margin-left: auto;
+    background: #86AB96;
+    color: #17231D;
+    border-radius: 9px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .notif {
+    padding: 8px 12px 10px;
+    border-top: 1px solid rgba(59, 76, 66, .8);
+  }
+
+  .notif .t {
+    font-size: 13.5px;
+    line-height: 18px;
+    color: #F1F3EE;
+  }
+
+  .notif .b {
+    font-size: 12px;
+    line-height: 16px;
+    color: #B9C5BC;
+    margin-top: 2px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .btn {
+    border: 1px solid rgba(134, 171, 150, .55);
+    border-radius: 10px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    color: #86AB96;
+  }
+
+  .btn.primary {
+    background: #86AB96;
+    color: #17231D;
+    border-color: #86AB96;
+    font-weight: 600;
+  }
+
+  .summary {
+    background: rgba(41, 58, 48, .96);
+    border: 1px solid #3B4C42;
+    border-radius: 18px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .summary .title {
+    font-size: 13.5px;
+    color: #F1F3EE;
+    font-weight: 600;
+  }
+
+  .summary .line {
+    font-size: 12px;
+    color: #B9C5BC;
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .summary .more {
+    font-size: 11.5px;
+    color: #86AB96;
+    margin-top: 4px;
+  }
+
+  /* ── Нижняя панель со счётчиком ────────────────────────────── */
+  .nav {
+    background: var(--nav);
+    border: 1px solid var(--nav-border);
+    border-radius: 22px;
+    display: flex;
+    padding: 8px 2px 10px;
+    margin-top: 14px;
+  }
+
+  .nav .item {
+    flex: 1;
+    text-align: center;
+    font-size: 10px;
+    line-height: 14px;
+    color: var(--text-2);
+    position: relative;
+  }
+
+  .nav .item .glyph { display: block; font-size: 18px; margin-bottom: 2px; }
+  .nav .item.active { color: var(--primary); font-weight: 600; }
+
+  .nav .badge {
+    position: absolute;
+    top: -6px;
+    right: 12px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: #B35C4A;
+    color: #FFFFFF;
+    font-size: 10.5px;
+    line-height: 17px;
+    font-weight: 600;
+  }
+
+  .legend {
+    width: 100%;
+    max-width: 830px;
+    font-size: 12.5px;
+    color: #55605A;
+    line-height: 19px;
+    background: #FBF9F2;
+    border: 1px solid #E4DECF;
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  .legend b { color: #2F3A33; }
+  .legend ul { margin: 6px 0 0; padding-left: 18px; }
+  .legend li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+  <!-- 1. Настройки → Уведомления -->
+  <div class="col">
+    <p class="frame-title">1 · Настройки → «Уведомления»
+      <small>три категории и «Только важные», как в VK/MAX</small>
+    </p>
+    <div class="screen">
+      <h2>Настройки</h2>
+
+      <div class="section">
+        <div class="section-head">🔔 Уведомления</div>
+
+        <div class="row">
+          <div class="icon">▤</div>
+          <div class="texts">
+            <div class="name">Опросы</div>
+            <div class="desc">Новые назначения от врача и не пройденные опросы</div>
+          </div>
+          <div class="switch on"></div>
+        </div>
+
+        <div class="row">
+          <div class="icon">⏰</div>
+          <div class="texts">
+            <div class="name">Напоминания</div>
+            <div class="desc">Ежедневные напоминания пройти опрос в выбранное время</div>
+          </div>
+          <div class="switch on"></div>
+        </div>
+
+        <div class="row">
+          <div class="icon">☁</div>
+          <div class="texts">
+            <div class="name">Системные</div>
+            <div class="desc">Служебные сообщения — отправка сохранённых ответов</div>
+          </div>
+          <div class="switch"></div>
+        </div>
+
+        <div class="row">
+          <div class="icon">★</div>
+          <div class="texts">
+            <div class="name">Только важные</div>
+            <div class="desc">Приходят только назначения врача — без ежедневных напоминаний</div>
+          </div>
+          <div class="switch"></div>
+        </div>
+
+        <div class="row">
+          <div class="icon">🔕</div>
+          <div class="texts">
+            <div class="name">Разрешение на уведомления</div>
+            <div class="desc">разрешено · <span style="color: var(--secondary);">Настройки телефона</span></div>
+          </div>
+        </div>
+
+        <div class="hint">
+          Режим «Не беспокоить» в телефоне приложение уважает: уведомления
+          придут, но тихо. Звук и вибрация настраиваются системой.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Шторка -->
+  <div class="col">
+    <p class="frame-title">2 · Шторка — группа «Опросы»
+      <small>сводка + строки с кнопками «Пройти» / «Позже»</small>
+    </p>
+    <div class="shade">
+      <div class="clock">ср, 2 декабря · 09:04</div>
+
+      <div class="summary">
+        <div class="title">Новых опроса: 2</div>
+        <div class="line">Вам назначен опрос «Дневник самочувствия»</div>
+        <div class="line">Вам назначен опрос «Опросник тревожности»</div>
+        <div class="more">Нажмите, чтобы открыть «Мои опросы»</div>
+      </div>
+
+      <div class="group">
+        <div class="notif-head">
+          <span class="dot"></span>
+          Опросы
+          <span class="count">2</span>
+        </div>
+
+        <div class="notif">
+          <div class="t">Вам назначен опрос «Дневник самочувствия»</div>
+          <div class="b">Иванова А. П. · 7 вопросов · 02.12.2026</div>
+          <div class="actions">
+            <div class="btn primary">Пройти</div>
+            <div class="btn">Позже</div>
+          </div>
+        </div>
+
+        <div class="notif">
+          <div class="t">Вам назначен опрос «Опросник тревожности»</div>
+          <div class="b">Напоминаем: опрос ещё не пройден · 12 вопросов</div>
+          <div class="actions">
+            <div class="btn primary">Пройти</div>
+            <div class="btn">Позже</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="notif-head">
+          <span class="dot" style="background:#B9C5BC;"></span>
+          Напоминания
+        </div>
+        <div class="notif">
+          <div class="t">Пора пройти опрос</div>
+          <div class="b">Ежедневные вопросы ждут вас — это займёт пару минут</div>
+          <div class="actions">
+            <div class="btn">Открыть</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Индикатор на вкладке -->
+  <div class="col">
+    <p class="frame-title">3 · Индикатор непросмотренных
+      <small>счётчик на «Моих опросах», сбрасывается при открытии вкладки</small>
+    </p>
+    <div class="screen">
+      <h2>Главная</h2>
+
+      <div style="background: var(--surface); border:1px solid var(--outline); border-radius:18px; padding:16px; margin-bottom:6px;">
+        <div style="font-family: Georgia, serif; font-size:15px; color: var(--secondary);">
+          Ваше самочувствие
+        </div>
+        <div style="font-size:13px; color: var(--text-2); margin-top:6px;">
+          Пройдено 1 из 3 · показатели за неделю
+        </div>
+      </div>
+
+      <div style="background: #DCEBDD; border-radius:20px; padding:15px; box-shadow:0 2px 6px rgba(41,43,40,.06);">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="width:38px;height:38px;border-radius:50%;background:var(--surface);display:grid;place-items:center;color:var(--primary);">▤</div>
+          <div style="flex:1;">
+            <div style="font-family: Georgia, serif; font-size:18px;">Дневник самочувствия</div>
+            <div style="font-size:12px;color:var(--text-2);margin-top:3px;">Самочувствие · 02.12.2026 · 09:00</div>
+            <div style="display:inline-block;margin-top:7px;padding:3px 9px;border-radius:9px;background:var(--badge);color:var(--badge-fg);font-size:13px;">К прохождению</div>
+          </div>
+          <div style="width:34px;height:34px;border-radius:50%;background:var(--surface);display:grid;place-items:center;color:var(--primary);">›</div>
+        </div>
+      </div>
+
+      <div class="nav">
+        <div class="item"><span class="glyph">⌂</span>Главная</div>
+        <div class="item"><span class="glyph">▤</span>Статистика</div>
+        <div class="item"><span class="glyph">✦</span>Советчик</div>
+        <div class="item active">
+          <span class="badge">2</span>
+          <span class="glyph">▣</span>Мои опросы
+        </div>
+        <div class="item"><span class="glyph">☺</span>Профиль</div>
+        <div class="item"><span class="glyph">⚙</span>Настройки</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <b>Что взято у VK и MAX.</b>
+    <ul>
+      <li><b>Категории вместо одного переключателя.</b> У VK настройки
+        уведомлений разбиты по типам событий, и в каждой категории выбор
+        «все / только важные / никакие»; у MAX — отдельные настройки по
+        чатам и категориям с советом выключать шумное. У нас три
+        категории: «Опросы», «Напоминания», «Системные».</li>
+      <li><b>«Только важные».</b> Важное — назначение врача. В этом режиме
+        напоминания и служебные сообщения не приходят вовсе.</li>
+      <li><b>Действия в уведомлении.</b> Кнопки «Пройти» и «Позже»:
+        первая открывает «Мои опросы», вторая убирает уведомление, не
+        запуская приложение (ежедневная цепочка при этом сохраняется).</li>
+      <li><b>Группировка.</b> Все назначения — одна стопка с сводкой
+        «Новых опросов: N», как уведомления одного чата.</li>
+      <li><b>Счётчик.</b> Число непросмотренных видно на «Моих опросах»
+        и на иконке приложения (значок канала); открытие вкладки
+        обнуляет.</li>
+      <li><b>«Не беспокоить»</b> не обходится: важность задаёт системный
+        канал, и приложение не пытается звучать поверх режима.</li>
+    </ul>
+  </div>
+
+</body>
+</html>

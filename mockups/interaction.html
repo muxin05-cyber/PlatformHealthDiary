@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthDiary — макеты «Взаимодействие врач ↔ пациент»</title>
+<style>
+  :root{
+    --bg:#EFE9DC;            /* тёплый бежевый */
+    --ink:#2B3B31;           /* тёмно-зелёные чернила */
+    --muted:#7A8A7E;
+    --card:#FCFEFC;
+    --line:#E4E0D4;
+    --line-soft:#EDEADD;
+    --sage:#5F7D67;          /* шалфейный зелёный */
+    --sage-600:#4E6B56;
+    --sage-soft:#A9C9B2;
+    --sage-wash:#E6EFE6;
+    --amber:#C08A4E;         /* тёплый янтарный для напоминаний */
+    --amber-wash:#F6EAD7;
+    --danger:#B35B4A;
+    --chip-bg:#F1F4EE;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .topbar{
+    background:#FFFDF6;
+    border-bottom:1px solid var(--line);
+    padding:14px 26px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .brand{font-weight:700;font-size:17px;letter-spacing:.2px}
+  .brand small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+  .tag{
+    margin-left:auto;font-size:12px;color:var(--muted);
+    background:var(--chip-bg);border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;
+  }
+
+  .nav{
+    display:flex;flex-wrap:wrap;gap:8px;
+    padding:14px 26px 4px;max-width:1240px;margin:0 auto;
+  }
+  .nav button{
+    font:inherit;font-size:13.5px;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+    padding:8px 13px;border-radius:10px;transition:.15s;
+  }
+  .nav button:hover{border-color:var(--sage-soft);background:var(--sage-wash)}
+  .nav button.active{background:var(--sage);border-color:var(--sage);color:#fff;font-weight:600}
+  .nav .sep{width:1px;background:var(--line);margin:4px 6px;align-self:stretch}
+  .nav .group-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);align-self:center;padding:0 4px}
+
+  .stage{max-width:1240px;margin:0 auto;padding:18px 26px 80px}
+  .notice{
+    font-size:12.5px;color:var(--muted);
+    background:#FBF7EE;border:1px dashed var(--line);
+    border-radius:10px;padding:9px 13px;margin:6px 26px 0;
+  }
+  .screen{display:none}
+  .screen.active{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+  .screen-title{display:flex;align-items:baseline;gap:12px;margin:2px 0 14px}
+  .screen-title h2{margin:0;font-size:19px;font-weight:700}
+  .screen-title .side{font-size:12px;color:var(--muted)}
+
+  /* ---------- desktop (врач) frame ---------- */
+  .desk{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:16px;box-shadow:0 8px 30px rgba(70,80,70,.08);
+    overflow:hidden;max-width:1000px;
+  }
+  .desk-top{
+    display:flex;align-items:center;gap:10px;
+    padding:11px 16px;background:#FBFDF9;border-bottom:1px solid var(--line);
+  }
+  .dots{display:flex;gap:6px}
+  .dots i{width:11px;height:11px;border-radius:50%;display:block}
+  .dots i:nth-child(1){background:#E3B3A7}
+  .dots i:nth-child(2){background:#EFD8A7}
+  .dots i:nth-child(3){background:#B9D5B2}
+  .desk-top .addr{font-size:12px;color:var(--muted);background:var(--chip-bg);border:1px solid var(--line);border-radius:7px;padding:3px 10px}
+
+  /* header card (личное дело) */
+  .patient-head{display:flex;gap:16px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+  .avatar{
+    width:54px;height:54px;border-radius:14px;flex:0 0 auto;
+    background:var(--sage-soft);color:#2F4A38;display:flex;align-items:center;justify-content:center;
+    font-size:20px;font-weight:700;
+  }
+  .patient-head .who{min-width:180px}
+  .patient-head .who h3{margin:0;font-size:17px}
+  .patient-head .who .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--chip-bg);color:var(--ink)}
+  .pill.ok{background:var(--sage-wash);border-color:var(--sage-soft);color:var(--sage-600)}
+  .head-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    font:inherit;font-size:13px;cursor:pointer;border-radius:9px;padding:8px 13px;
+    border:1px solid var(--line);background:#fff;color:var(--ink);transition:.15s;
+  }
+  .btn:hover{border-color:var(--sage-soft)}
+  .btn.primary{background:var(--sage);border-color:var(--sage);color:#fff;font-weight:600}
+  .btn.primary:hover{background:var(--sage-600)}
+  .btn.ghost{background:transparent}
+  .btn.danger{color:var(--danger);border-color:#E8D2CC}
+
+  .columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 20px 20px}
+  @media(max-width:880px){.columns{grid-template-columns:1fr}}
+  .col{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+  .card{border:1px solid var(--line);border-radius:13px;background:#fff;overflow:hidden}
+  .card>h4{
+    margin:0;padding:11px 14px;font-size:13px;font-weight:700;
+    background:#FBFDF9;border-bottom:1px solid var(--line-soft);
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .card>h4 .hint{font-weight:400;font-size:11.5px;color:var(--muted)}
+  .card-body{padding:12px 14px}
+
+  .course-line{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line-soft)}
+  .course-line:last-child{border-bottom:none}
+  .course-line .t{font-size:13px;font-weight:600}
+  .course-line .s{font-size:12px;color:var(--muted)}
+  .progress{height:7px;border-radius:99px;background:var(--chip-bg);overflow:hidden;margin-top:6px}
+  .progress>i{display:block;height:100%;background:var(--sage-soft);border-radius:99px}
+
+  .row-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-soft)}
+  .row-item:last-child{border-bottom:none}
+  .row-item .dot{width:8px;height:8px;border-radius:50%;background:var(--sage-soft);flex:0 0 auto}
+  .row-item .t{font-size:13px}
+  .row-item .s{font-size:11.5px;color:var(--muted)}
+  .row-item .right{margin-left:auto;font-size:11.5px;color:var(--muted);text-align:right}
+
+  .status{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+  .status.done{background:var(--sage-wash);border-color:var(--sage-soft);color:var(--sage-600)}
+  .status.now{background:var(--amber-wash);border-color:#EAD3AC;color:#9A6A2E}
+
+  .chart-wrap{position:relative}
+  .chart-legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+  .chart-legend b{color:var(--ink);font-weight:600}
+
+  /* chat */
+  .chat{display:flex;flex-direction:column;background:#FBFDF9}
+  .chat-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fff}
+  .chat-head .nm{font-weight:700;font-size:14px}
+  .chat-head .st{font-size:11.5px;color:var(--muted)}
+  .chat-body{padding:14px;display:flex;flex-direction:column;gap:10px;min-height:250px}
+  .bub{max-width:74%;padding:9px 12px;border-radius:14px;font-size:13.5px;position:relative}
+  .bub .time{display:block;font-size:10.5px;color:var(--muted);margin-top:3px}
+  .bub.in{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .bub.out{align-self:flex-end;background:var(--sage-wash);border:1px solid var(--sage-soft);border-bottom-right-radius:4px}
+  .bub .tick{color:var(--sage-600)}
+  .attach{display:inline-flex;gap:7px;align-items:center;margin-top:6px;background:var(--chip-bg);border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:12px}
+  .chat-input{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:#fff;align-items:center}
+  .chat-input .field{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:13.5px;background:#FBFDF9}
+  .iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .iconbtn:hover{border-color:var(--sage-soft);background:var(--sage-wash)}
+
+  /* modal */
+  .modal-scrim{background:#16211B55;border-radius:16px;padding:26px 18px;display:flex;align-items:flex-start;justify-content:center}
+  .modal{background:#fff;border-radius:14px;max-width:520px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.22);overflow:hidden}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line-soft)}
+  .modal-head h3{margin:0;font-size:15px}
+  .modal-body{padding:16px 18px;display:flex;flex-direction:column;gap:13px}
+  .field-label{font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600}
+  .input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:13.5px;background:#FBFDF9}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;transition:.15s}
+  .chip.on{background:var(--sage);border-color:var(--sage);color:#fff;font-weight:600}
+  .switch-row{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .switch{width:42px;height:24px;border-radius:99px;background:#D9DED6;position:relative;flex:0 0 auto}
+  .switch.on{background:var(--sage)}
+  .switch i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}
+  .switch.on i{left:21px}
+  .modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 18px;border-top:1px solid var(--line-soft);background:#FBFDF9}
+  .note{font-size:12px;color:var(--muted)}
+
+  /* meeting link */
+  .meet-link{display:flex;gap:8px;align-items:center;background:var(--sage-wash);border:1px solid var(--sage-soft);border-radius:10px;padding:9px 12px;font-size:13px}
+  .meet-link code{font-weight:600;color:var(--sage-600);word-break:break-all}
+  .provider{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:3px 8px;background:var(--chip-bg)}
+
+  /* phone (пациент) frame */
+  .phone{
+    width:360px;margin:0 auto;background:#0F1713;border-radius:40px;padding:12px;
+    box-shadow:0 18px 50px rgba(30,45,35,.28);
+  }
+  .phone .screen-in{
+    background:#F4F1E8;border-radius:30px;overflow:hidden;min-height:660px;display:flex;flex-direction:column;
+  }
+  .phone .statusbar{display:flex;justify-content:space-between;padding:10px 18px 4px;font-size:12px;color:var(--muted);background:transparent}
+  .phone .app-title{font-size:14px;font-weight:700;padding:2px 18px 10px}
+  .phone .app-title .role{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  .phone-body{padding:0 14px 14px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+  .pcard h4{margin:0 0 8px;font-size:14px}
+  .pcard .sub{font-size:12px;color:var(--muted)}
+  .phone .chat-body{min-height:360px;flex:1}
+  .big-btn{width:100%;font:inherit;font-size:14px;font-weight:600;border:none;border-radius:12px;padding:13px;cursor:pointer;background:var(--sage);color:#fff}
+  .big-btn.ghost{background:var(--sage-wash);color:var(--sage-600);border:1px solid var(--sage-soft)}
+  .tabbar{display:flex;border-top:1px solid var(--line);background:#fff}
+  .tabbar div{flex:1;text-align:center;padding:10px 4px;font-size:11px;color:var(--muted)}
+  .tabbar div.on{color:var(--sage);font-weight:700}
+  .reminder{display:flex;gap:10px;align-items:center;background:var(--amber-wash);border:1px solid #EAD3AC;border-radius:12px;padding:11px 12px}
+  .reminder .ico{font-size:18px}
+  .reminder .t{font-size:12.5px}
+  .reminder .t b{display:block;font-size:13px}
+
+  .two-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  @media(max-width:900px){.two-up{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">HealthDiary
+    <small>макеты доработки «взаимодействие врач ↔ пациент»</small>
+  </div>
+  <div class="tag">эскиз · не рабочая версия</div>
+</div>
+
+<div class="notice">
+  Это <b>макеты экранов</b> для обсуждения, а не реализация. Динамика по опросам, назначение опросов, расписание и связь «врач↔пациент» в проекте уже есть; здесь показано, как поверх них достраиваются <b>чат</b>, <b>личное дело</b>, <b>назначение препарата с напоминаниями</b> и <b>видеовстреча через внешний сервис</b>.
+</div>
+
+<nav class="nav">
+  <span class="group-label">Врач · кабинет</span>
+  <button class="active" data-screen="doctor-record">Личное дело</button>
+  <button data-screen="doctor-chat">Чат с пациентом</button>
+  <button data-screen="doctor-med">Назначить препарат</button>
+  <button data-screen="doctor-video">Видеоконсультация</button>
+  <span class="sep"></span>
+  <span class="group-label">Пациент · приложение</span>
+  <button data-screen="patient-chat">Чат</button>
+  <button data-screen="patient-med">Мои назначения</button>
+  <button data-screen="patient-video">Видеовстреча</button>
+</nav>
+
+<main class="stage">
+
+  <!-- ============ ВРАЧ: ЛИЧНОЕ ДЕЛО ============ -->
+  <section class="screen active" id="screen-doctor-record">
+    <div class="screen-title"><h2>Личное дело пациента</h2><span class="side">кабинет врача · единый экран вместо разрозненных карточек</span></div>
+    <div class="desk">
+      <div class="desk-top"><span class="dots"><i></i><i></i><i></i></span><span class="addr">healthdiary.ru / кабинет врача</span></div>
+
+      <div class="patient-head">
+        <div class="avatar">АС</div>
+        <div class="who">
+          <h3>Анна Смирнова</h3>
+          <div class="sub">34 года · Жен · +7 912 000-00-00</div>
+          <div style="margin-top:6px"><span class="pill ok">● Подтверждённый пациент</span> <span class="pill">ID 88412</span></div>
+        </div>
+        <div class="head-actions">
+          <button class="btn ghost">📄 Документы</button>
+          <button class="btn">Назначить опрос</button>
+          <button class="btn">💊 Назначить препарат</button>
+          <button class="btn primary">📹 Консультация</button>
+        </div>
+      </div>
+
+      <div class="columns">
+        <div class="col">
+          <div class="card">
+            <h4>Курс ведения <span class="hint">терапия · 21 день</span></h4>
+            <div class="card-body">
+              <div class="course-line"><div><div class="t">День 9 из 21</div><div class="s">старт 5 марта · контроль 26 марта</div></div><span class="status now">активен</span></div>
+              <div class="progress"><i style="width:43%"></i></div>
+              <div class="course-line"><div><div class="t">Шкала тревоги</div><div class="s">ежедневно · 19:00</div></div><span class="status done">идёт</span></div>
+              <div class="course-line"><div><div class="t">Дневник настроения</div><div class="s">2 раза в день</div></div><span class="status done">идёт</span></div>
+              <div class="course-line"><div><div class="t">Препарат · 25 мг</div><div class="s">2 раза в день · 3 недели</div></div><span class="status now">приём</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>Прохождения</h4>
+            <div class="card-body">
+              <div class="row-item"><span class="dot"></span><div><div class="t">Шкала тревоги</div><div class="s">вчера · 19:04 · 7 из 7</div></div><span class="right status done">завершён</span></div>
+              <div class="row-item"><span class="dot"></span><div><div class="t">Дневник настроения (вечер)</div><div class="s">вчера · 21:12 · 5 из 5</div></div><span class="right status done">завершён</span></div>
+              <div class="row-item"><span class="dot"></span><div><div class="t">Шкала тревоги</div><div class="s">сегодня · 19:00 · план</div></div><span class="right status">ожидается</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card">
+            <h4>Динамика <span class="hint">Шкала тревоги · баллы по дням</span></h4>
+            <div class="card-body">
+              <div class="chart-legend"><span><b>—</b> балл</span><span>─ ─ целевая зона</span></div>
+              <svg viewBox="0 0 440 150" width="100%" height="150" role="img" aria-label="Динамика по шкале">
+                <rect x="0" y="0" width="440" height="150" fill="#fff"/>
+                <line x1="40" y1="24" x2="420" y2="24" stroke="#E3B3A7" stroke-dasharray="5 5"/>
+                <text x="42" y="18" font-size="10" fill="#B35B4A">целевая зона</text>
+                <line x1="40" y1="20" x2="40" y2="130" stroke="#E4E0D4"/>
+                <line x1="40" y1="130" x2="420" y2="130" stroke="#E4E0D4"/>
+                <polyline fill="none" stroke="#5F7D67" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+                  points="40,60 82,72 124,50 166,66 208,40 250,52 292,34 334,40 376,26 418,30"/>
+                <g fill="#5F7D67">
+                  <circle cx="40" cy="60" r="3.5"/><circle cx="82" cy="72" r="3.5"/><circle cx="124" cy="50" r="3.5"/>
+                  <circle cx="166" cy="66" r="3.5"/><circle cx="208" cy="40" r="3.5"/><circle cx="250" cy="52" r="3.5"/>
+                  <circle cx="292" cy="34" r="3.5"/><circle cx="334" cy="40" r="3.5"/><circle cx="376" cy="26" r="3.5"/>
+                  <circle cx="418" cy="30" r="3.5"/>
+                </g>
+                <g font-size="9.5" fill="#7A8A7E">
+                  <text x="36" y="137">5 мар</text><text x="200" y="137">12 мар</text><text x="410" y="137">сегодня</text>
+                </g>
+              </svg>
+              <div class="row-item" style="margin-top:8px"><span class="dot"></span><div><div class="t">Тренд за 9 дней</div></div><span class="right" style="color:var(--sage-600);font-weight:700">−38% ▼</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>Чат с пациентом <span class="hint">3 новых</span></h4>
+            <div class="card-body">
+              <div class="row-item"><span class="dot"></span><div><div class="t">«Поднялся пульс после вечерней дозы…»</div><div class="s">сегодня · 09:12</div></div></div>
+              <div class="row-item"><span class="dot"></span><div><div class="t">«Появилась тревожность, что делать?»</div><div class="s">вчера · 22:40</div></div></div>
+              <button class="btn primary" style="width:100%;margin-top:10px">Открыть чат →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ВРАЧ: ЧАТ ============ -->
+  <section class="screen" id="screen-doctor-chat">
+    <div class="screen-title"><h2>Чат с пациентом</h2><span class="side">кабинет врача · история сохраняется в личное дело</span></div>
+    <div class="desk">
+      <div class="desk-top"><span class="dots"><i></i><i></i><i></i></span><span class="addr">кабинет врача / Анна Смирнова / чат</span></div>
+      <div class="chat">
+        <div class="chat-head">
+          <div class="avatar" style="width:38px;height:38px;font-size:14px">АС</div>
+          <div><div class="nm">Анна Смирнова</div><div class="st">была 5 минут назад</div></div>
+          <div style="margin-left:auto" class="pill">курс · день 9</div>
+        </div>
+        <div class="chat-body">
+          <div class="bub in">Добрый день! После вечерней дозы поднялся пульс, и стало тревожно. Это нормально?<span class="time">вчера 22:40</span></div>
+          <div class="bub out">Доброе утро! Посмотрел вашу динамику по шкале — балл снижается. Лёгкое учащение в первые дни бывает. Продолжайте, дозу не меняем.<span class="time">сегодня 09:04 <span class="tick">✓✓</span></span></div>
+          <div class="bub in">Хорошо, спасибо. Прикрепила дневник давления за неделю.<span class="time">сегодня 09:10</span>
+            <span class="attach">📄 давление_неделя.pdf · 240 КБ</span>
+          </div>
+          <div class="bub in">И ещё: на выходных очень тревожно к вечеру.<span class="time">сегодня 09:12</span></div>
+        </div>
+        <div class="chat-input">
+          <button class="iconbtn" title="Прикрепить документ">📎</button>
+          <input class="field" placeholder="Написать пациенту…">
+          <button class="iconbtn primary" style="background:var(--sage);border-color:var(--sage);color:#fff" title="Отправить">➤</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ВРАЧ: НАЗНАЧИТЬ ПРЕПАРАТ ============ -->
+  <section class="screen" id="screen-doctor-med">
+    <div class="screen-title"><h2>Назначить препарат</h2><span class="side">кабинет врача · назначение + напоминания пациенту</span></div>
+    <div class="desk">
+      <div class="desk-top"><span class="dots"><i></i><i></i><i></i></span><span class="addr">кабинет врача / Анна Смирнова</span></div>
+      <div class="modal-scrim">
+        <div class="modal">
+          <div class="modal-head"><h3>Назначение препарата</h3><span class="pill">Анна Смирнова</span></div>
+          <div class="modal-body">
+            <div><div class="field-label">Препарат</div><input class="input" value="Гидроксизин"></div>
+            <div style="display:flex;gap:10px">
+              <div style="flex:1"><div class="field-label">Доза</div><input class="input" value="25 мг"></div>
+              <div style="flex:1"><div class="field-label">Длительность</div><input class="input" value="3 недели"></div>
+            </div>
+            <div><div class="field-label">Режим приёма</div>
+              <div class="chips">
+                <button class="chip">Утро</button>
+                <button class="chip on">День</button>
+                <button class="chip on">Вечер</button>
+                <button class="chip">На ночь</button>
+                <button class="chip">До еды</button>
+                <button class="chip on">После еды</button>
+              </div>
+            </div>
+            <div class="switch-row">
+              <div><div style="font-size:13.5px;font-weight:600">Напоминания пациенту</div><div class="note">пуш-уведомления о приёме</div></div>
+              <div class="switch on"><i></i></div>
+            </div>
+            <div style="display:flex;gap:10px">
+              <div style="flex:1"><div class="field-label">Начало</div><input class="input" value="5 марта"></div>
+              <div style="flex:1"><div class="field-label">Приём в</div><input class="input" value="09:00, 21:00"></div>
+            </div>
+            <div class="note">Назначение попадёт в личное дело пациента и в его раздел «Мои назначения» в приложении.</div>
+          </div>
+          <div class="modal-foot"><button class="btn ghost">Отмена</button><button class="btn primary">Назначить</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ВРАЧ: ВИДЕОКОНСУЛЬТАЦИЯ ============ -->
+  <section class="screen" id="screen-doctor-video">
+    <div class="screen-title"><h2>Видеоконсультация</h2><span class="side">кабинет врача · встреча создаётся во внешнем сервисе, ссылка — пациенту</span></div>
+    <div class="desk">
+      <div class="desk-top"><span class="dots"><i></i><i></i><i></i></span><span class="addr">кабинет врача / консультации</span></div>
+      <div class="columns">
+        <div class="col">
+          <div class="card">
+            <h4>Новая консультация</h4>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+              <div><div class="field-label">Пациент</div><input class="input" value="Анна Смирнова"></div>
+              <div style="display:flex;gap:10px">
+                <div style="flex:1"><div class="field-label">Дата</div><input class="input" value="14 марта"></div>
+                <div style="flex:1"><div class="field-label">Время</div><input class="input" value="16:00"></div>
+              </div>
+              <div><div class="field-label">Сервис</div><span class="provider">🟣 Яндекс Телемост · встреча по ссылке</span></div>
+              <button class="btn primary">Создать встречу и отправить пациенту</button>
+              <div class="meet-link">Ссылка: <code>https://telemost.yandex.ru/j/8123456789</code> <button class="btn ghost" style="padding:5px 9px">копировать</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <h4>Ближайшие консультации</h4>
+            <div class="card-body">
+              <div class="row-item"><span class="dot"></span><div><div class="t">Анна Смирнова</div><div class="s">14 марта · 16:00 · Телемост</div></div><span class="right status now">ждёт</span></div>
+              <div class="row-item"><span class="dot"></span><div><div class="t">Дмитрий К. (онлайн-приём)</div><div class="s">14 марта · 17:30 · Телемост</div></div><span class="right status">запланирована</span></div>
+              <div class="row-item"><span class="dot"></span><div><div class="t">Ольга Н. (контроль терапии)</div><div class="s">16 марта · 11:00 · Телемост</div></div><span class="right status">запланирована</span></div>
+              <div class="note" style="margin-top:8px">Во время звонка врач может открыть шкалу и заполнить её вместе с пациентом — как «Заполнить на приёме».</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПАЦИЕНТ: ЧАТ ============ -->
+  <section class="screen" id="screen-patient-chat">
+    <div class="screen-title"><h2>Чат с врачом</h2><span class="side">приложение пациента</span></div>
+    <div class="phone">
+      <div class="screen-in">
+        <div class="statusbar"><span>09:12</span><span>▲ ▲ ▲</span></div>
+        <div class="app-title">Чат с врачом <span class="role">Доктор И. Петрова · ответ в оговорённое время</span></div>
+        <div class="phone-body">
+          <div class="chat" style="border-radius:14px;border:1px solid var(--line)">
+            <div class="chat-body">
+              <div class="bub in">Добрый день! После вечерней дозы поднялся пульс, и стало тревожно. Это нормально?<span class="time">вчера 22:40</span></div>
+              <div class="bub out">Доброе утро! Посмотрел вашу динамику — балл снижается. Лёгкое учащение в первые дни бывает. Дозу не меняем.<span class="time">сегодня 09:04 ✓✓</span></div>
+              <div class="bub in">Прикрепила дневник давления за неделю.<span class="time">сегодня 09:10</span><span class="attach">📄 давление_неделя.pdf</span></div>
+            </div>
+            <div class="chat-input"><button class="iconbtn">📎</button><input class="field" placeholder="Сообщение…"><button class="iconbtn" style="background:var(--sage);color:#fff;border-color:var(--sage)">➤</button></div>
+          </div>
+          <div class="note" style="text-align:center">Переписка сохраняется в ваше личное дело у врача.</div>
+        </div>
+        <div class="tabbar"><div>Главная</div><div>Опросы</div><div class="on">Чат</div><div>Мои назначения</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПАЦИЕНТ: НАЗНАЧЕНИЯ ============ -->
+  <section class="screen" id="screen-patient-med">
+    <div class="screen-title"><h2>Мои назначения</h2><span class="side">приложение пациента · препарат и опросы</span></div>
+    <div class="phone">
+      <div class="screen-in">
+        <div class="statusbar"><span>09:12</span><span>▲ ▲ ▲</span></div>
+        <div class="app-title">Мои назначения <span class="role">от доктора И. Петровой</span></div>
+        <div class="phone-body">
+          <div class="reminder"><span class="ico">⏰</span><div class="t"><b>Следующий приём через 1 ч 20 мин</b>Гидроксизин 25 мг · 09:00 — приём пропущен? отметить</div></div>
+
+          <div class="pcard">
+            <h4>💊 Гидроксизин 25 мг</h4>
+            <div class="sub">2 раза в день · после еды · курс 3 недели</div>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:7px">
+              <div class="row-item"><span class="dot"></span><div class="t">Утро · 09:00</div><span class="right status done">принято</span></div>
+              <div class="row-item"><span class="dot"></span><div class="t">Вечер · 21:00</div><span class="right status">ожидается</span></div>
+            </div>
+            <div class="progress" style="margin-top:10px"><i style="width:43%"></i></div>
+            <div class="sub" style="margin-top:5px">день 9 из 21</div>
+          </div>
+
+          <div class="pcard">
+            <h4>📋 Опросы курса</h4>
+            <div class="row-item"><span class="dot"></span><div class="t">Шкала тревоги</div><span class="right status done">сегодня 19:00</span></div>
+            <div class="row-item"><span class="dot"></span><div class="t">Дневник настроения (утро)</div><span class="right status done">заполнен</span></div>
+          </div>
+
+          <button class="big-btn">Написать врачу</button>
+        </div>
+        <div class="tabbar"><div>Главная</div><div>Опросы</div><div>Чат</div><div class="on">Мои назначения</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПАЦИЕНТ: ВИДЕОВСТРЕЧА ============ -->
+  <section class="screen" id="screen-patient-video">
+    <div class="screen-title"><h2>Видеовстреча</h2><span class="side">приложение пациента · подключение по ссылке</span></div>
+    <div class="phone">
+      <div class="screen-in">
+        <div class="statusbar"><span>09:12</span><span>▲ ▲ ▲</span></div>
+        <div class="app-title">Видеоконсультация <span class="role">онлайн-приём</span></div>
+        <div class="phone-body">
+          <div class="pcard" style="text-align:center">
+            <div style="font-size:34px;margin:4px 0 8px">📹</div>
+            <h4 style="font-size:16px">Видеоконсультация</h4>
+            <div class="sub">Доктор И. Петрова · невролог</div>
+            <div style="margin:12px 0;font-size:15px;font-weight:700">14 марта · 16:00</div>
+            <span class="provider">🟣 Яндекс Телемост · встреча по ссылке</span>
+          </div>
+          <div class="reminder"><span class="ico">🔔</span><div class="t"><b>Напоминание за 15 минут</b>придёт пуш-уведомление</div></div>
+          <button class="big-btn">Подключиться к встрече</button>
+          <button class="big-btn ghost">Документы к консультации (2)</button>
+          <div class="note" style="text-align:center">Врач может открыть шкалу и заполнить её вместе с вами в звонке.</div>
+        </div>
+        <div class="tabbar"><div>Главная</div><div>Опросы</div><div>Чат</div><div>Мои назначения</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  (function(){
+    var nav=document.querySelector('.nav');
+    nav.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-screen]');
+      if(!b) return;
+      var name=b.getAttribute('data-screen');
+      nav.querySelectorAll('button[data-screen]').forEach(function(x){x.classList.toggle('active',x===b)});
+      document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('active',s.id==='screen-'+name)});
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    // демо: переключение чипов и тумблера в макете
+    document.querySelectorAll('.chips').forEach(function(g){
+      g.addEventListener('click',function(e){
+        var c=e.target.closest('.chip'); if(c) c.classList.toggle('on');
+      });
+    });
+    document.querySelectorAll('.switch').forEach(function(s){
+      s.addEventListener('click',function(){s.classList.toggle('on')});
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru" data-hd-theme="light" data-hd-lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthDiary — Кабинет аналитика</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+/* v270: облегчённый режим для слабых машин (hd-lite на <html> до отрисовки):
+   4 и меньше ядер, 4 ГБ памяти и меньше или prefers-reduced-motion.
+   Ручная проверка: localStorage healthdiary_lite_mode_v1 = '1' | '0'. */
+(function(){
+  var lite=false;
+  try{
+    var manual=localStorage.getItem('healthdiary_lite_mode_v1');
+    if(manual==='1')lite=true;
+    else if(manual!=='0'){
+      var cores=Number(navigator.hardwareConcurrency)||8;
+      var memory=Number(navigator.deviceMemory)||8;
+      var still=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      lite=cores<=4||memory<=4||still;
+    }
+  }catch(e){}
+  if(lite)document.documentElement.classList.add('hd-lite');
+})();
+</script>
+<!-- Каскад 01→08: те же файлы, что @import в css/style.css, но без последовательных запросов.
+     css/style.css остаётся точкой входа-описанием и проверяется tools/check-project.mjs. -->
+<link rel="stylesheet" href="css/01-core-dashboard-builder.css">
+<link rel="stylesheet" href="css/02-auth-roles-create-analytics.css">
+<link rel="stylesheet" href="css/03-platform-and-builder-foundation.css">
+<link rel="stylesheet" href="css/04-profile-and-global-refinements.css">
+<link rel="stylesheet" href="css/05-design-system-and-canvas.css">
+<link rel="stylesheet" href="css/06-builder-connections.css">
+<link rel="stylesheet" href="css/07-question-settings-and-scoring.css">
+<link rel="stylesheet" href="css/08-medical-dialogs-and-final-overrides.css">
+<script>
+/* v195: тема и язык кабинета читаются до первой отрисовки — иначе при reload
+   была бы вспышка светлой темы. Настройки те же, что у переключателей в
+   «Оформлении» (localStorage healthdiary_doctor_settings_v1).
+   v196: здесь же выставляется размер текста (data-hd-font → --hd-font-scale),
+   чтобы кабинет не «прыгал» после загрузки скриптов. */
+(function(){
+  var theme='light',lang='ru',font='normal';
+  try{
+    var saved=JSON.parse(localStorage.getItem('healthdiary_doctor_settings_v1')||'{}')||{};
+    if(saved.theme==='dark'||saved.theme==='light')theme=saved.theme;
+    if(saved.language==='en')lang='en';
+    if(saved.fontSize==='large'||saved.fontSize==='xlarge')font=saved.fontSize;
+  }catch(e){}
+  var root=document.documentElement;
+  root.setAttribute('data-hd-theme',theme);
+  root.setAttribute('data-hd-lang',lang);
+  root.setAttribute('lang',lang);
+  root.setAttribute('data-hd-font',font);
+  root.style.colorScheme=theme;
+})();
+</script></head>
+<body data-page="analytics">
+<div class="screen active analytics-v24-screen hd-cab-shell" id="analyticsScreen">
+<aside aria-label="Разделы кабинета аналитика" class="hd-cab-sidebar">
+<div aria-hidden="true" class="hd-cab-botanical"><svg viewBox="0 0 240 420"><path d="M124 412C118 316 92 226 30 132"></path><path d="M132 342C106 346 74 330 56 300C90 296 116 310 132 336"></path><path d="M126 278C152 282 182 264 196 234C162 232 134 246 126 272"></path><path d="M112 214C84 208 60 186 50 154C82 158 104 176 112 208"></path><path d="M94 156C120 152 144 132 152 102C122 108 100 126 94 150"></path><path d="M76 104C100 96 118 74 122 44C96 54 80 74 76 98"></path></svg></div>
+<a class="hd-cab-brand" href="#" onclick="event.preventDefault();hdCabinetGo('patients')" aria-label="HealthDiary — к пациентам">
+<span class="hd-cab-emblem" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"></path><path d="M17 49C27 38 34 28 44 17"></path><path d="M28 38C22 38 17 35 14 30"></path></svg></span>
+<span class="hd-cab-brand-copy"><b>HealthDiary</b><small>Платформа опросов</small></span>
+</a>
+<nav aria-label="Навигация кабинета" class="hd-cab-nav">
+<button aria-current="page" class="hd-cab-nav-item active" data-hd-cab-nav="home" onclick="hdCabinetGo('home')" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-4.6v-5.7H9.6V21H5a1 1 0 0 1-1-1z"></path></svg><span>Главная</span></button>
+<button class="hd-cab-nav-item" data-hd-cab-nav="patients" onclick="hdCabinetGo('patients')" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9.2" cy="8" r="3.2"></circle><path d="M3.6 19.4c.7-3.1 2.7-4.8 5.6-4.8s4.9 1.7 5.6 4.8"></path><path d="M16.2 5.4a2.9 2.9 0 0 1 0 5.2"></path><path d="M17.6 14.9c1.7.6 2.7 2.1 3.1 4.2"></path></svg><span>Пациенты</span><span class="hd-cab-nav-badge" id="hdNavRequestsBadge" hidden></span></button>
+<button class="hd-cab-nav-item" data-hd-cab-nav="history" onclick="hdCabinetGo('history')" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"></circle><path d="M12 7.4V12l3.2 1.9"></path></svg><span>История</span></button>
+<button class="hd-cab-nav-item" data-hd-cab-nav="library" onclick="hdCabinetGo('library')" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="17" rx="2.4" width="13" x="4" y="3.5"></rect><path d="M8 8.2h5M8 12h5M8 15.8h3"></path></svg><span>Мои опросы</span></button>
+<button class="hd-cab-nav-item" data-hd-cab-nav="settings" onclick="hdCabinetGo('settings')" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"></circle><path d="M12 3.6v2.1M12 18.3v2.1M5.3 8.3l1.8 1M16.9 14.7l1.8 1M5.3 15.7l1.8-1M16.9 9.3l1.8-1"></path></svg><span>Настройки</span></button>
+<button class="hd-cab-nav-item" data-hd-cab-nav="instructions" onclick="hdCabinetGo('instructions')" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.4 9.3a2.6 2.6 0 1 1 3.7 2.4c-.9.5-1.4 1-1.4 2"></path><path d="M12 16.9h.01"></path></svg><span>Инструкция</span></button>
+</nav>
+<button class="hd-cab-user" onclick="hdCabinetOpenProfile()" type="button" title="Профиль аналитика">
+<span class="hd-cab-user-avatar" data-hd-cab-user-avatar aria-hidden="true" id="hdCabinetUserAvatar">А</span>
+<span class="hd-cab-user-copy"><b data-hd-cab-user-name id="hdCabinetUserName">Профиль не заполнен</b><small data-hd-cab-user-role id="hdCabinetUserRole">Кабинет аналитика</small></span>
+<span aria-hidden="true" class="hd-cab-user-arrow">→</span>
+</button>
+</aside>
+<div class="hd-cab-main-col">
+<header class="hd-cab-header">
+<div class="hd-cab-header-text">
+<span class="hd-cab-kicker" id="hdCabinetKicker">КАБИНЕТ АНАЛИТИКА</span>
+<h1 class="hd-cab-h1" id="hdCabinetTitle">Главная</h1>
+<p class="hd-cab-lead" hidden id="hdCabinetLead">Смотрите список пациентов, их прохождения опросов и актуальные данные.</p>
+</div>
+<div class="hd-cab-header-actions">
+<div class="hd-cab-menu-wrap analytics-v25-profile-wrap">
+<button aria-controls="analyticsProfileMenu" aria-expanded="false" aria-haspopup="menu" aria-label="Меню профиля аналитика" class="hd-cab-profile" id="analyticsProfileButton" onclick="hdAnalyticsProfileMenuToggle()" type="button">
+<span class="hd-cab-avatar" id="analyticsHeaderAvatar">А</span>
+<span class="hd-cab-profile-copy"><b id="analyticsHeaderName">Профиль не заполнен</b><small id="analyticsHeaderRole">Кабинет аналитика</small></span>
+<span aria-hidden="true" class="hd-cab-profile-arrow"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"></path></svg></span>
+</button>
+<div class="hd-cab-menu analytics-v25-menu" hidden id="analyticsProfileMenu" role="menu" aria-labelledby="analyticsProfileButton">
+<button onclick="hdAnalyticsProfileMenuClose();hdCabinetGo('profile')" role="menuitem" type="button">Мой профиль</button>
+<button onclick="hdAnalyticsProfileAction('role')" role="menuitem" type="button">Сменить роль</button>
+<button class="is-danger" onclick="hdAnalyticsProfileAction('logout')" role="menuitem" type="button">Выйти</button>
+</div>
+</div>
+</div>
+</header>
+<main class="hd-cab-main">
+<section class="hd-cab-view" id="hdCabinetHome">
+<div aria-hidden="true" class="hd-cab-botanical hd-cab-botanical-main"><svg viewBox="0 0 240 420"><path d="M124 412C118 316 92 226 30 132"></path><path d="M132 342C106 346 74 330 56 300C90 296 116 310 132 336"></path><path d="M126 278C152 282 182 264 196 234C162 232 134 246 126 272"></path><path d="M112 214C84 208 60 186 50 154C82 158 104 176 112 208"></path><path d="M94 156C120 152 144 132 152 102C122 108 100 126 94 150"></path></svg></div>
+<section aria-label="Приветствие" class="hd-cab-home-hero">
+<div class="hd-cab-home-greet">
+<span class="hd-cab-home-kicker">КАБИНЕТ АНАЛИТИКА</span>
+<p class="hd-cab-home-hello" id="hdHomeHello">Здравствуйте!</p>
+<p class="hd-cab-home-status" id="hdHomeStatus" role="status">Загружаем данные кабинета…</p>
+</div>
+<div aria-label="Быстрые действия" class="hd-cab-home-actions">
+<button class="hd-cab-home-action is-primary" onclick="hdCabinetFindPatient()" type="button"><span aria-hidden="true" class="hd-cab-home-action-icon"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="M15.6 15.6 20.4 20.4"></path></svg></span>Найти пациента</button>
+<button class="hd-cab-home-action" onclick="hdCabinetGo('library')" type="button"><span aria-hidden="true" class="hd-cab-home-action-icon"><svg viewBox="0 0 24 24"><rect height="12.5" rx="2" width="11.5" x="4" y="7.5"></rect><path d="M8.2 7.5V5.9A1.9 1.9 0 0 1 10.1 4h7.9A1.9 1.9 0 0 1 19.9 5.9v8.1a1.9 1.9 0 0 1-1.9 1.9h-1.2"></path><path d="M7.4 12h4.7M7.4 15.4h3"></path></svg></span>Мои опросы</button>
+</div>
+</section>
+<!-- v294: «Запросы N» на главной. Блок виден только когда пациентам отправлены
+     приглашения и они ещё не ответили: это действие, а не статистика. После
+     подтверждения запрос исчезает, а пациент появляется в «Моих пациентах». -->
+<section aria-label="Запросы пациентам" class="hd-cab-requests-banner" id="hdHomeRequests" hidden>
+<span aria-hidden="true" class="hd-cab-requests-banner-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"></circle><path d="M5.2 19.6c.8-3.4 3.2-5.3 6.8-5.3s6 1.9 6.8 5.3"></path><path d="M17.4 5.2h4.2M19.5 3.1v4.2"></path></svg></span>
+<div class="hd-cab-requests-banner-copy">
+<b>Запросы <span id="hdHomeRequestsCount">0</span></b>
+<span id="hdHomeRequestsText">Ожидают подтверждения</span>
+</div>
+<button class="hd-cab-requests-banner-action" onclick="hdCabinetGo('patients')" type="button">Посмотреть</button>
+</section>
+<section aria-label="Сводка кабинета" class="hd-cab-stats" id="hdHomeKpi">
+<article class="hd-cab-stat">
+<span aria-hidden="true" class="hd-cab-stat-icon tone-green"><svg viewBox="0 0 24 24"><path d="M4.6 16.6a7.4 7.4 0 0 1 14.8 0"></path><path d="M3.6 16.6h16.8"></path><path d="m12 16.6 4.4-5.2"></path></svg></span>
+<div><small>Прохождение опросов</small><strong id="hdHomeKpiPercent">—</strong><em id="hdHomeKpiPercentHint">доля завершённых</em></div>
+</article>
+<article class="hd-cab-stat">
+<span aria-hidden="true" class="hd-cab-stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.5"></circle><path d="M5 20c.9-3.8 3.4-5.8 7-5.8s6.1 2 7 5.8"></path></svg></span>
+<div><small>Мои пациенты</small><strong id="hdHomeKpiPatients">—</strong><em id="hdHomeKpiPatientsHint">в моём списке</em></div>
+</article>
+<article class="hd-cab-stat">
+<span aria-hidden="true" class="hd-cab-stat-icon tone-violet"><svg viewBox="0 0 24 24"><rect height="17" rx="2.4" width="13" x="4" y="3.5"></rect><path d="M8 8.2h5M8 12h5M8 15.8h3"></path></svg></span>
+<div><small>Активные опросы</small><strong id="hdHomeKpiSurveys">—</strong><em id="hdHomeKpiSurveysHint">из последних прохождений</em></div>
+</article>
+<article class="hd-cab-stat">
+<span aria-hidden="true" class="hd-cab-stat-icon tone-sand"><svg viewBox="0 0 24 24"><rect height="16" rx="2.4" width="15" x="4.5" y="4"></rect><path d="M9 4v-1.4M15 4v-1.4M8 10l2.2 2.2L14 8.4"></path></svg></span>
+<div><small>Завершено прохождений</small><strong id="hdHomeKpiCompleted">—</strong><em id="hdHomeKpiCompletedHint">за всё время</em></div>
+</article>
+</section>
+<!-- v228: «Главная» — общая аналитика врача вместо рабочего дня: новости
+     кабинета (лента /api/clinician/history), график завершённых прохождений
+     по дням и KPI выше. Новости и график питаются одним запросом истории.
+     v243: новости — только события о людях и наблюдении, а графиков теперь три
+     («Пациенты», «Прохождения опросов», «Доля прохождений») на одном периоде. -->
+<section aria-labelledby="hdHomeNewsTitle" class="hd-cab-panel hd-cab-home-news">
+<div class="hd-cab-panel-head">
+<div><span class="hd-cab-panel-kicker">НОВОСТИ КАБИНЕТА</span><h2 id="hdHomeNewsTitle">Новости</h2></div>
+<div class="hd-cab-panel-actions"><button class="hd-cab-ghost" onclick="hdCabinetGo('history')" type="button">Вся история →</button></div>
+</div>
+<p class="hd-cab-panel-hint">События о людях и наблюдении: кто добавлен в ваши пациенты, кто отказался от наблюдения, кто отменил опрос.</p>
+<div class="hd-cab-home-news-list" id="hdHomeNews"><p class="hd-cab-loading">Загружаем новости…</p></div>
+</section>
+<!-- v243: «Общая аналитика» — три визуализации на одном периоде 7/30 дней.
+     Каждая карточка живёт в своём контейнере: ошибка одного источника не
+     обнуляет два других. Данные — уже загруженные пациенты и лента истории. -->
+<section aria-labelledby="hdHomeChartTitle" class="hd-cab-panel hd-cab-home-chart-panel">
+<div class="hd-cab-panel-head">
+<div><span class="hd-cab-panel-kicker">АНАЛИТИКА</span><h2 id="hdHomeChartTitle">Общая аналитика</h2></div>
+<div aria-label="Период графиков" class="hd-cab-chips" role="group">
+<button aria-pressed="true" class="hd-cab-chip active" data-hd-home-chart-range="7" onclick="hdHomeChartRange(7)" type="button">7 дней</button>
+<button aria-pressed="false" class="hd-cab-chip" data-hd-home-chart-range="30" onclick="hdHomeChartRange(30)" type="button">30 дней</button>
+<button aria-pressed="false" class="hd-cab-chip" data-hd-home-chart-range="all" onclick="hdHomeChartRange('all')" type="button">Всё время</button>
+</div>
+</div>
+<p class="hd-cab-panel-hint">Пациенты, прохождения и доля завершённых. Период применяется ко всем трём графикам; «Всё время» считает от самой ранней даты в ваших данных. Источник — уже загруженные пациенты и лента событий кабинета.</p>
+<div class="hd-cab-home-charts" id="hdHomeChart">
+<article class="hd-home-metric" data-hd-home-metric="patients">
+<div class="hd-home-metric-head"><h3>Пациенты</h3><span class="hd-home-metric-note">накопительно по дням</span></div>
+<div class="hd-home-metric-body" id="hdHomeChartPatients"><p class="hd-cab-loading">Загружаем данные…</p></div>
+</article>
+<article class="hd-home-metric" data-hd-home-metric="passages">
+<div class="hd-home-metric-head"><h3>Прохождения опросов</h3><span class="hd-home-metric-note">завершено по дням</span></div>
+<div class="hd-home-metric-body" id="hdHomeChartPassages"><p class="hd-cab-loading">Загружаем данные…</p></div>
+</article>
+<article class="hd-home-metric is-share" data-hd-home-metric="share">
+<div class="hd-home-metric-head"><h3>Доля прохождений</h3><span class="hd-home-metric-note">завершено / назначено</span></div>
+<div class="hd-home-metric-body" id="hdHomeChartShare"><p class="hd-cab-loading">Загружаем данные…</p></div>
+</article>
+</div>
+</section>
+</section>
+<section class="hd-cab-view" hidden id="hdCabinetPatients">
+<section aria-label="Поиск и фильтры" class="hd-cab-toolbar">
+<label class="hd-cab-search" for="clientSearch">
+<span aria-hidden="true" class="hd-cab-search-icon"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="M15.6 15.6 20.4 20.4"></path></svg></span>
+<input aria-label="Поиск пациента" autocomplete="off" id="clientSearch" oninput="renderAnalyticsClients()" placeholder="Имя, фамилия или почта" type="search"/>
+</label>
+<div class="hd-cab-filters" id="hdCabinetFilters" hidden>
+<label class="hd-cab-filter"><span>Статус</span><select id="hdFilterStatus" onchange="hdClinicianFiltersChanged()"><option value="all">Все</option><option value="completed">Завершён</option><option value="progress">В работе</option></select></label>
+<label class="hd-cab-filter"><span>Опрос</span><select id="hdFilterSurvey" onchange="hdClinicianFiltersChanged()"><option value="all">Все опросы</option></select></label>
+<button class="hd-cab-filter-desc" data-hd-filter-survey-info hidden onclick="hdCabinetOpenFilterSurveyDescription()" title="Описание опроса" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 11.1v5.1"></path><path d="M12 8h.01"></path></svg><span class="hd-cab-filter-desc-label">Описание опроса</span><span class="hd-cab-sr" data-hd-filter-survey-name></span></button>
+<label class="hd-cab-filter"><span>Период</span><select id="hdFilterPeriod" onchange="hdClinicianFiltersChanged()"><option value="all">Все время</option><option value="7">7 дней</option><option value="30">30 дней</option></select></label>
+<button class="hd-cab-filter-reset" onclick="hdClinicianResetFilters(true)" title="Сбросить поиск и фильтры" type="button">Сбросить</button>
+</div>
+</section>
+<!-- v294: «Запросы» — ожидающие подтверждения пациенты. Это не строки
+     «Моих пациентов»: до согласия врачу не показываются ни почта, ни карточка,
+     ни прохождения. Отсюда запрос можно отменить. -->
+<section aria-labelledby="hdCabinetRequestsTitle" class="hd-cab-panel hd-cab-requests" hidden id="hdCabinetRequests">
+<div class="hd-cab-panel-head">
+<div><span class="hd-cab-panel-kicker">ЗАПРОСЫ</span><h2 id="hdCabinetRequestsTitle">Ожидают подтверждения</h2></div>
+<div class="hd-cab-panel-actions">
+<span aria-live="polite" class="hd-cab-requests-count" id="hdCabinetRequestsCount">0</span>
+<button class="hd-cab-ghost" onclick="hdClinicianLoadRequests()" type="button">Обновить</button>
+</div>
+</div>
+<p class="hd-cab-panel-hint">Пациент подтверждает запрос в мобильном приложении. Пока он не ответил, его карточка и результаты недоступны; после подтверждения он появится в «Моих пациентах».</p>
+<div class="hd-cab-requests-list" id="hdCabinetRequestsList"></div>
+</section>
+<div class="hd-cab-grid">
+<section class="hd-cab-panel hd-cab-table-panel">
+<div class="hd-cab-panel-head">
+<div><span class="hd-cab-panel-kicker">СПИСОК ПАЦИЕНТОВ</span><h2>Мои пациенты</h2></div>
+<div class="hd-cab-panel-actions">
+<button class="hd-cab-primary hd-cab-add-patient" onclick="hdClinicianAddPatientOpen()" type="button">Добавить пациента</button>
+<button class="hd-cab-ghost" onclick="hdCabinetRefresh()" type="button">Обновить</button>
+</div>
+</div>
+<div aria-hidden="true" class="hd-cab-table-head">
+<span>Пациент</span><span>Почта</span><span>Прохождение</span><span>Статус</span><span></span><span></span>
+</div>
+<div class="analytics-v24-client-list hd-cab-table" id="analyticsClientList"><p class="hd-cab-loading">Загружаем пациентов…</p></div>
+</section>
+<aside aria-labelledby="hdCabinetActiveTitle" class="hd-cab-panel hd-cab-side-panel">
+<div class="hd-cab-panel-head">
+<div><span class="hd-cab-panel-kicker">НА ЧТО ОБРАТИТЬ ВНИМАНИЕ</span><h2 id="hdCabinetActiveTitle">Активные опросы</h2></div>
+<button class="hd-cab-ghost" onclick="hdCabinetGo('library')" type="button">Мои опросы →</button>
+</div>
+<p class="hd-cab-panel-hint">Опросы из последних прохождений пациентов.</p>
+<div class="hd-cab-active-list" id="hdCabinetActiveList"><p class="hd-cab-empty">Пока нет данных с сервера.</p></div>
+</aside>
+</div>
+</section>
+<!-- v225: «История» кабинета. Два источника: удалённые пациенты
+     (GET /api/clinician/patients/removed) с кнопкой «Вернуть» и лента событий
+     (GET /api/clinician/history?limit=50). Экран скрытых пациентов (v223)
+     больше не показывается: удаление пациента — DELETE .../mine, возврат —
+     .../restore, лента это фиксирует. -->
+<section class="hd-cab-view" hidden id="hdCabinetHistory">
+<div class="hd-cab-grid">
+<section aria-labelledby="hdHistoryEventsTitle" class="hd-cab-panel hd-cab-history-feed-panel">
+<div class="hd-cab-panel-head">
+<div><span class="hd-cab-panel-kicker">ЛЕНТА КАБИНЕТА</span><h2 id="hdHistoryEventsTitle">События</h2></div>
+<div class="hd-cab-panel-actions"><span class="hd-cab-panel-note" id="hdHistoryCount"></span>
+<button class="hd-cab-ghost" onclick="hdHistoryReload(true)" type="button">Обновить</button></div>
+</div>
+<p class="hd-cab-panel-hint">Добавления и удаления пациентов, заметки и завершённые опросы — последние 50 событий, новые сверху.</p>
+<div class="hd-history-feed" id="hdHistoryEvents"><p class="hd-cab-loading">Загружаем события…</p></div>
+</section>
+<aside aria-labelledby="hdHistoryRemovedTitle" class="hd-cab-panel hd-cab-side-panel hd-cab-history-removed-panel">
+<div class="hd-cab-panel-head">
+<div><span class="hd-cab-panel-kicker">УБРАНЫ ИЗ КАБИНЕТА</span><h2 id="hdHistoryRemovedTitle">Удалённые пациенты</h2></div>
+</div>
+<p class="hd-cab-panel-hint">Эти пациенты убраны из «Моих пациентов». Прохождения, ответы и заметки сохранены: «Вернуть» снова добавит пациента в список и в статистику.</p>
+<div class="hd-history-removed" id="hdHistoryRemoved"><p class="hd-cab-loading">Загружаем удалённых пациентов…</p></div>
+</aside>
+</div>
+</section>
+<section class="hd-cab-view" hidden id="hdProfileScreen">
+<div class="hd-cab-tabpanels">
+<div aria-label="Профиль аналитика" class="hd-cab-tabpanel" id="hdProfilePanelProfile" role="region">
+<section class="hd-cab-panel">
+<div class="hd-cab-panel-head">
+<div><span class="hd-cab-panel-kicker">ПРОФИЛЬ</span><h2>Данные аналитика</h2></div>
+</div>
+<div class="hd-cab-profile-form" id="hdDoctorProfileForm">
+<div class="hd-cab-profile-top">
+<div class="hd-cab-photo">
+<span aria-hidden="true" class="hd-cab-photo-frame" id="hdDoctorPhoto"><svg viewBox="0 0 32 32"><path d="M16 27C16 19 17 12 24 6C25 15 22 22 16 27Z"></path><path d="M16 27C16 20 12 15 7 13C7 20 10 24 16 27Z"></path><path d="M16 27V8"></path></svg></span>
+<label class="hd-cab-photo-upload" for="hdDoctorPhotoInput">Загрузить фото<input accept="image/*" id="hdDoctorPhotoInput" onchange="hdDoctorPhotoChanged(event)" type="file"/></label>
+</div>
+<div class="hd-cab-profile-name">
+<b id="hdDoctorNamePreview">Имя не указано</b>
+<small id="hdDoctorRolePreview">Добавьте специализацию и должность</small>
+</div>
+</div>
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head"><h3>Личные данные</h3><p>Как к вам обращаться в кабинете.</p></div>
+<div class="hd-cab-form-grid">
+<div class="hd-cab-field"><label for="hdDoctorFirstName">Имя</label><input autocomplete="given-name" id="hdDoctorFirstName" oninput="hdDoctorProfilePreview()" placeholder="Например, Анна" type="text"/></div>
+<div class="hd-cab-field"><label for="hdDoctorLastName">Фамилия</label><input autocomplete="family-name" id="hdDoctorLastName" oninput="hdDoctorProfilePreview()" placeholder="Например, Петрова" type="text"/></div>
+</div>
+</section>
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head"><h3>Клиника</h3><p>Где вы принимаете и кем работаете.</p></div>
+<div class="hd-cab-form-grid">
+<div class="hd-cab-field"><label for="hdDoctorSpeciality">Специализация</label><input id="hdDoctorSpeciality" oninput="hdDoctorProfilePreview()" placeholder="Например, врач-кардиолог" type="text"/></div>
+<div class="hd-cab-field"><label for="hdDoctorPosition">Должность</label><input id="hdDoctorPosition" oninput="hdDoctorProfilePreview()" placeholder="Например, заведующий отделением" type="text"/></div>
+<div class="hd-cab-field"><label for="hdDoctorClinic">Клиника или место работы</label><input id="hdDoctorClinic" placeholder="Например, городская клиника №1" type="text"/></div>
+<div class="hd-cab-field"><label for="hdDoctorCity">Город</label><input id="hdDoctorCity" placeholder="Например, Москва" type="text"/></div>
+</div>
+</section>
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head"><h3>Контакты</h3></div>
+<div class="hd-cab-form-grid">
+<div class="hd-cab-field"><label for="hdDoctorEmail">Рабочая почта</label><input autocomplete="email" id="hdDoctorEmail" placeholder="name@clinic.ru" type="email"/></div>
+<div class="hd-cab-field"><label for="hdDoctorPhone">Телефон</label><input autocomplete="tel" id="hdDoctorPhone" placeholder="+7 (___) ___-__-__" type="tel"/></div>
+</div>
+</section>
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head"><h3>О себе</h3><p>Коротко о практике и специализации.</p></div>
+<div class="hd-cab-form-grid">
+<div class="hd-cab-field hd-cab-field-wide"><label for="hdDoctorBio">О себе</label><textarea id="hdDoctorBio" placeholder="Коротко о практике и специализации" rows="4"></textarea></div>
+</div>
+</section>
+<div class="hd-cab-form-actions">
+<span aria-live="polite" class="hd-cab-save-note" data-hd-profile-sync="checking" id="hdDoctorSaveNote">Проверяем сохранение на сервере…</span>
+<button class="hd-cab-primary" onclick="hdDoctorProfileSave()" type="button">Сохранить профиль</button>
+</div>
+</div>
+</section>
+</div>
+<div aria-label="Мои опросы" class="hd-cab-tabpanel" hidden id="hdProfilePanelLibrary" role="region">
+<section class="hd-cab-panel analytics-v24-library" hidden id="hdCabinetLibrary">
+<div class="hd-cab-panel-head">
+<div><h2>Мои опросы и поиск</h2></div>
+<div aria-label="Разделы библиотеки" class="hd-cab-chips" id="hdCabinetLibraryTabs" role="group"><button class="hd-cab-chip active" data-hd-library-tab="favorites" onclick="hdCabinetShowFavorites()" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.4 4h11.2v16.4L12 16.2l-5.6 4.2z"></path></svg>Мои опросы</button><button class="hd-cab-chip" data-hd-library-tab="search" onclick="hdCabinetShowSearch()" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="M15.6 15.6 20.4 20.4"></path></svg>Найти опрос</button></div>
+</div>
+<p class="analytics-v24-library-hint" id="hdCabinetLibraryHint">Опросы, которые вы добавили в «Мои опросы». Они показываются первыми при назначении пациенту.</p>
+<div class="analytics-v24-library-search" hidden id="hdCabinetLibrarySearch"><input id="hdCabinetLibraryQuery" oninput="hdCabinetSearchChanged()" onkeydown="if(event.key==='Enter'){event.preventDefault();hdCabinetSearchNow()}" placeholder="Название, автор или точный ID опроса" type="search"/><button onclick="hdCabinetSearchNow()" type="button">Найти</button></div>
+<div class="analytics-v24-library-list" id="hdCabinetLibraryList"></div>
+</section>
+</div>
+<div aria-label="Настройки кабинета" class="hd-cab-tabpanel" hidden id="hdProfilePanelSettings" role="region">
+<section class="hd-cab-panel">
+<div class="hd-cab-panel-head">
+<div><span class="hd-cab-panel-kicker">УВЕДОМЛЕНИЯ</span><h2>Оповещения кабинета</h2></div>
+</div>
+<ul class="hd-cab-switch-list">
+<li><span class="hd-cab-switch-copy"><b>Новые прохождения</b><small>Подсказка, когда пациент завершил опрос.</small></span><label class="hd-cab-switch"><input id="hdSettingNotifyPassages" onchange="hdSettingsToggle('notifyPassages',this.checked)" type="checkbox"/><span aria-hidden="true"></span><em class="hd-cab-sr">Новые прохождения</em></label></li>
+<li><span class="hd-cab-switch-copy"><b>Незавершённые опросы</b><small>Напоминание вернуться к пациентам, которые не закончили опрос.</small></span><label class="hd-cab-switch"><input id="hdSettingNotifyIncomplete" onchange="hdSettingsToggle('notifyIncomplete',this.checked)" type="checkbox"/><span aria-hidden="true"></span><em class="hd-cab-sr">Незавершённые опросы</em></label></li>
+<li><span class="hd-cab-switch-copy"><b>Сводка за неделю</b><small>Короткий итог по кабинету раз в неделю.</small></span><label class="hd-cab-switch"><input id="hdSettingNotifyWeekly" onchange="hdSettingsToggle('notifyWeekly',this.checked)" type="checkbox"/><span aria-hidden="true"></span><em class="hd-cab-sr">Сводка за неделю</em></label></li>
+</ul>
+<p class="hd-cab-panel-hint">Это переключатели интерфейса: серверных уведомлений пока нет, значения хранятся в этом браузере.</p>
+</section>
+<section class="hd-cab-panel">
+<div class="hd-cab-panel-head"><div><span class="hd-cab-panel-kicker">ОФОРМЛЕНИЕ</span><h2>Тема и язык</h2></div></div>
+<div class="hd-cab-setting-row"><span id="hdSettingThemeLabel">Тема</span>
+<div aria-labelledby="hdSettingThemeLabel" class="hd-cab-chips" role="group">
+<button aria-pressed="true" class="hd-cab-chip active" data-hd-theme-option="light" onclick="hdSettingsTheme('light')" type="button">Светлая</button>
+<button aria-pressed="false" class="hd-cab-chip" data-hd-theme-option="dark" onclick="hdSettingsTheme('dark')" type="button">Тёмная</button>
+</div></div>
+<div class="hd-cab-setting-row"><span id="hdSettingFontLabel">Размер текста</span>
+<div aria-labelledby="hdSettingFontLabel" class="hd-cab-chips" role="group">
+<button aria-pressed="true" class="hd-cab-chip active" data-hd-font-option="normal" onclick="hdSettingsFont('normal')" type="button">Обычный</button>
+<button aria-pressed="false" class="hd-cab-chip" data-hd-font-option="large" onclick="hdSettingsFont('large')" type="button">Крупный</button>
+<button aria-pressed="false" class="hd-cab-chip" data-hd-font-option="xlarge" onclick="hdSettingsFont('xlarge')" type="button">Очень крупный</button>
+</div></div>
+<label class="hd-cab-setting-row"><span>Язык интерфейса</span><select class="hd-cab-select" id="hdSettingLanguage" onchange="hdSettingsLanguage(this.value)"><option value="ru">Русский</option><option value="en">English</option></select></label>
+<p class="hd-cab-panel-hint">Тема, язык и размер текста применяются сразу и сохраняются в этом браузере. Язык меняет интерфейс кабинета; названия опросов и данные пациентов остаются такими, как в базе.</p>
+</section>
+<section class="hd-cab-panel">
+<div class="hd-cab-panel-head"><div><span class="hd-cab-panel-kicker">АККАУНТ</span><h2>Сессия и роль</h2></div></div>
+<div class="hd-cab-setting-row"><span>Почта</span><b class="hd-cab-setting-value" id="hdSettingEmail">—</b></div>
+<div class="hd-cab-setting-row"><span>Роль</span><b class="hd-cab-setting-value" id="hdSettingRole">Аналитик</b></div>
+<div class="hd-cab-form-actions">
+<button class="hd-cab-secondary" onclick="hdAnalyticsProfileAction('role')" type="button">Сменить роль</button>
+<button class="hd-cab-danger" onclick="hdAnalyticsProfileAction('logout')" type="button">Выйти</button>
+</div>
+</section>
+</div>
+<!-- v244: экран «Инструкция» кабинета аналитика — подробная справка для врача.
+     Как в кабинете архитектора (v241): снимки экранов с маркерами «куда нажимать»
+     (.hd-guide-shot / .hd-guide-mark) и FAQ-аккордеон на нативных <details>.
+     Открывается из сайдбара hdCabinetGo('instructions'); панель живёт внутри
+     #hdProfileScreen, как «Профиль» и «Настройки». -->
+<div aria-label="Инструкция" class="hd-cab-tabpanel" hidden id="hdProfilePanelInstructions" role="region">
+<section class="hd-cab-panel">
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head">
+<h3>Что такое кабинет аналитика</h3>
+<p>Рабочее место врача на платформе HealthDiary.</p>
+</div>
+<p class="hd-guide-text">Кабинет аналитика — это рабочее место врача. Здесь собраны ваши пациенты, их прохождения опросов и общая картина наблюдения. Пациент проходит опросы в мобильном приложении, а вы видите результаты, динамику и напоминания в одном месте.</p>
+<p class="hd-guide-text">Разделы кабинета: «Главная» — сводка, новости и общая аналитика: пациенты, прохождения опросов и доля завершённых; «Пациенты» — список ваших пациентов с поиском и фильтрами; «История» — лента событий и удалённые пациенты; «Мои опросы» — библиотека; «Настройки» — оформление и аккаунт.</p>
+<p class="hd-guide-text">Ниже — экраны кабинета с номерами на тех местах, куда нужно нажимать. Снимки сделаны в русском интерфейсе на демонстрационных данных, поэтому имена пациентов на них вымышленные.</p>
+</section>
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head">
+<h3>Главная: KPI и новости</h3>
+<p>Сводка кабинета, быстрые действия и лента событий.</p>
+</div>
+<p class="hd-guide-text">Вверху — приветствие и две быстрые кнопки: «Найти пациента» открывает «Моих пациентов» и ставит курсор в поиск, «Мои опросы» ведёт в библиотеку опросов. Строкой ниже — сколько пациентов в вашем списке.</p>
+<figure class="hd-guide-shot">
+<a class="hd-guide-shot-media" href="img/guide/analytics-home-kpi.webp" rel="noopener" target="_blank">
+<img alt="Главная кабинета аналитика: приветствие, кнопки «Найти пациента» и «Мои опросы» и четыре KPI-карточки" height="413" loading="lazy" decoding="async" src="img/guide/analytics-home-kpi.webp" width="1686"/>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:77.7%;--y:24.7%">1</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:91.7%;--y:24.7%">2</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:50%;--y:77.6%">3</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:29.8%;--y:37.1%">4</span>
+</a>
+<figcaption><b>Главная: сводка кабинета</b><span>1 — «Найти пациента»; 2 — «Мои опросы»; 3 — карточки KPI; 4 — сколько пациентов в списке.</span><span class="hd-guide-shot-hint">Нажмите на снимок, чтобы открыть его в полном размере.</span></figcaption>
+</figure>
+<ul class="hd-guide-list">
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Прохождение опросов» — доля завершённых прохождений: сколько завершено из всех назначенных.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Мои пациенты» — сколько человек в вашем списке прямо сейчас.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Активные опросы» — сколько разных опросов стоит в последних прохождениях пациентов.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Завершено прохождений» — сумма завершённых прохождений за всё время.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>Если данные не загрузились, в карточках стоит «—», а не нули: ноль выглядел бы как настоящие данные.</li>
+</ul>
+<h4 class="hd-guide-subtitle">Новости кабинета</h4>
+<p class="hd-guide-text">Новости — это события о людях и наблюдении из ленты кабинета, новые сверху. Прохождения и заметки в новости не попадают: они видны в графике и в карточке пациента.</p>
+<figure class="hd-guide-shot">
+<a class="hd-guide-shot-media" href="img/guide/analytics-home-news.webp" rel="noopener" target="_blank">
+<img alt="Блок новостей кабинета: лента событий о пациентах с датами" height="542" loading="lazy" decoding="async" src="img/guide/analytics-home-news.webp" width="1686"/>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:89.9%;--y:10.3%">1</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:70%;--y:25%">2</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:50%;--y:39.2%">3</span>
+</a>
+<figcaption><b>Главная: новости кабинета</b><span>1 — «Вся история»; 2 — что попадёт в новости; 3 — строка новости: кто и когда.</span><span class="hd-guide-shot-hint">Нажмите на снимок, чтобы открыть его в полном размере.</span></figcaption>
+</figure>
+<ul class="hd-guide-list">
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Добавлен» — вы добавили человека в «Мои пациенты».</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Отказался от наблюдения» — пациент убран из «Моих пациентов», данные при этом сохранены.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Снова в ваших пациентах» — пациента вернули в «Истории».</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Отменил опрос» — прохождение опроса отменено, оно больше не придёт пациенту.</li>
+</ul>
+</section>
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head">
+<h3>Общая аналитика: графики</h3>
+<p>Три графика на одном периоде — 7 дней, 30 дней или всё время.</p>
+</div>
+<figure class="hd-guide-shot">
+<a class="hd-guide-shot-media" href="img/guide/analytics-home-charts.webp" rel="noopener" target="_blank">
+<img alt="Общая аналитика: графики «Пациенты», «Прохождения опросов» и «Доля прохождений» с переключателем периода" height="896" loading="lazy" decoding="async" src="img/guide/analytics-home-charts.webp" width="1686"/>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:87.3%;--y:6.2%">1</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:94.8%;--y:6.2%">2</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:74.5%;--y:41%">3</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:50%;--y:81.1%">4</span>
+</a>
+<figcaption><b>Общая аналитика</b><span>1 — период 7 дней; 2 — 30 дней; 3 — завершённые прохождения по дням; 4 — доля прохождений.</span><span class="hd-guide-shot-hint">Нажмите на снимок, чтобы открыть его в полном размере.</span></figcaption>
+</figure>
+<p class="hd-guide-text">Период применяется сразу ко всем трём графикам. Периодов три: «7 дней», «30 дней» и «Всё время» — последний считает от самой ранней даты в ваших данных и сам выбирает шаг: дни, месяцы или годы. Данных извне не нужно: кабинет считает всё по уже загруженным пациентам и ленте событий, поэтому проценты совпадают с KPI.</p>
+<ul class="hd-guide-list">
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Пациенты» — линия по дням: сколько человек было в вашем списке на конец каждого дня. Итог — в подписи над графиком, наведение показывает день и число.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Прохождения опросов» — сколько прохождений пациенты завершили по дням.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Доля прохождений» — завершённые к назначенным: число и процент, как в KPI.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>Пациенты без даты добавления не выпадают из графика: они учтены с начала периода, поэтому линия заканчивается ровно числом из KPI.</li>
+</ul>
+</section>
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head">
+<h3>Мои пациенты: добавление и фильтры</h3>
+<p>Список, поиск и добавление людей из общего списка платформы.</p>
+</div>
+<figure class="hd-guide-shot">
+<a class="hd-guide-shot-media" href="img/guide/analytics-patients.webp" rel="noopener" target="_blank">
+<img alt="Мои пациенты: поиск, фильтры, список пациентов со статусами и панель «Активные опросы»" height="1092" loading="lazy" decoding="async" src="img/guide/analytics-patients.webp" width="1686"/>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:43.5%;--y:5.2%">1</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:63.7%;--y:5.2%">2</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:85%;--y:5.2%">3</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:50%;--y:17.7%">4</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:61.1%;--y:17.7%">5</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:30.2%;--y:34.2%">6</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:62.3%;--y:34.2%">7</span>
+</a>
+<figcaption><b>Мои пациенты</b><span>1 — статус; 2 — опрос; 3 — период; 4 — «Добавить пациента»; 5 — «Обновить»; 6 — строка пациента; 7 — «Удалить из пациентов».</span><span class="hd-guide-shot-hint">Нажмите на снимок, чтобы открыть его в полном размере.</span></figcaption>
+</figure>
+<p class="hd-guide-text">В списке только ваши пациенты: одна строка — один человек, рядом последнее прохождение, счётчик «завершено N из M» и статус именно последнего прохождения. Клик по строке открывает карточку пациента.</p>
+<h4 class="hd-guide-subtitle">Как добавить пациента</h4>
+<ol class="hd-guide-steps">
+<li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">1</span><p>Откройте «Пациенты» и нажмите «Добавить пациента».</p></li>
+<li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">2</span><p>Найдите человека по имени, фамилии или почте в общем списке.</p></li>
+<li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">3</span><p>Нажмите «Добавить» — пациенту уйдёт запрос. Пока он его не подтвердил, человек виден в блоке «Запросы», а не в «Моих пациентах».</p></li>
+</ol>
+<figure class="hd-guide-shot is-narrow">
+<a class="hd-guide-shot-media" href="img/guide/analytics-add-patient.webp" rel="noopener" target="_blank">
+<img alt="Окно «Добавить пациента»: поиск, список найденных людей и кнопки «Добавить»" height="1265" loading="lazy" decoding="async" src="img/guide/analytics-add-patient.webp" width="1020"/>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:43.6%;--y:20.2%">1</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:89.8%;--y:20.2%">2</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:86.5%;--y:77.9%">3</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:21.4%;--y:95.7%">4</span>
+</a>
+<figcaption><b>Окно «Добавить пациента»</b><span>1 — поиск; 2 — «Найти»; 3 — «Добавить»; 4 — сколько человек найдено.</span><span class="hd-guide-shot-hint">Нажмите на снимок, чтобы открыть его в полном размере.</span></figcaption>
+</figure>
+<p class="hd-guide-text">Добавлять можно только тех, кто уже зарегистрирован в приложении. После «Добавить» пациенту уходит запрос — над списком его видно в блоке «Запросы N» со статусом «Ожидает подтверждения»; оттуда запрос можно отменить. Когда пациент подтвердит приглашение, запрос исчезнет, а человек появится в «Моих пациентах» и в статистике: список обновляется сам, когда окно кабинета снова становится активным, или кнопкой «Обновить». Удалить пациента из списка можно кнопкой «Удалить из пациентов»: данные при этом сохраняются, вернуть его можно в «Истории». Перед удалением платформа спрашивает подтверждение и после действия показывает уведомление.</p>
+<p class="hd-guide-text">Пустой запрос в окне поиска показывает всех пациентов кабинета, а уже добавленные отмечены «В моих пациентах», отправленные запросы — «Запрос отправлен».</p>
+<h4 class="hd-guide-subtitle">Поиск и фильтры</h4>
+<ul class="hd-guide-list">
+<li><span aria-hidden="true" class="hd-guide-dot"></span>Поиск ищет по имени, фамилии, почте, ID и названию последнего опроса — прямо по уже загруженному списку.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Статус» — завершённые прохождения или те, что в работе; «Опрос» — название последнего прохождения; «Период» — активность за 7 или 30 дней.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Сбросить» возвращает поиск и все три фильтра к «Все».</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>Панель справа «Активные опросы» группирует последние прохождения по названию опроса.</li>
+</ul>
+</section>
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head">
+<h3>История: что значит «удалён» и «просрочен»</h3>
+<p>Лента событий кабинета и возврат пациентов в наблюдение.</p>
+</div>
+<figure class="hd-guide-shot">
+<a class="hd-guide-shot-media" href="img/guide/analytics-history.webp" rel="noopener" target="_blank">
+<img alt="История: лента событий по дням и блок «Удалённые пациенты» с кнопкой «Вернуть»" height="1008" loading="lazy" decoding="async" src="img/guide/analytics-history.webp" width="1686"/>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:33.1%;--y:18.8%">1</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:13.6%;--y:26.8%">2</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:84%;--y:26%">3</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:94.8%;--y:31.7%">4</span>
+</a>
+<figcaption><b>История кабинета</b><span>1 — день события; 2 — тип события; 3 — удалённые пациенты; 4 — «Вернуть».</span><span class="hd-guide-shot-hint">Нажмите на снимок, чтобы открыть его в полном размере.</span></figcaption>
+</figure>
+<p class="hd-guide-text">«История» собирает две вещи: ленту событий по вашим пациентам (последние 50 событий, новые сверху) и блок «Удалённые пациенты» с кнопкой «Вернуть».</p>
+<ul class="hd-guide-list">
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Добавление…» и «Удаление…» — человека добавили в «Мои пациенты» или убрали из списка наблюдения.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Новая заметка» — вы добавили запись в карточке пациента.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Опрос завершён» — пациент закончил прохождение, ответы сохранены.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Удалён» — пациент убран из «Моих пациентов»: он исчезает из списка и из статистики, а прохождения, ответы и заметки остаются. Вернуть его можно кнопкой «Вернуть» в блоке «Удалённые пациенты» на этом же экране.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Просрочен» — это статус прохождения, а не событие: время, отведённое на опрос, истекло, а опрос не закончен. Статус виден в «Моих пациентах» и в карточке, в журнале прохождения остаётся время начала и число отвеченных вопросов.</li>
+</ul>
+<h4 class="hd-guide-subtitle">Статусы прохождения</h4>
+<ul class="hd-guide-list">
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Завершён» — пациент закончил опрос, ответы сохранены.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«В процессе» — опрос начат, но ответов пока нет.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Частично» — опрос начат и заполнен не до конца.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Просрочен» — время прохождения истекло, опрос не закончен.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>Пациент требует наблюдения, если его последнее прохождение не завершено или активности не было больше 7 дней.</li>
+</ul>
+</section>
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head">
+<h3>Как назначить опрос</h3>
+<p>Пациент увидит его в приложении по расписанию опроса.</p>
+</div>
+<ol class="hd-guide-steps">
+<li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">1</span><p>Откройте карточку пациента кликом по строке в списке.</p></li>
+<li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">2</span><p>Нажмите «Назначить опрос» и выберите опрос из «Моих опросов» или через поиск.</p></li>
+<li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">3</span><p>Подтвердите назначение — пациент увидит опрос в приложении и пройдёт его по расписанию.</p></li>
+</ol>
+<p class="hd-guide-text">Закрытый опрос другого врача открывается кодом доступа, публичный доступен всем. Опросы, которые заполняет врач, можно провести прямо на приёме — кнопкой «Провести опрос» в шапке карточки: она открывает список опросов приёма, а на экране опроса проводит выбранный опрос сразу.</p>
+<h4 class="hd-guide-subtitle">Динамика и ответы пациента</h4>
+<ul class="hd-guide-list">
+<li><span aria-hidden="true" class="hd-guide-dot"></span>Карточка пациента → «Сводка»: кто пациент, данные профиля, список опросов с датами, статусами и мини-графиком, справа — календарь прохождений и лента последних изменений.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>Шапка карточки: под именем — «Пациент с …», возраст и город (почта врачу не нужна, она осталась только в списке «Мои пациенты»); действия собраны в один ряд — «Назначить опрос», «✦ ИИ-анализ», «Провести опрос». «✦ ИИ-анализ» стоит на основной странице карточки («Сводка» и «Заметки»): он делает общий разбор по всем опросам пациента, а на экране опроса его нет — там «Журнал» и «Провести опрос». «Заметки» живут на вкладке «Заметки», а «Удалить из пациентов» — отдельная иконка урны справа, чтобы её нельзя было нажать случайно.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>Клик по карточке опроса открывает детали: график динамики по вопросам, распределения ответов и «Было → стало» по каждому вопросу. Общий разбор ответов — кнопкой «✦ ИИ-анализ» в шапке карточки пациента, он охватывает все его опросы.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>Незавершённые и просроченные прохождения остаются в журнале: время начала, статус и число отвеченных вопросов.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Обзор» и «Опросы» — один экран «Сводка»: список опросов больше не дублируется отдельной вкладкой. Вкладка «Заметки» — ваши записи.</li>
+</ul>
+</section>
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head">
+<h3>Заметки</h3>
+<p>Ваши записи по пациенту.</p>
+</div>
+<p class="hd-guide-text">Заметки ведутся в карточке пациента на вкладке «Заметки»: кнопка «Добавить заметку», текст и, если нужно, дата следующего приёма. Заметки хранятся на сервере в зашифрованном виде и видны только вам — пациент их не видит.</p>
+</section>
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head">
+<h3>Настройки: уведомления и тема</h3>
+<p>Оповещения кабинета, оформление и аккаунт.</p>
+</div>
+<figure class="hd-guide-shot">
+<a class="hd-guide-shot-media" href="img/guide/analytics-settings.webp" rel="noopener" target="_blank">
+<img alt="Настройки кабинета: переключатели уведомлений, тема, размер текста и язык" height="1038" loading="lazy" decoding="async" src="img/guide/analytics-settings.webp" width="1260"/>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:95.2%;--y:16.3%">1</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:82.6%;--y:67.4%">2</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:65.3%;--y:76.2%">3</span>
+<span aria-hidden="true" class="hd-guide-mark" style="--x:91.8%;--y:85%">4</span>
+</a>
+<figcaption><b>Настройки: уведомления и оформление</b><span>1 — переключатель; 2 — тема; 3 — размер текста; 4 — язык интерфейса.</span><span class="hd-guide-shot-hint">Нажмите на снимок, чтобы открыть его в полном размере.</span></figcaption>
+</figure>
+<ul class="hd-guide-list">
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Новые прохождения» — подсказка, когда пациент завершил опрос.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Незавершённые опросы» — напоминание вернуться к тем, кто не закончил опрос.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Сводка за неделю» — короткий итог по кабинету раз в неделю.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>«Тема» и «Размер текста» применяются сразу; язык меняет только интерфейс кабинета — названия опросов и данные пациентов остаются как в базе.</li>
+</ul>
+<p class="hd-guide-text">Переключатели в «Настройках» — это подсказки интерфейса: серверных уведомлений пока нет, значения хранятся в этом браузере. Всё, что «только для врача» — заметки, результаты и лента событий — доступно после входа в кабинет и не показывается пациенту.</p>
+</section>
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head">
+<h3>Безопасность данных</h3>
+<p>Что происходит с данными пациентов.</p>
+</div>
+<ul class="hd-guide-list">
+<li><span aria-hidden="true" class="hd-guide-dot"></span>Кабинет работает только с серверной учётной записью: пациенты и события приходят с сервера после входа.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>Имя, фамилия, почта пациента и тексты заметок хранятся на сервере в зашифрованном виде и расшифровываются только на сервере.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>Удаление пациента не стирает данные: прохождения, ответы и заметки остаются, пациента можно вернуть.</li>
+<li><span aria-hidden="true" class="hd-guide-dot"></span>В браузере хранятся только настройки кабинета и черновик профиля; кнопка «Обновить» перечитывает данные с сервера.</li>
+</ul>
+</section>
+<section class="hd-cab-form-section">
+<div class="hd-cab-form-section-head">
+<h3>Частые вопросы</h3>
+<p>Коротко о том, что спрашивают первым делом.</p>
+</div>
+<div class="hd-guide-faq">
+<details class="hd-guide-faq-item">
+<summary>Как добавить пациента?</summary>
+<p class="hd-guide-faq-a">Откройте «Пациенты» и нажмите «Добавить пациента». Введите имя, фамилию или почту и нажмите «Добавить» в строке человека. Пустой запрос показывает всех пациентов кабинета, уже добавленные отмечены «В моих пациентах», а те, кому запрос уже отправлен, — «Запрос отправлен». Пациент подтверждает приглашение в приложении.</p>
+</details>
+<details class="hd-guide-faq-item">
+<summary>Что такое «Запросы»?</summary>
+<p class="hd-guide-faq-a">Это люди, которым вы отправили приглашение, но они ещё не подтвердили его. На главной виден бейдж «Запросы N», а в разделе «Пациенты» — блок со списком: имя, дата запроса, статус «Ожидает подтверждения» и кнопка «Отменить запрос». Пока пациент не ответил, его карточка и результаты врачу недоступны. После подтверждения запрос исчезает, пациент появляется в «Моих пациентах», и список обновляется сам при возврате в окно кабинета или кнопкой «Обновить».</p>
+</details>
+<details class="hd-guide-faq-item">
+<summary>Почему пациента нет в списке?</summary>
+<p class="hd-guide-faq-a">В «Моих пациентах» только те, кто подтвердил запрос: зарегистрированному человеку нужно отправить приглашение и дождаться его ответа — до этого он виден в блоке «Запросы». Ещё две причины: включён фильтр по статусу, опросу или периоду либо в поиске остался запрос — нажмите «Сбросить».</p>
+</details>
+<details class="hd-guide-faq-item">
+<summary>Что значит «отказался от наблюдения»?</summary>
+<p class="hd-guide-faq-a">Это событие в новостях и «Истории»: пациент убран из «Моих пациентов», он больше не попадает в список и в статистику. Прохождения, ответы и заметки сохраняются — вернуть пациента можно в «Истории» кнопкой «Вернуть».</p>
+</details>
+<details class="hd-guide-faq-item">
+<summary>Почему пропал опрос из истории?</summary>
+<p class="hd-guide-faq-a">Лента событий показывает последние 50 событий, новые сверху. В неё попадают завершённые прохождения, заметки и действия с пациентами; незавершённые и просроченные прохождения остаются в карточке пациента — в журнале и в «Динамике». В новостях на «Главной» лента ещё короче: только добавления, возвраты, уходы и отмены опросов.</p>
+</details>
+<details class="hd-guide-faq-item">
+<summary>Что показывает «доля прохождений»?</summary>
+<p class="hd-guide-faq-a">Отношение завершённых прохождений к назначенным по всем вашим пациентам — те же числа, что в карточке «Прохождение опросов». Период 7 или 30 дней переключает графики по дням, а доля считается по всему списку пациентов.</p>
+</details>
+<details class="hd-guide-faq-item">
+<summary>Откуда новости на главной?</summary>
+<p class="hd-guide-faq-a">Из ленты событий кабинета — того же списка, что в «Истории»: добавление, возврат и уход пациента, отмена опроса. Прохождения и заметки в новости не попадают: прохождения видны в графике, заметки — в карточке пациента.</p>
+</details>
+<details class="hd-guide-faq-item">
+<summary>Как назначить опрос?</summary>
+<p class="hd-guide-faq-a">Откройте карточку пациента, нажмите «Назначить опрос», выберите опрос из «Моих опросов» или через поиск и подтвердите. Пациент увидит его в мобильном приложении и пройдёт по расписанию опроса.</p>
+</details>
+<details class="hd-guide-faq-item">
+<summary>Где смотреть ответы пациента?</summary>
+<p class="hd-guide-faq-a">Карточка пациента → «Сводка» → нужный опрос: внутри все прохождения, график динамики по вопросам, распределения и «Было → стало». Общий разбор по всем опросам — кнопка «✦ ИИ-анализ» в шапке карточки. Статус и число отвеченных вопросов каждого прохождения — в журнале прохождений.</p>
+</details>
+<details class="hd-guide-faq-item">
+<summary>Что такое заметки и кто их видит?</summary>
+<p class="hd-guide-faq-a">Личные записи врача по пациенту: вкладка «Заметки» в карточке, кнопка «Добавить заметку», текст и, если нужно, дата следующего приёма. Заметки хранятся на сервере в зашифрованном виде и видны только вам — пациент их не видит.</p>
+</details>
+<details class="hd-guide-faq-item">
+<summary>Почему уведомление не пришло?</summary>
+<p class="hd-guide-faq-a">Серверных уведомлений пока нет: переключатели в «Настройках» — подсказки интерфейса, они сохраняются в этом браузере и не отправляют писем или push-сообщений. Новые события смотрите в новостях на «Главной» и в «Истории».</p>
+</details>
+<details class="hd-guide-faq-item">
+<summary>Можно ли вернуть удалённого пациента?</summary>
+<p class="hd-guide-faq-a">Да: «История» → «Удалённые пациенты» → «Вернуть». Пациент снова появляется в «Моих пациентах», в счётчиках и в статистике; прохождения, ответы и заметки у него сохранены.</p>
+</details>
+<details class="hd-guide-faq-item">
+<summary>Безопасны ли данные пациентов?</summary>
+<p class="hd-guide-faq-a">Кабинет работает только с серверной учётной записью: пациенты и события приходят с сервера после входа, в браузере остаются лишь настройки кабинета и черновик профиля. Имя, фамилия, почта пациента и тексты заметок хранятся на сервере в зашифрованном виде и расшифровываются только на сервере.</p>
+</details>
+</div>
+</section>
+</section>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/storage.js" defer></script>
+<script src="js/app-state-dashboard.js" defer></script>
+<script src="js/app-builder-core.js" defer></script>
+<script src="js/app-creation-options-profile.js" defer></script>
+<script src="js/app-auth-and-roles.js" defer></script>
+<script src="js/app-analytics-and-platform.js" defer></script>
+<script src="js/app-creation-flow.js" defer></script>
+<script src="js/builder-interaction-polish.js" defer></script>
+<script src="js/builder-section-frame.js" defer></script>
+<script src="js/builder-section-connection-geometry.js" defer></script>
+<script src="js/builder-connection-routing.js" defer></script>
+<script src="js/builder-answer-routing.js" defer></script>
+<script src="js/builder-question-media-preview.js" defer></script>
+<script src="js/builder-question-settings.js" defer></script>
+<script src="js/builder-branching-scoring.js" defer></script>
+<script src="js/builder-advanced-functions.js" defer></script>
+<script src="js/builder-option-settings-dialog.js" defer></script>
+<script src="js/builder-dialog-behavior.js" defer></script>
+<script src="js/builder-medical-methodology.js" defer></script>
+<script src="js/router.js" defer></script>
+</body></html>

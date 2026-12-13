@@ -1,0 +1,28 @@
+Chrome Chrome/156.0.8078.73
+OK   вход врачом :: {"ok":true}
+OK   миграция: профиль из localStorage ушёл на сервер :: {"api":{"firstName":"Мигрант","lastName":"Кэшев","profession":"Терапевт","position":"Врач","workplace":"Клиника v193","city":"Москва","email":"doctor@example.org","phone":"+7 900 000-00-00","bio":"Профиль из localStorage","photo":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==","updatedAt":1793375054448},"ui":{"status":"Сохранено на сервере","firstName":"Мигрант","photo":true}}
+OK   PUT профиля: сервер отдаёт новые поля и сохранил фото :: {"firstName":"Ирина","lastName":"Проверова","profession":"Терапевт","position":"Врач кабинета","workplace":"Клиника v194","city":"Москва","email":"irina@clinic.ru","phone":"+7 900 555-44-33","bio":"Проверка сохранения профиля на сервере","photo":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==","updatedAt":1793375054661}
+OK   в профиле нет подписи «Сохраняется в этом браузере» :: ["Сервер · локальный кэш"]
+screenshot: 01-profile-server-1440.png
+screenshot: 01b-profile-save-status-1440.png
+OK   профиль после reload приходит с сервера (не из формы) :: {"firstName":"Ирина","clinic":"Клиника v194","status":"Сохранено на сервере","photo":true}
+OK   заметки: подпись «на сервере», список пуст :: {"hint":"Заметки сохраняются на сервере — их видите только вы.","rows":0,"pending":0,"texts":[],"visitChip":"","visitHidden":true}
+OK   диалог заметки: фокус в textarea :: "hdNoteText"
+OK   Esc: диалог закрыт, фокус вернулся на «Добавить заметку» :: true
+OK   заметка добавлена и лежит на сервере :: {"ui":{"text":"Проверка v194: заметка сохранена на сервере","author":"Вы","pending":0,"focus":true,"dialog":false},"api":{"notes":[{"id":"4ffa111a-dabf-4137-8121-8490643cb439","text":"Проверка v194: заметка сохранена на сервере","createdAt":"2026-10-30T15:44:18.726396Z"}],"nextVisitDate":null}}
+screenshot: 02-notes-server-1440.png
+OK   заметка после reload приходит с сервера :: {"hint":"Заметки сохраняются на сервере — их видите только вы.","rows":1,"pending":0,"texts":["Проверка v194: заметка сохранена на сервере"],"visitChip":"","visitHidden":true}
+OK   удаление: заметки нет ни в списке, ни на сервере; undo на месте :: {"ui":{"undo":"Заметка удалена.Вернуть","focus":true},"api":{"notes":[],"nextVisitDate":null}}
+OK   undo: заметка вернулась и снова на сервере :: {"api":{"notes":[{"id":"a7c9b21f-7a61-4476-904b-a137b89c0e78","text":"Проверка v194: заметка сохранена на сервере","createdAt":"2026-10-30T15:44:21.983593Z"}],"nextVisitDate":null},"text":"Проверка v194: заметка сохранена на сервере"}
+OK   следующий приём: чип, карточка и сервер :: {"ui":{"chip":"Приём 05.11.2026","card":"СЛЕДУЮЩИЙ ПРИЁМПриём назначен05.11.2026Дата сохранена на сервере — её видно с любого устройства.Изменить датуУбрать дату"},"api":{"notes":[{"id":"a7c9b21f-7a61-4476-904b-a137b89c0e78","text":"Проверка v194: заметка сохранена на сервере","createdAt":"2026-10-30T15:44:21.983593Z"}],"nextVisitDate":"2026-11-05"}}
+screenshot: 03-notes-visit-1440.png
+OK   офлайн: заметка в списке, пометка «ждёт отправки», очередь заполнена :: {"hint":"Есть записи, которые ещё не отправлены на сервер: отправим при подключении.","pending":1,"texts":["Офлайн-заметка v194","Проверка v194: заметка сохранена на сервере"],"queued":1}
+screenshot: 04-notes-offline-1440.png
+OK   офлайн-удаление: запись убрана локально, DELETE в очереди :: {"pending":1,"removed":1}
+OK   возврат сети: офлайн-заметка ушла, удаление применилось :: {"ui":{"rows":1,"pending":0,"texts":["Офлайн-заметка v194"],"hint":"Заметки сохраняются на сервере — их видите только вы.","queueLeft":"{}"},"api":{"notes":[{"id":"d35d21cc-efe3-40ab-bdd3-e2a0ee6d82f0","text":"Офлайн-заметка v194","createdAt":"2026-10-30T15:44:23.343078Z"}],"nextVisitDate":"2026-11-05"}}
+screenshot: 05-notes-synced-1440.png
+OK   прохождения демо-пациента по-прежнему читаются :: 200
+OK   в консоли нет ошибок JS от v194 :: []
+INFO известных ошибок builder-модулей на analytics.html: 5 (не v194)
+
+Итог: 18 OK, 0 FAIL

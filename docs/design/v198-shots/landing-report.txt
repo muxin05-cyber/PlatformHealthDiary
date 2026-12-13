@@ -1,0 +1,132 @@
+desktop: {
+  "label": "desktop",
+  "viewport": {
+    "w": 1440,
+    "h": 1100
+  },
+  "horizontalOverflow": 0,
+  "favicon": "favicon.svg",
+  "title": "HealthDiary — О платформе",
+  "screenBg": "radial-gradient(circle at 14% 8%, rgba(120, 162, 132, 0.24), rgba(0, 0, 0, 0) 42%), radial-gradient(circle at 86% 84%, rgba(94, 137, 110, 0.28), rgba(0, 0, 0, 0) 46%), linear-gradient(158deg, rgb(32, 56, 43) 0%, rgb(42, 70, 54) 44%, rgb(52, 84, 65) 100%)",
+  "screenColor": "rgb(237, 244, 236)",
+  "bg": {
+    "image": "radial-gradient(circle at 12% 14%, rgba(146, 183, 156, 0.2), rgba(0, 0, 0, 0) 30%), radial-gradient(circle at 88% 22%, rgba(176, 205, 180, 0.12), rgba(0, 0, 0, 0) 28%), url(\"http://127.0.0.1:8765/healthdiary-leaves.svg\"), linear-gradient(158deg, rgb(27, 48, 37) 0%, rgb(38, 66, 49) 48%, rgb(49, 80, 61) 100%)",
+    "color": "rgba(0, 0, 0, 0)",
+    "attachment": "fixed, fixed, scroll, fixed"
+  },
+  "brand": {
+    "color": "rgb(238, 245, 236)",
+    "text": "HealthDiary\nПлатформа опросов и аналитики"
+  },
+  "heading": {
+    "text": "Создавайте собственные опросы в удобном визуальном конструкторе.",
+    "font": "43px",
+    "color": "rgb(41, 65, 54)"
+  },
+  "image": {
+    "src": "Example_of_builder.png",
+    "natural": [
+      3180,
+      1648
+    ],
+    "rendered": [
+      676,
+      619
+    ],
+    "fit": "contain",
+    "radius": "16px"
+  },
+  "preview": {
+    "padding": "14px",
+    "bg": "rgb(245, 242, 233)",
+    "radius": "25px"
+  },
+  "primary": {
+    "text": "Начать работу\n→",
+    "w": 228,
+    "h": 64,
+    "font": "15px",
+    "color": "rgb(251, 253, 249)",
+    "bg": "rgb(78, 113, 89)"
+  },
+  "footer": {
+    "text": "Перейти к выбору роли →",
+    "font": "28px",
+    "color": "rgb(234, 244, 233)"
+  },
+  "rolesCardBg": "linear-gradient(135deg, rgba(225, 237, 226, 0.82), rgba(249, 242, 228, 0.82))",
+  "roleHeadingColor": "rgb(41, 65, 54)"
+}
+OK   иконка вкладки — эмблема HealthDiary :: "favicon.svg"
+OK   фон: тёмно-зелёный градиент :: "radial-gradient(circle at 14% 8%, rgba(120, 162, 132, 0.24), rgba(0, 0, 0, 0) 42%), radial"
+OK   фон: листья растений :: true
+OK   картинка конструктора загружена :: [3180,1648]
+OK   картинка вписана без обрезки :: "contain"
+OK   кнопка «Начать работу» шире 228px :: 228
+OK   «Перейти к выбору роли» ≈ 28px (×2) :: "28px"
+OK   desktop: нет горизонтального скролла :: 0
+OK   карточка ролей остаётся светлой :: "linear-gradient(135deg, rgba(225, 237, 226, 0.82), rgba(249, 242, 228,"
+OK   заголовок ролей тёмный на светлой карточке :: "rgb(41, 65, 54)"
+OK   текст «Начать работу» контрастнее 4.5:1 :: 5.36
+390: {
+  "label": "390",
+  "viewport": {
+    "w": 390,
+    "h": 900
+  },
+  "horizontalOverflow": 0,
+  "favicon": "favicon.svg",
+  "title": "HealthDiary — О платформе",
+  "screenBg": "radial-gradient(circle at 14% 8%, rgba(120, 162, 132, 0.24), rgba(0, 0, 0, 0) 42%), radial-gradient(circle at 86% 84%, rgba(94, 137, 110, 0.28), rgba(0, 0, 0, 0) 46%), linear-gradient(158deg, rgb(32, 56, 43) 0%, rgb(42, 70, 54) 44%, rgb(52, 84, 65) 100%)",
+  "screenColor": "rgb(237, 244, 236)",
+  "bg": {
+    "image": "radial-gradient(circle at 12% 14%, rgba(146, 183, 156, 0.2), rgba(0, 0, 0, 0) 30%), radial-gradient(circle at 88% 22%, rgba(176, 205, 180, 0.12), rgba(0, 0, 0, 0) 28%), url(\"http://127.0.0.1:8765/healthdiary-leaves.svg\"), linear-gradient(158deg, rgb(27, 48, 37) 0%, rgb(38, 66, 49) 48%, rgb(49, 80, 61) 100%)",
+    "color": "rgba(0, 0, 0, 0)",
+    "attachment": "fixed, fixed, scroll, fixed"
+  },
+  "brand": {
+    "color": "rgb(238, 245, 236)",
+    "text": "HealthDiary"
+  },
+  "heading": {
+    "text": "Создавайте собственные опросы в удобном визуальном конструкторе.",
+    "font": "34px",
+    "color": "rgb(41, 65, 54)"
+  },
+  "image": {
+    "src": "Example_of_builder.png",
+    "natural": [
+      3180,
+      1648
+    ],
+    "rendered": [
+      350,
+      181
+    ],
+    "fit": "contain",
+    "radius": "16px"
+  },
+  "preview": {
+    "padding": "9px",
+    "bg": "rgb(245, 242, 233)",
+    "radius": "25px"
+  },
+  "primary": {
+    "text": "Начать работу\n→",
+    "w": 320,
+    "h": 45,
+    "font": "14px",
+    "color": "rgb(251, 253, 249)",
+    "bg": "rgb(78, 113, 89)"
+  },
+  "footer": {
+    "text": "Перейти к выбору роли →",
+    "font": "22px",
+    "color": "rgb(234, 244, 233)"
+  },
+  "rolesCardBg": "linear-gradient(135deg, rgba(225, 237, 226, 0.82), rgba(249, 242, 228, 0.82))",
+  "roleHeadingColor": "rgb(41, 65, 54)"
+}
+OK   390: нет горизонтального скролла :: 0
+OK   390: «Перейти к выбору роли» ≈ 22px :: "22px"
+OK   390: картинка видна :: [350,181]

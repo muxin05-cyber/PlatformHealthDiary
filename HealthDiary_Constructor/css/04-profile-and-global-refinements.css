@@ -1,0 +1,905 @@
+/* HealthDiary stylesheet part: Profile, toolbar refinements and cumulative global UI overrides.
+ * Imported in cascade order by style.css.
+ */
+/* ================= v37 — creator personal cabinet ================= */
+.profile-backdrop{
+    background:
+      radial-gradient(circle at 10% 12%, rgba(184,212,194,.28), transparent 28%),
+      radial-gradient(circle at 90% 82%, rgba(244,201,122,.20), transparent 26%),
+      rgba(54,61,54,.34);
+    -webkit-backdrop-filter: blur(10px) saturate(.92);backdrop-filter: blur(10px) saturate(.92);
+    padding:22px;
+}
+.profile-modal{
+    position:relative;
+    width:min(1120px,calc(100vw - 36px));
+    height:min(760px,calc(100vh - 36px));
+    max-height:none;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:36% 64%;
+    padding:0;
+    border:1px solid rgba(255,255,255,.72);
+    border-radius:30px;
+    background:#F8F5EC;
+    box-shadow:0 35px 100px rgba(45,42,38,.28);
+}
+.profile-modal:before,.profile-modal:after{
+    content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.48;z-index:0
+}
+.profile-modal:before{width:280px;height:280px;left:-140px;bottom:-110px;background:radial-gradient(circle,rgba(184,212,194,.55),transparent 68%)}
+.profile-modal:after{width:230px;height:230px;right:-110px;top:-80px;background:radial-gradient(circle,rgba(244,201,122,.28),transparent 68%)}
+.profile-close{top:16px!important;right:16px!important;width:34px!important;height:34px!important;border-radius:50%!important;background:rgba(255,255,255,.72)!important;border:1px solid rgba(214,220,211,.85)!important;color:#5C7A67!important;z-index:20!important;font-size:19px!important}
+.profile-sidebar{
+    position:relative;overflow:hidden;z-index:1;
+    padding:48px 34px 32px;
+    display:flex;flex-direction:column;
+    background:
+      radial-gradient(ellipse at 82% 8%, rgba(255,255,255,.85), transparent 32%),
+      linear-gradient(145deg,#EEF3E8 0%,#F6F0E3 58%,#E8EFE8 100%);
+    border-right:1px solid #DDE4DA;
+}
+.profile-sidebar:after{
+    content:"";position:absolute;right:-42px;bottom:-30px;width:210px;height:300px;border:1px solid rgba(123,158,137,.22);border-radius:52% 48% 58% 42%;transform:rotate(24deg);box-shadow:70px -35px 0 -35px rgba(123,158,137,.10),105px 10px 0 -52px rgba(123,158,137,.16)
+}
+.profile-sidebar-decor{position:absolute;border-radius:50%;pointer-events:none}
+.profile-decor-one{width:190px;height:190px;right:-90px;top:80px;background:radial-gradient(circle,rgba(184,212,194,.45),transparent 70%)}
+.profile-decor-two{width:130px;height:130px;left:-80px;bottom:90px;background:radial-gradient(circle,rgba(244,201,122,.22),transparent 70%)}
+.profile-side-brand{position:relative;z-index:2;display:flex;align-items:center;gap:9px;color:#466957;font-family:Georgia,serif;font-size:19px;font-weight:600}
+.profile-side-mark{width:31px;height:31px;border-radius:10px;background:rgba(255,255,255,.64);display:grid;place-items:center;font-size:17px;box-shadow:0 5px 16px rgba(70,105,87,.08)}
+.profile-side-copy{position:relative;z-index:2;margin-top:92px;max-width:270px}
+.profile-side-copy h2{font-family:Georgia,serif;color:#355D4A;font-size:46px;line-height:1;margin:10px 0 13px;font-weight:500;letter-spacing:-1px}
+.profile-side-copy p{font-size:15px;line-height:1.55;color:#617066;max-width:245px}
+.profile-menu{position:relative;z-index:3;display:flex;flex-direction:column;gap:6px;margin-top:54px}
+.profile-menu-item{width:100%;display:grid;grid-template-columns:30px 1fr 18px;align-items:center;gap:8px;border:0;background:transparent;text-align:left;color:#476253;padding:9px 8px;border-radius:12px;font-size:12px;transition:.16s}
+.profile-menu-item:hover{background:rgba(255,255,255,.56)}
+.profile-menu-item.active{background:rgba(255,255,255,.72);box-shadow:0 5px 16px rgba(70,105,87,.055)}
+.profile-menu-icon{width:25px;height:25px;border:1px solid #B8CBBE;border-radius:50%;display:grid;place-items:center;color:#557463;font-size:14px;background:rgba(255,255,255,.52)}
+.profile-menu-arrow{font-size:18px;color:#93A69A;text-align:center}
+.profile-side-note{position:relative;z-index:3;margin-top:auto;font-size:9px;color:#7E8D83;display:flex;align-items:center;gap:7px}
+.profile-side-note-dot{width:7px;height:7px;border-radius:50%;background:#7B9E89;box-shadow:0 0 0 4px rgba(123,158,137,.12)}
+.profile-main{position:relative;z-index:2;min-width:0;display:flex;flex-direction:column;background:rgba(255,253,248,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.profile-main-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:38px 46px 17px}
+.profile-main-top h3{font-size:25px;color:#466957;margin-top:5px;font-weight:650}
+.profile-identity-card{margin:0 46px 5px;padding:17px 19px;display:flex;align-items:center;gap:15px;border:1px solid #E0E5DD;border-radius:20px;background:linear-gradient(135deg,#F3F7F2,#FBF7EE);box-shadow:0 8px 24px rgba(70,105,87,.055)}
+.profile-identity-copy{min-width:0;flex:1}.profile-role-label{font-size:8px;letter-spacing:1px;font-weight:800;color:#829187}.profile-identity-copy h4{font-size:20px;color:#3F624F;margin:4px 0 3px}.profile-identity-copy p{font-size:10px;color:#8A9089;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-edit-soft{border:1px solid #C9D9CD;background:#E9F1EB;color:#52715E;border-radius:999px;padding:9px 14px;font-size:10px;font-weight:750;white-space:nowrap}
+.profile-scroll-area{flex:1;overflow:auto;padding:0 46px 5px;scroll-behavior:smooth}
+.profile-scroll-area::-webkit-scrollbar{width:7px}.profile-scroll-area::-webkit-scrollbar-thumb{background:#D6E0D8;border-radius:99px}
+.profile-section-caption{margin:19px 0 9px!important;padding:0 2px 7px!important;border-bottom:1px solid #E6E8E1!important}
+.profile-section-caption span{font-size:12px!important;color:#506759!important;font-weight:800!important}.profile-section-caption small{font-size:9px!important;color:#9A9E98!important}
+.profile-form-grid{padding:0!important;gap:10px 12px!important}
+.profile-form-grid .field{padding:10px 11px 11px!important;border-radius:14px!important;background:rgba(255,255,255,.82)!important;box-shadow:0 4px 14px rgba(45,42,38,.025)!important}
+.profile-form-grid .field:before{width:3px!important}
+.profile-form-grid .field label{font-size:9px!important;letter-spacing:.35px!important;margin-bottom:5px!important}
+.profile-form-grid .field input,.profile-form-grid .field textarea{font-size:12px!important;padding:9px 10px!important;border-radius:10px!important}
+.profile-grid-bio .field textarea{min-height:65px!important;height:65px!important}
+.profile-actions{margin:0!important;padding:14px 46px 20px!important;border-top:1px solid #E6E7E1!important;background:rgba(255,253,248,.92);flex:none}
+.profile-save{min-width:175px!important;padding:11px 16px!important;font-size:11px!important;border-radius:12px!important}
+.profile-save span{font-size:16px;line-height:0}
+
+@media(max-width:900px){
+  .profile-modal{grid-template-columns:1fr;height:min(860px,calc(100vh - 24px));overflow:auto}
+  .profile-sidebar{min-height:280px;padding:30px 26px 24px}.profile-side-copy{margin-top:35px}.profile-side-copy h2{font-size:36px}.profile-menu{margin-top:25px;display:grid;grid-template-columns:1fr 1fr}.profile-side-note{margin-top:24px}.profile-main{min-height:600px}.profile-main-top{padding:28px 26px 15px}.profile-identity-card{margin:0 26px 5px}.profile-scroll-area{padding:0 26px 5px}.profile-actions{padding-left:26px!important;padding-right:26px!important}
+}
+@media(max-width:560px){
+  .profile-backdrop{padding:8px}.profile-modal{width:calc(100vw - 16px);height:calc(100vh - 16px);border-radius:22px}.profile-menu{grid-template-columns:1fr}.profile-side-copy p{font-size:13px}.profile-identity-card{align-items:flex-start;flex-wrap:wrap}.profile-edit-soft{margin-left:84px}.profile-main-top{padding:24px 18px 12px}.profile-identity-card{margin:0 18px 5px}.profile-scroll-area{padding:0 18px 5px}.profile-actions{padding:12px 18px 16px!important}.profile-actions .profile-cancel,.profile-actions .profile-save{flex:1}.profile-actions{display:flex;gap:8px}.profile-save{min-width:0!important}
+}
+
+/* ================= v38 — botanical profile background ================= */
+.profile-backdrop{
+    padding:20px;
+    background:#f3efe3 url('../profile-bg.webp') center center / cover no-repeat;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.profile-modal{
+    width:min(1240px,calc(100vw - 40px));
+    height:min(820px,calc(100vh - 40px));
+    border:1px solid rgba(255,255,255,.78);
+    border-radius:30px;
+    background:rgba(255,253,247,.54);
+    box-shadow:0 30px 90px rgba(59,75,62,.20);
+    -webkit-backdrop-filter:blur(7px) saturate(.96);backdrop-filter:blur(7px) saturate(.96);
+}
+.profile-modal:before,.profile-modal:after{display:none}
+.profile-sidebar{
+    background:rgba(246,247,237,.72);
+    border-right:1px solid rgba(211,221,207,.78);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.profile-main{
+    background:rgba(255,253,248,.70);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.profile-identity-card{
+    background:rgba(248,250,242,.68);
+    border-color:rgba(218,226,215,.82);
+}
+.profile-form-grid .field{
+    background:rgba(255,255,252,.72)!important;
+    border-color:rgba(222,226,216,.76)!important;
+}
+.profile-actions{
+    background:rgba(255,253,248,.72)!important;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+@media(max-width:900px){
+    .profile-backdrop{padding:10px}
+    .profile-modal{width:calc(100vw - 20px);height:calc(100vh - 20px)}
+}
+
+/* ================= v39 — profile fields + working tabs ================= */
+.profile-scroll-area{overflow:auto;padding:0 46px 10px!important;scroll-behavior:auto!important}
+.profile-tab-pane{display:none;animation:profilePaneIn .22s ease}
+.profile-tab-pane.active{display:block}
+@keyframes profilePaneIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.profile-section-caption{margin:18px 0 14px!important;padding:0 2px 9px!important;border-bottom:1px solid rgba(215,222,214,.8)!important;align-items:flex-end!important}
+.profile-section-caption span{font-size:17px!important;font-weight:750!important;color:#466957!important}
+.profile-section-caption small{font-size:11px!important;color:#909a92!important}
+.profile-form-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px!important}
+.profile-form-grid .field{min-height:76px!important;display:flex!important;align-items:center!important;gap:12px!important;padding:12px 14px!important;border:1px solid rgba(216,224,215,.88)!important;border-radius:17px!important;background:rgba(255,255,252,.78)!important;box-shadow:0 5px 18px rgba(70,105,87,.035)!important}
+.profile-form-grid .field.field-wide{grid-column:1/-1}
+.profile-field-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#edf3ec;border:1px solid #dce7de;color:#527362;font-size:17px;font-weight:700}
+.profile-field-icon-top{align-self:flex-start;margin-top:2px}
+.profile-field-content{min-width:0;flex:1}
+.profile-form-grid .field label{display:block!important;margin:0 0 5px!important;font-size:10px!important;letter-spacing:.15px!important;text-transform:none!important;color:#7c877f!important;font-weight:650!important}
+.profile-form-grid .field input,.profile-form-grid .field textarea{width:100%!important;box-sizing:border-box!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;box-shadow:none!important;font-size:14px!important;font-weight:600!important;color:#466957!important;outline:none!important}
+.profile-form-grid .field input::placeholder,.profile-form-grid .field textarea::placeholder{color:#b0b7b1!important;font-weight:500!important}
+.profile-form-grid .field:focus-within{border-color:#b8ccbd!important;background:rgba(255,255,255,.94)!important;box-shadow:0 0 0 4px rgba(123,158,137,.08),0 8px 22px rgba(70,105,87,.055)!important}
+.profile-grid-bio .field{align-items:flex-start!important;min-height:145px!important}
+.profile-grid-bio .field textarea{min-height:105px!important;height:105px!important;resize:vertical!important;line-height:1.5!important;font-weight:500!important}
+.profile-actions{padding:14px 46px 20px!important}
+@media(max-width:700px){
+ .profile-form-grid{grid-template-columns:1fr!important}
+ .profile-form-grid .field.field-wide{grid-column:auto}
+ .profile-scroll-area{padding:0 22px 10px!important}
+ .profile-section-caption{display:block!important}
+ .profile-section-caption small{display:block;margin-top:4px}
+}
+
+/* ================= v40 — final UI refinements ================= */
+/* 1. Create survey opens from the very top, without inheriting an old scroll position. */
+.start-v26-screen{scroll-behavior:auto!important}
+.start-v26-main{padding-top:24px!important}
+.start-v26-hero{margin-bottom:20px!important}
+
+/* 2. About / platform: body typography +1.5px. */
+.about-v30-shell .about-v30-hero-copy>p{font-size:17.5px!important}
+.about-v30-section-head>p,.about-v30-feature p,.about-v30-example-card p,.about-v30-role-copy p,.about-v30-role-card p,.about-v30-download p{font-size:14.5px!important;line-height:1.65!important}
+.about-v30-feature h3,.about-v30-example-card h3,.about-v30-role-card h3{font-size:19px!important}
+
+/* 3. Auth controls use a softer rounded typeface and larger input labels. */
+#loginScreen .login-submit,
+#loginScreen .auth-tab,
+#loginScreen .login-switch-note button,
+#loginScreen .password-toggle{font-family:"Avenir Next Rounded","Avenir Next","Trebuchet MS","Segoe UI",sans-serif!important;font-weight:600!important}
+#loginScreen .login-submit{font-size:15px!important}
+#loginScreen .auth-tab{font-size:13px!important}
+#loginScreen .login-switch-note button{font-size:12.5px!important}
+#loginScreen .password-toggle{font-size:12.5px!important}
+#loginScreen .login-field label{font-family:"Avenir Next Rounded","Avenir Next","Trebuchet MS","Segoe UI",sans-serif!important;font-size:13.5px!important;font-weight:600!important;color:#5f6e65!important}
+#loginScreen .login-input-wrap input{font-size:16px!important}
+#loginScreen .login-input-wrap input::placeholder{font-size:15px!important}
+
+/* 4. Surveys page: base text +1.5px, question/card typography +2px. */
+#dashboardScreen .dashboard-topline p,
+#dashboardScreen .section-toolbar>div:first-child>span{font-size:13.5px!important}
+#dashboardScreen .survey-card h3{font-size:19px!important;line-height:1.25!important}
+#dashboardScreen .survey-card p{font-size:14px!important;line-height:1.5!important}
+#dashboardScreen .survey-meta{font-size:12.5px!important}
+#dashboardScreen .card-action{font-size:11.5px!important}
+
+/* 5. Role switch button is intentionally more attention-grabbing. */
+.role-switch-btn{background:#b45f4f!important;border-color:#b45f4f!important;color:#fff!important;font-size:12px!important;font-weight:750!important;box-shadow:0 8px 18px rgba(180,95,79,.18)!important}
+.role-switch-btn:hover{background:#974b3f!important;border-color:#974b3f!important;color:#fff!important;transform:translateY(-1px)}
+
+/* 6. Profile typography +1.5px. */
+.profile-side-copy p{font-size:16.5px!important;line-height:1.55!important}
+.profile-menu-item{font-size:13.5px!important}
+.profile-main-top h3{font-size:26.5px!important}
+.profile-section-caption span{font-size:18.5px!important}
+.profile-section-caption small{font-size:12.5px!important}
+.profile-form-grid .field label{font-size:11.5px!important}
+.profile-form-grid .field input,.profile-form-grid .field textarea{font-size:15.5px!important}
+.profile-status{font-size:12px!important}
+
+/* 7. Create-survey step rail gets more breathing room. */
+.start-v26-panel{grid-template-columns:205px minmax(0,1fr) 195px!important}
+.start-v26-steps{padding-left:24px!important;padding-right:24px!important}
+.start-v26-step{padding-left:10px!important;padding-right:10px!important}
+@media(max-width:1000px){.start-v26-panel{grid-template-columns:205px minmax(0,1fr)!important}.start-v26-steps{padding-left:20px!important;padding-right:20px!important}}
+
+/* 10. Cancel actions are muted red, not heavy. */
+.profile-cancel,.access-cancel{background:#f8e9e6!important;border:1px solid #e4bdb6!important;color:#9b554a!important;font-weight:600!important}
+.profile-cancel:hover,.access-cancel:hover{background:#f3dcd7!important;border-color:#dca59c!important}
+
+/* 11. Save button in the builder header. */
+.save-action{background:#eef5ef!important;border-color:#c8d9cc!important;color:#466957!important}
+.save-action:hover{background:#dfece1!important;border-color:#b6ccb9!important}
+
+/* 12. Publication/access settings screen. */
+.access-settings-backdrop{background:rgba(42,55,47,.28)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
+.access-settings-modal{position:relative;width:min(690px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;border:1px solid rgba(255,255,255,.9);border-radius:28px;background:linear-gradient(145deg,rgba(255,253,248,.98),rgba(239,246,240,.97));box-shadow:0 30px 90px rgba(42,58,48,.25);padding:38px}
+.access-settings-head{padding-right:30px;margin-bottom:24px}.access-settings-head .eyebrow{font-size:11px;color:#6f8979;font-weight:800;letter-spacing:.13em}.access-settings-head h2{font:500 31px/1.1 Georgia,serif;color:#315744;margin:8px 0 8px}.access-settings-head p{font-size:14px;line-height:1.55;color:#7b867f;margin:0}
+.access-options{display:grid;gap:10px}.access-option{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) 24px;align-items:center;gap:12px;text-align:left;border:1px solid #dce5de;border-radius:16px;background:rgba(255,255,252,.78);padding:14px 15px;cursor:pointer;color:#3f5548;transition:.18s}.access-option:hover{border-color:#b9cdbf;background:#fff}.access-option.active{border-color:#87a995;background:#edf5ef;box-shadow:0 0 0 3px rgba(111,148,127,.08)}.access-option-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#e5eee7;color:#527362;font-size:17px}.access-option b{display:block;font-size:14px}.access-option small{display:block;margin-top:3px;font-size:11px;color:#879189;line-height:1.4}.access-option i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid #cbd7ce;color:transparent;font-size:12px}.access-option.active i{background:#6f947f;border-color:#6f947f;color:#fff}.access-settings-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}.access-cancel,.access-publish{border-radius:12px;padding:12px 17px;font-size:13px;cursor:pointer}.access-publish{border:0;background:#5f896f;color:#fff;font-weight:700;box-shadow:0 9px 22px rgba(70,105,87,.18)}.access-publish:hover{background:#466957}.access-publish span{font-size:16px;margin-left:7px}
+
+/* 13. Question deletion control in the left structure panel. */
+.question-item{display:grid!important;grid-template-columns:26px 28px minmax(0,1fr)!important;align-items:center!important;gap:5px!important;padding-left:7px!important}
+.question-delete{width:24px;height:24px;border:0;border-radius:8px;background:#f8e6e2;color:#a85b50;display:grid;place-items:center;font-size:13px;cursor:pointer;opacity:.86;transition:.15s}
+.question-delete:hover{background:#efd1cb;color:#8e443b;transform:scale(1.05)}
+.question-item.active .question-delete{background:#f2d8d2;color:#974b42}
+
+/* 8–9. Builder field and section title sync. */
+#properties textarea[placeholder="Введите текст вопроса"]{background:#fffdf8!important;border:1px solid #d9e1db!important;border-radius:12px!important;padding:12px 13px!important;font-size:14px!important;line-height:1.5!important}
+.section-title-wrap input{min-width:0!important}
+
+@media(max-width:700px){
+ .access-settings-modal{padding:25px 20px;border-radius:22px}
+ .access-settings-actions{flex-direction:column-reverse}.access-cancel,.access-publish{width:100%}
+ .question-item{grid-template-columns:24px 27px minmax(0,1fr)!important}
+}
+
+/* ================= v40 — final UI refinements ================= */
+.start-v26-screen{scroll-behavior:auto!important}
+.start-v26-main{padding-top:24px!important}.start-v26-hero{margin-bottom:20px!important}
+.about-v30-shell .about-v30-hero-copy>p{font-size:17.5px!important}
+.about-v30-section-head>p,.about-v30-feature p,.about-v30-example-card p,.about-v30-role-copy p,.about-v30-role-card p,.about-v30-download p{font-size:14.5px!important;line-height:1.65!important}
+.about-v30-feature h3,.about-v30-example-card h3,.about-v30-role-card h3{font-size:19px!important}
+#loginScreen .login-submit,#loginScreen .auth-tab,#loginScreen .login-switch-note button,#loginScreen .password-toggle{font-family:"Avenir Next Rounded","Avenir Next","Trebuchet MS","Segoe UI",sans-serif!important;font-weight:600!important}
+#loginScreen .login-submit{font-size:15px!important}#loginScreen .auth-tab{font-size:13px!important}#loginScreen .login-switch-note button{font-size:12.5px!important}#loginScreen .password-toggle{font-size:12.5px!important}
+#loginScreen .login-field label{font-family:"Avenir Next Rounded","Avenir Next","Trebuchet MS","Segoe UI",sans-serif!important;font-size:13.5px!important;font-weight:600!important;color:#5f6e65!important}#loginScreen .login-input-wrap input{font-size:16px!important}#loginScreen .login-input-wrap input::placeholder{font-size:15px!important}
+#dashboardScreen .dashboard-topline p,#dashboardScreen .section-toolbar>div:first-child>span{font-size:13.5px!important}#dashboardScreen .survey-card h3{font-size:19px!important;line-height:1.25!important}#dashboardScreen .survey-card p{font-size:14px!important;line-height:1.5!important}#dashboardScreen .survey-meta{font-size:12.5px!important}#dashboardScreen .card-action{font-size:11.5px!important}
+.role-switch-btn{background:#b45f4f!important;border-color:#b45f4f!important;color:#fff!important;font-size:12px!important;font-weight:750!important;box-shadow:0 8px 18px rgba(180,95,79,.18)!important}.role-switch-btn:hover{background:#974b3f!important;border-color:#974b3f!important;color:#fff!important;transform:translateY(-1px)}
+.profile-side-copy p{font-size:16.5px!important;line-height:1.55!important}.profile-menu-item{font-size:13.5px!important}.profile-main-top h3{font-size:26.5px!important}.profile-section-caption span{font-size:18.5px!important}.profile-section-caption small{font-size:12.5px!important}.profile-form-grid .field label{font-size:11.5px!important}.profile-form-grid .field input,.profile-form-grid .field textarea{font-size:15.5px!important}.profile-status{font-size:12px!important}
+.start-v26-panel{grid-template-columns:205px minmax(0,1fr) 195px!important}.start-v26-steps{padding-left:24px!important;padding-right:24px!important}.start-v26-step{padding-left:10px!important;padding-right:10px!important}@media(max-width:1000px){.start-v26-panel{grid-template-columns:205px minmax(0,1fr)!important}.start-v26-steps{padding-left:20px!important;padding-right:20px!important}}
+.profile-cancel,.access-cancel{background:#f8e9e6!important;border:1px solid #e4bdb6!important;color:#9b554a!important;font-weight:600!important}.profile-cancel:hover,.access-cancel:hover{background:#f3dcd7!important;border-color:#dca59c!important}
+.save-action{background:#eef5ef!important;border-color:#c8d9cc!important;color:#466957!important}.save-action:hover{background:#dfece1!important;border-color:#b6ccb9!important}
+.access-settings-backdrop{background:rgba(42,55,47,.28)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}.access-settings-modal{position:relative;width:min(690px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;border:1px solid rgba(255,255,255,.9);border-radius:28px;background:linear-gradient(145deg,rgba(255,253,248,.98),rgba(239,246,240,.97));box-shadow:0 30px 90px rgba(42,58,48,.25);padding:38px}.access-settings-head{padding-right:30px;margin-bottom:24px}.access-settings-head .eyebrow{font-size:11px;color:#6f8979;font-weight:800;letter-spacing:.13em}.access-settings-head h2{font:500 31px/1.1 Georgia,serif;color:#315744;margin:8px 0}.access-settings-head p{font-size:14px;line-height:1.55;color:#7b867f;margin:0}.access-options{display:grid;gap:10px}.access-option{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) 24px;align-items:center;gap:12px;text-align:left;border:1px solid #dce5de;border-radius:16px;background:rgba(255,255,252,.78);padding:14px 15px;cursor:pointer;color:#3f5548;transition:.18s}.access-option:hover{border-color:#b9cdbf;background:#fff}.access-option.active{border-color:#87a995;background:#edf5ef;box-shadow:0 0 0 3px rgba(111,148,127,.08)}.access-option-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#e5eee7;color:#527362;font-size:17px}.access-option b{display:block;font-size:14px}.access-option small{display:block;margin-top:3px;font-size:11px;color:#879189;line-height:1.4}.access-option i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid #cbd7ce;color:transparent;font-size:12px}.access-option.active i{background:#6f947f;border-color:#6f947f;color:#fff}.access-settings-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}.access-cancel,.access-publish{border-radius:12px;padding:12px 17px;font-size:13px;cursor:pointer}.access-publish{border:0;background:#5f896f;color:#fff;font-weight:700;box-shadow:0 9px 22px rgba(70,105,87,.18)}.access-publish:hover{background:#466957}.access-publish span{font-size:16px;margin-left:7px}
+.question-item{display:grid!important;grid-template-columns:26px 28px minmax(0,1fr)!important;align-items:center!important;gap:5px!important;padding-left:7px!important}.question-delete{width:24px;height:24px;border:0;border-radius:8px;background:#f8e6e2;color:#a85b50;display:grid;place-items:center;font-size:13px;cursor:pointer;opacity:.86;transition:.15s}.question-delete:hover{background:#efd1cb;color:#8e443b;transform:scale(1.05)}.question-item.active .question-delete{background:#f2d8d2;color:#974b42}
+#properties textarea[placeholder="Введите текст вопроса"]{background:#fffdf8!important;border:1px solid #d9e1db!important;border-radius:12px!important;padding:12px 13px!important;font-size:14px!important;line-height:1.5!important}.section-title-wrap input{min-width:0!important}
+@media(max-width:700px){.access-settings-modal{padding:25px 20px;border-radius:22px}.access-settings-actions{flex-direction:column-reverse}.access-cancel,.access-publish{width:100%}.question-item{grid-template-columns:24px 27px minmax(0,1fr)!important}}
+
+.question-delete svg{width:15px;height:15px;display:block}
+
+/* ================= v41 — builder interaction refinements ================= */
+/* Question deletion now lives in the properties panel instead of the left list. */
+.question-item{grid-template-columns:28px minmax(0,1fr)!important;padding-left:8px!important}
+.question-delete-right{width:auto!important;min-width:138px!important;margin:0!important;display:inline-flex!important;align-items:center;justify-content:center;gap:7px!important;padding:8px 11px!important;border-radius:10px!important;background:#f3d9d4!important;border:1px solid #d7a8a0!important;color:#8f4038!important;font-size:11px!important;font-weight:650!important;white-space:nowrap}
+.question-delete-right:hover{background:#eac9c3!important;border-color:#c98f86!important;color:#7d322b!important}
+.question-delete-right svg{width:15px;height:15px;flex:0 0 15px}
+.question-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.question-panel-head h3{margin:0!important}
+.section-select-row{display:grid;grid-template-columns:minmax(0,1fr) 38px;gap:7px;align-items:center}
+.section-delete-right{height:43px;width:38px;border:1px solid #d7a8a0;border-radius:11px;background:#f3d9d4;color:#8f4038;display:grid;place-items:center;cursor:pointer;transition:.16s ease}
+.section-delete-right:hover{background:#eac9c3;border-color:#c98f86;color:#7d322b;transform:translateY(-1px)}
+.section-delete-right svg{width:16px;height:16px}
+.section-select{min-width:0!important}
+
+/* Save sits immediately to the left of Publish. */
+.app-header .actions{align-items:center}
+.save-action{display:inline-flex!important;align-items:center;justify-content:center;gap:4px}
+.save-action .ui-icon{display:inline-flex;align-items:center;justify-content:center;margin-right:1px}
+.floppy-icon svg{width:15px;height:15px;display:block}
+
+/* Cancel in publication/access dialogs is deliberately dark red. */
+.access-cancel,.profile-cancel{background:#8f4038!important;border-color:#8f4038!important;color:#fff!important;font-weight:600!important}
+.access-cancel:hover,.profile-cancel:hover{background:#733029!important;border-color:#733029!important;color:#fff!important}
+
+/* Fullscreen constructor: hide the three main panels and move their actions into a floating tool rail. */
+#builderScreen.builder-fullscreen{position:fixed;inset:0;width:100vw;height:100vh;z-index:1000;background:#F9F7F2}
+#builderScreen.builder-fullscreen .app-header{display:none!important}
+#builderScreen.builder-fullscreen .left,#builderScreen.builder-fullscreen .right{display:none!important}
+#builderScreen.builder-fullscreen .builder-main{display:flex!important;width:100%;height:100%;min-height:100vh}
+#builderScreen.builder-fullscreen .canvas-area{width:100%;height:100%;min-width:0}
+#builderScreen.builder-fullscreen .canvas-topbar{display:none!important}
+#builderScreen.builder-fullscreen #canvasWrapper{height:100%;flex:1}
+.builder-fullscreen-body{overflow:hidden!important}
+.fullscreen-tools{position:absolute;right:18px;top:18px;width:184px;display:flex;flex-direction:column;gap:7px;padding:12px;background:rgba(255,253,248,.94);border:1px solid rgba(216,224,215,.95);border-radius:17px;box-shadow:0 18px 48px rgba(45,55,47,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:80}
+.fullscreen-tools-head{display:flex;align-items:center;justify-content:space-between;padding:1px 2px 6px;border-bottom:1px solid #e5e8e3;margin-bottom:2px}
+.fullscreen-tools-head .eyebrow{font-size:9px;letter-spacing:.13em;color:#728278;font-weight:800}
+.fullscreen-exit{width:30px;height:30px;border:1px solid #d8e0d9;border-radius:9px;background:#f3f6f2;color:#466957;font-size:17px;display:grid;place-items:center}
+.fullscreen-exit:hover{background:#e7f0e9}
+.fullscreen-tool{width:100%;min-height:39px;border:1px solid #dde3dd;border-radius:10px;background:#fff;color:#46554c;display:flex;align-items:center;gap:9px;padding:0 11px;text-align:left;font-size:11px;font-weight:650;transition:.16s ease}
+.fullscreen-tool>span{width:19px;display:grid;place-items:center;color:#5c7a67;font-size:15px}
+.fullscreen-tool:hover{background:#eef4ef;border-color:#bfd1c4;color:#3e604e;transform:translateY(-1px)}
+.fullscreen-tool.save-tool{background:#edf5ef;border-color:#c7d9cc;color:#466957}
+.fullscreen-tool.publish-tool{background:#6f947f;border-color:#6f947f;color:#fff;justify-content:center}
+.fullscreen-tool.publish-tool>span{color:#fff}
+.fullscreen-tool .floppy-icon svg{width:15px;height:15px}
+.fullscreen-toggle{font-size:12px!important}
+
+@media(max-width:900px){
+  .app-header .actions{gap:4px}
+  .header-action{padding:0 8px}
+  .header-action:not(.save-action):not(.publish-action):not(.fullscreen-toggle){font-size:11px}
+  .fullscreen-tools{right:10px;top:10px;width:168px}
+}
+@media(max-width:700px){
+  .question-panel-head{align-items:flex-start;flex-direction:column}
+  .question-delete-right{width:100%!important}
+  .section-select-row{grid-template-columns:minmax(0,1fr) 42px}
+  .fullscreen-tools{right:8px;top:8px;width:156px}
+  .fullscreen-tool{font-size:10px;min-height:36px}
+}
+
+/* Builder undo action uses the requested dark-red treatment. */
+.app-header .header-action[onclick*="undoLastAction"]{background:#8f4038!important;border-color:#8f4038!important;color:#fff!important;font-weight:600!important;box-shadow:0 6px 14px rgba(143,64,56,.15)!important}
+.app-header .header-action[onclick*="undoLastAction"]:hover{background:#733029!important;border-color:#733029!important;color:#fff!important}
+
+/* ================= v42 — builder toolbar / panel cleanup ================= */
+.app-header .header-builder-tools{display:flex;align-items:center;gap:6px;margin-left:14px;flex:0 0 auto}
+.header-scheme-button,.header-zoom-button{height:34px;border:1px solid rgba(216,224,215,.9);border-radius:10px;background:rgba(255,255,255,.82);color:#52685a;font-size:11px;font-weight:700;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-shadow:0 3px 10px rgba(50,55,50,.04)}
+.header-scheme-button span{font-size:14px}.header-scheme-button:hover,.header-zoom-button:hover{background:#eef4ef;border-color:#bfd1c4;color:#3e604e}
+.app-header .actions{margin-left:auto;display:flex;align-items:center;gap:5px}
+.app-header .publish-action{order:20}.app-header .save-action{order:19}.app-header .fullscreen-toggle{order:18}
+/* Equal collapse-button appearance on both side panels. */
+.panel-collapse-btn,.right-collapse{background:#eef4ef!important;border:1px solid #c9d9cd!important;color:#466957!important}
+.panel-collapse-btn:hover,.right-collapse:hover{background:#dfece2!important;border-color:#b9cdbf!important}
+/* Question and section delete controls live in the left structure list, immediately after their text. */
+.section-title-wrap{display:grid!important;grid-template-columns:auto minmax(0,1fr) 28px!important;align-items:center!important;gap:6px!important;min-width:0}
+.section-title-wrap input{min-width:0!important}
+.section-delete-left{width:25px;height:25px;border:0;border-radius:7px;background:#f5ded9;color:#9a4d45;display:grid;place-items:center;cursor:pointer;padding:0;transition:.15s}
+.section-delete-left:hover{background:#eecdc7;color:#813932;transform:scale(1.05)}
+.section-delete-left svg{width:14px;height:14px}
+.question-item{grid-template-columns:26px minmax(0,1fr) 28px!important}
+.question-delete{width:25px;height:25px;border:0;border-radius:7px;background:#f5ded9;color:#9a4d45;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.95;transition:.15s}
+.question-delete:hover{background:#eecdc7;color:#813932;transform:scale(1.05)}
+.question-delete svg{width:14px;height:14px}
+/* The old canvas strip is intentionally removed; the canvas begins directly under the main header. */
+.canvas-topbar{display:none!important}
+.canvas-area{position:relative}
+/* Fullscreen exit is explicit and visually distinct. */
+.fullscreen-exit{font-size:18px!important;font-weight:700!important}
+@media(max-width:900px){.app-header .header-builder-tools{margin-left:7px}.header-scheme-button,.header-zoom-button{height:32px;padding:0 8px}.app-header .actions{gap:3px}}
+@media(max-width:700px){.app-header .header-builder-tools{display:none}.question-item{grid-template-columns:24px minmax(0,1fr) 26px!important}.section-title-wrap{grid-template-columns:auto minmax(0,1fr) 26px!important}}
+
+
+/* ================= v43 — final builder polish ================= */
+.header-grid-button{height:34px;border:1px solid rgba(216,224,215,.9);border-radius:10px;background:rgba(255,255,255,.82);color:#52685a;font-size:11px;font-weight:700;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-shadow:0 3px 10px rgba(50,55,50,.04)}
+.header-grid-button span{font-size:15px;line-height:1}.header-grid-button:hover,.header-grid-button.active{background:#e8f1ea;border-color:#b9cfbf;color:#3e604e}
+/* Trash icons are red line icons only — no colored tile behind them. */
+.section-delete-left,.question-delete{background:transparent!important;color:#b24d45!important;border:0!important;box-shadow:none!important}
+.section-delete-left:hover,.question-delete:hover,.question-item.active .question-delete{background:transparent!important;color:#8f3029!important;transform:scale(1.08)}
+/* Stronger but still calm selection contrast. */
+.section-head.active{background:#dcebe0!important;border:1px solid #a9c7b1!important;box-shadow:inset 0 0 0 1px rgba(111,148,127,.08)}
+.question-item.active{background:#dbeae0!important;border-color:#8fb49a!important;box-shadow:0 3px 12px rgba(70,105,87,.10)}
+.question-item.active .q-number{background:#5f896f!important}
+.node.selected{border:2px solid #6f947f!important;box-shadow:0 12px 28px rgba(70,105,87,.20)!important}
+.section-canvas-block.selected-section{border-color:#8fb59b!important;background:rgba(220,235,224,.48)!important;box-shadow:inset 0 0 0 1px rgba(111,148,127,.16),0 8px 20px rgba(70,105,87,.07)!important}
+.section-canvas-label.selected-section-label{color:#355d47!important;font-weight:800!important}
+.section-canvas-label.selected-section-label span{background:#d7e8dc!important;border:1px solid #a6c5ae}
+/* Fullscreen tools are always interactive above the canvas. */
+.fullscreen-tools{pointer-events:auto!important}.fullscreen-tools button{pointer-events:auto!important;position:relative;z-index:2}
+.fullscreen-tools .fullscreen-tool{min-height:34px}.fullscreen-tools .fullscreen-exit{cursor:pointer}
+@media(max-width:900px){.header-grid-button,.header-zoom-button{height:32px;padding:0 8px}}
+
+
+/* ================= v44 — visual and interaction polish ================= */
+/* Platform page: richer, more detailed photographic background with a light ambient layer. */
+.about-visual-bg:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 72%,rgba(190,213,198,.30),transparent 25%),radial-gradient(circle at 82% 62%,rgba(233,204,153,.20),transparent 23%),radial-gradient(circle at 52% 10%,rgba(255,255,255,.42),transparent 30%);opacity:.95}
+.about-v30-photo{filter:saturate(.98) contrast(1.04) brightness(.98)!important;transform:scale(1.018)!important}
+.about-v30-hero-art{background:#dfe9df}
+
+/* My surveys: slightly richer background tones without making cards noisy. */
+#dashboardScreen{background:linear-gradient(135deg,#f8f5ee 0%,#eef2eb 48%,#f6efe4 100%)!important}
+#dashboardScreen .dashboard-bg:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 22%,rgba(154,190,166,.16),transparent 23%),radial-gradient(circle at 82% 32%,rgba(235,195,127,.12),transparent 21%),radial-gradient(circle at 52% 92%,rgba(125,158,137,.10),transparent 25%)}
+#dashboardScreen .dashboard-header{background:rgba(255,255,255,.70)!important}
+
+/* Create-survey screen: reduce overall visual scale and keep the heading clear of the CTA area. */
+.start-v26-shell{transform:scale(.965);transform-origin:top center;width:min(1180px,calc(100% - 42px));margin-left:auto;margin-right:auto}
+.start-v26-hero{padding-top:10px!important;margin-bottom:28px!important}
+.start-v26-hero h1{margin-top:13px!important}
+.start-v26-panel{max-width:1010px!important}
+
+/* Builder question heading sits a little lower, leaving the top controls clear. */
+.question-panel-head{padding-top:9px!important;margin-top:5px!important}
+
+/* Left/right collapse buttons: same color, same size and vertical alignment. */
+.panel-collapse-btn{background:#6f947f!important;color:#fff!important;border:1px solid #6f947f!important;box-shadow:0 5px 12px rgba(70,105,87,.12)!important}
+.panel-collapse-btn:hover{background:#5e816b!important;border-color:#5e816b!important}
+.left .panel-collapse-btn,.right .panel-collapse-btn{align-self:center!important}
+
+/* Fullscreen action menus/modals must appear above the fullscreen canvas. */
+#builderScreen.builder-fullscreen .modal-backdrop{z-index:2200!important}
+#builderScreen.builder-fullscreen .schedule-modal,.builder-fullscreen .access-settings-modal,.builder-fullscreen .preview-modal{position:relative;z-index:2201!important}
+.fullscreen-tools{top:14px!important}
+
+/* First question: empty text is shown only as a placeholder, never as stored content. */
+.node-sublabel{color:#8d9991!important}
+
+/* Publish is a normal-weight action, not a bold CTA. */
+.publish-action,.fullscreen-tool.publish-tool{font-weight:500!important}
+
+/* Conditional scale menu: larger and softer typography. */
+.condition-builder,.condition-builder *{font-family:var(--soft-font)!important}
+.condition-title{font-size:14px!important;font-weight:650!important;color:#5b7463!important}
+.condition-subtitle{font-size:12px!important;line-height:1.55!important;color:#7e8982!important;font-weight:450!important}
+.condition-line span,.condition-target label{font-size:11.5px!important;font-weight:550!important;color:#6d7971!important}
+.condition-line input,.condition-line select,.condition-target select{font-size:12px!important;font-weight:450!important}
+.condition-apply{font-size:12px!important;font-weight:550!important}
+
+/* Profile: narrower modal, more visible background and softer HealthDiary wordmark. */
+.profile-modal{width:min(1040px,calc(100vw - 64px))!important}
+.profile-backdrop{padding:28px!important}
+.profile-side-brand{font-family:"Avenir Next Rounded","Trebuchet MS","Segoe UI",sans-serif!important;font-weight:500!important;letter-spacing:-.15px}
+.profile-side-brand b{font-family:"Avenir Next Rounded","Trebuchet MS","Segoe UI",sans-serif!important;font-weight:500!important}
+.profile-side-copy h2{font-family:"Avenir Next Rounded","Trebuchet MS","Segoe UI",sans-serif!important;font-weight:500!important}
+.profile-edit-soft{cursor:pointer!important}
+.profile-modal.profile-editing .profile-edit-soft{background:#dcebe1!important;border-color:#b8d0bd!important}
+.profile-form-grid input:disabled,.profile-form-grid textarea:disabled{cursor:default!important;opacity:.78!important;color:#617a69!important}
+.profile-save:disabled{opacity:.45!important;cursor:not-allowed!important;box-shadow:none!important}
+
+/* Section geometry: more side breathing room, almost no empty space below the lowest question. */
+.section-canvas-block{overflow:visible!important}
+
+/* Extra ambient botanical tones across the profile backdrop. */
+.profile-backdrop:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 18%,rgba(174,204,184,.18),transparent 23%),radial-gradient(circle at 86% 78%,rgba(235,204,153,.13),transparent 24%)}
+.profile-backdrop .profile-modal{position:relative;z-index:1}
+
+@media(max-width:900px){
+ .start-v26-shell{transform:none;width:calc(100% - 28px)}
+ .profile-modal{width:calc(100vw - 28px)!important}
+ .profile-backdrop{padding:14px!important}
+}
+
+/* Final small spacing correction for dashboard title/CTA. */
+.dashboard-topline>div{padding-top:6px}
+.dashboard-topline h1{margin-top:9px!important}
+
+
+/* ================= v45 — final visual corrections ================= */
+/* Platform: restore the softer, previously used background treatment for the phone scene. */
+.about-v30-photo{filter:blur(7px) saturate(.78)!important;transform:scale(1.045)!important}
+.about-v30-hero-art{background:#dfe9df!important}
+/* Keep the richer whole-page background, while the phone scene itself stays soft. */
+.about-visual-bg{background:radial-gradient(circle at 8% 12%,rgba(211,227,211,.62),transparent 27%),radial-gradient(circle at 90% 18%,rgba(244,221,177,.42),transparent 25%),linear-gradient(135deg,#f8f4eb 0%,#edf2eb 48%,#f7f0e5 100%)!important}
+/* Bring the QR block higher in the application section. */
+.about-v30-download .download-qr{transform:translateY(-18px)!important}
+.about-v30-download .download-qr span{font-weight:500!important;line-height:1.45!important;max-width:190px}
+
+/* Profile: make the editing window more compact. */
+.profile-modal{width:min(900px,calc(100vw - 72px))!important;height:min(690px,calc(100vh - 54px))!important}
+.profile-backdrop{padding:26px!important}
+.profile-sidebar{padding:38px 30px 28px!important}
+.profile-side-copy{margin-top:68px!important}
+.profile-menu{margin-top:38px!important}
+.profile-main-top{padding:28px 38px 13px!important}
+.profile-identity-card{margin:0 38px 4px!important;padding:14px 17px!important}
+.profile-scroll-area{padding:0 38px 4px!important}
+.profile-actions{padding:11px 38px 15px!important}
+
+/* Builder: identical collapse controls and exact vertical alignment. */
+.builder-main .panel-collapse-btn,.builder-main .right-collapse,.builder-main .panel-collapse-left{background:#6f947f!important;border:1px solid #6f947f!important;color:#fff!important;box-shadow:0 4px 12px rgba(70,105,87,.12)!important}
+.builder-main .panel-collapse-btn:hover,.builder-main .right-collapse:hover,.builder-main .panel-collapse-left:hover{background:#5e816b!important;border-color:#5e816b!important;color:#fff!important}
+#leftPanel .panel-heading{min-height:32px!important;align-items:center!important}
+#leftPanel .panel-collapse-left{margin-top:0!important;align-self:center!important}
+#properties .right-collapse{top:19px!important}
+#leftPanel .panel-collapse-left{position:relative!important;top:0!important}
+
+/* First question sits a little lower so the right-side control cannot touch its card. */
+#canvasStage .node:first-of-type{ }
+
+/* Remove category/frequency metadata from the top builder header; the compact header remains. */
+.app-header .builder-heading .header-subtitle{display:none!important}
+.app-header .builder-heading{max-width:225px!important}
+.app-header .header-builder-tools{margin-left:8px!important}
+.app-header{padding-left:12px!important;padding-right:12px!important}
+
+/* Slightly narrower side panels after the metadata was removed from the header. */
+.builder-main>.left{width:250px!important;flex-basis:250px!important}
+.builder-main>.right{width:270px!important;flex-basis:270px!important}
+.builder-main.panel-left-collapsed>.left{width:48px!important;flex-basis:48px!important}
+.builder-main.panel-right-collapsed>.right{width:48px!important;flex-basis:48px!important}
+
+@media(max-width:900px){
+ .profile-modal{width:calc(100vw - 40px)!important;height:calc(100vh - 32px)!important}
+ .builder-main>.left{width:230px!important;flex-basis:230px!important}
+ .builder-main>.right{width:250px!important;flex-basis:250px!important}
+}
+@media(max-width:700px){
+ .about-v30-download .download-qr{transform:none!important}
+ .app-header .builder-heading{max-width:170px!important}
+ .builder-main>.left,.builder-main>.right{width:100%!important;flex-basis:auto!important}
+}
+
+/* ================= v46 — requested final corrections ================= */
+/* About: move QR clearly upward and make it noticeably larger. */
+.about-v30-download{grid-template-columns:1.4fr 125px 210px!important;align-items:center!important}
+.about-v30-download .download-qr{transform:translateY(-34px)!important;gap:10px!important}
+.about-v30-download .download-qr img{width:172px!important;height:172px!important;border-radius:16px!important;padding:8px!important;box-shadow:0 12px 28px rgba(52,75,59,.12)!important}
+.about-v30-download .download-qr span{font-size:10.5px!important;line-height:1.5!important;max-width:205px!important;color:#65766b!important}
+
+/* Profile: greener overall visual language, without making it dark. */
+.profile-backdrop{
+  background:
+    radial-gradient(circle at 10% 10%,rgba(164,199,176,.34),transparent 29%),
+    radial-gradient(circle at 90% 86%,rgba(190,215,198,.28),transparent 30%),
+    rgba(47,65,54,.31)!important;
+}
+.profile-modal{
+  background:linear-gradient(135deg,#f1f7f1 0%,#f7faf6 52%,#edf5ee 100%)!important;
+  border-color:rgba(193,214,198,.9)!important;
+}
+.profile-sidebar{
+  background:
+    radial-gradient(ellipse at 82% 8%,rgba(255,255,255,.78),transparent 34%),
+    linear-gradient(145deg,#e4f0e6 0%,#edf5eb 48%,#dfece2 100%)!important;
+  border-right-color:#cbdccf!important;
+}
+.profile-main{background:rgba(248,252,248,.91)!important}
+.profile-identity-card{
+  background:linear-gradient(135deg,#eaf4eb,#f6faf5)!important;
+  border-color:#cfe0d2!important;
+  box-shadow:0 8px 24px rgba(70,105,87,.075)!important;
+}
+.profile-main-top h3,.profile-identity-copy h4{color:#3e654e!important}
+.profile-section-caption{border-bottom-color:#d9e5db!important}
+.profile-form-grid .field{background:rgba(252,255,252,.9)!important;border-color:#d8e5da!important}
+.profile-actions{background:rgba(244,250,245,.96)!important;border-top-color:#d7e4d9!important}
+.profile-close{
+  top:10px!important;
+  right:10px!important;
+  width:32px!important;
+  height:32px!important;
+  background:#f5faf6!important;
+  border-color:#c5d9ca!important;
+  color:#466957!important;
+  box-shadow:0 5px 14px rgba(70,105,87,.12)!important;
+}
+.profile-main-top{padding-right:58px!important}
+
+/* Builder: keep both collapse controls identical and keep the right one inside its panel. */
+.builder-main .panel-collapse-btn,
+.builder-main .right-collapse,
+.builder-main .panel-collapse-left{
+  width:32px!important;
+  height:32px!important;
+  min-width:32px!important;
+  background:#6f947f!important;
+  border:1px solid #6f947f!important;
+  color:#fff!important;
+  border-radius:10px!important;
+  box-shadow:0 4px 12px rgba(70,105,87,.12)!important;
+}
+#properties{position:relative!important;overflow:auto!important}
+#properties .right-collapse{
+  position:absolute!important;
+  top:14px!important;
+  right:14px!important;
+  left:auto!important;
+  z-index:20!important;
+}
+#leftPanel .panel-collapse-left{position:relative!important;top:auto!important;left:auto!important;right:auto!important}
+.builder-main.panel-right-collapsed .right .right-collapse{
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  left:auto!important;
+}
+
+/* Builder section geometry: wide side breathing room, only a tiny gap below the lowest card. */
+.section-canvas-block{box-sizing:border-box!important}
+
+@media(max-width:1000px){
+  .about-v30-download{grid-template-columns:1fr 120px 190px!important}
+}
+@media(max-width:700px){
+  .about-v30-download{grid-template-columns:1fr 105px!important}
+  .about-v30-download .download-qr{grid-column:1/-1!important;transform:none!important;align-items:flex-start!important}
+  .about-v30-download .download-qr img{width:135px!important;height:135px!important}
+  .profile-main-top{padding-right:52px!important}
+}
+
+
+/* ================= v47 — top-level mobile app message + builder precision ================= */
+/* The mobile app is now part of the first screen so a doctor immediately sees the full workflow. */
+.about-v30-hero-copy{justify-content:flex-start!important;padding-top:48px!important}
+.about-v30-hero-copy>p{max-width:690px!important}
+.about-v30-hero-app{
+  margin-top:24px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:20px!important;
+  max-width:690px!important;
+  padding:17px 18px!important;
+  border:1px solid #d8e5da!important;
+  border-radius:18px!important;
+  background:linear-gradient(135deg,rgba(235,244,237,.92),rgba(255,253,248,.88))!important;
+  box-shadow:0 10px 28px rgba(70,105,87,.08)!important;
+}
+.hero-app-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+.hero-app-copy .about-v30-eyebrow{margin-bottom:1px!important}
+.hero-app-copy b{font:650 17px/1.25 var(--soft-font)!important;color:#355d4a!important}
+.hero-app-copy small{font:400 12px/1.5 var(--soft-font)!important;color:#708078!important;max-width:500px}
+.hero-app-qr{display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 0 auto}
+.hero-app-qr img{width:108px!important;height:108px!important;border-radius:12px!important;background:#fff!important;padding:6px!important;box-shadow:0 7px 18px rgba(52,75,59,.12)!important}
+.hero-app-qr span{font:650 10px var(--soft-font)!important;color:#557463!important}
+
+/* Profile: move the close control clear of the profile identity widget and reinforce the green theme. */
+.profile-modal{background:linear-gradient(145deg,#f2f7f2 0%,#f8f5ec 58%,#edf4ee 100%)!important}
+.profile-main{background:linear-gradient(180deg,rgba(246,251,247,.96),rgba(255,253,248,.91))!important}
+.profile-modal>.profile-close,.profile-close{
+  top:9px!important;right:11px!important;width:32px!important;height:32px!important;
+  background:#e8f1e9!important;border:1px solid #bdd1c2!important;color:#466957!important;
+  box-shadow:0 5px 14px rgba(70,105,87,.10)!important;z-index:50!important
+}
+.profile-modal-head{padding-right:82px!important;background:linear-gradient(135deg,#e5f0e7 0%,#f2f7f1 58%,#f6f0e5 100%)!important}
+.profile-identity-card{background:linear-gradient(135deg,#eaf3ec,#f8f6ed)!important;border-color:#cbdccf!important}
+.profile-edit-soft{background:#dfece2!important;border-color:#b7cdbd!important;color:#466957!important}
+
+/* Builder: both collapse controls use the exact same sage treatment. */
+.builder-main .panel-collapse-btn,.builder-main .right-collapse,.builder-main .panel-collapse-left{
+  background:#6f947f!important;border-color:#6f947f!important;color:#fff!important;
+}
+.builder-main .panel-collapse-btn:hover,.builder-main .right-collapse:hover,.builder-main .panel-collapse-left:hover{
+  background:#5e816b!important;border-color:#5e816b!important;color:#fff!important;
+}
+#properties .right-collapse{top:10px!important;right:10px!important;left:auto!important;position:absolute!important}
+#properties{padding-left:12px!important;padding-right:18px!important}
+.question-panel-head{padding-top:17px!important;margin-left:0!important;margin-bottom:15px!important}
+.question-panel-head h3{transform:translateY(4px)!important}
+
+/* Section: halve the current side gap and make the bottom gap essentially flush. */
+
+
+/* ================= v48 USER REFINEMENT ================= */
+/* Keep the right hero artwork from stretching vertically when the left copy grows. */
+.about-v30-hero{align-items:start!important}
+.about-v30-hero-art{height:470px!important;min-height:0!important}
+
+/* Builder: widen both side platforms by 15% while preserving collapsed width. */
+.builder-main>.left{width:287.5px!important;flex-basis:287.5px!important}
+.builder-main>.right{width:310.5px!important;flex-basis:310.5px!important}
+.builder-main.panel-left-collapsed>.left,.builder-main.panel-right-collapsed>.right{width:48px!important;flex-basis:48px!important}
+
+/* Builder: right collapse control sits on the left edge of the right panel, matching the left control. */
+#properties .right-collapse{top:10px!important;left:10px!important;right:auto!important;position:absolute!important}
+
+@media(max-width:1000px){
+  .builder-main>.left{width:264.5px!important;flex-basis:264.5px!important}
+  .builder-main>.right{width:287.5px!important;flex-basis:287.5px!important}
+  .builder-main.panel-left-collapsed>.left,.builder-main.panel-right-collapsed>.right{width:48px!important;flex-basis:48px!important}
+  .about-v30-hero-art{height:420px!important}
+}
+
+@media(max-width:700px){
+  .builder-main>.left,.builder-main>.right{width:100%!important;flex-basis:auto!important}
+  .about-v30-hero-art{height:360px!important}
+}
+
+/* ================= v49 — client-oriented landing + builder precision ================= */
+/* About: compact, task-oriented first screen with less empty vertical space. */
+.about-client-hero{grid-template-columns:minmax(0,1.03fr) minmax(430px,.97fr)!important;gap:22px!important;align-items:stretch!important}
+.about-client-hero .about-v30-hero-copy{min-height:470px!important;padding:42px 46px!important;justify-content:center!important}
+.about-client-hero .about-v30-hero-copy>p{max-width:620px!important;margin-bottom:0!important}
+.about-client-hero .about-v30-hero-art{height:470px!important;min-height:470px!important}
+.about-client-hero .about-v30-phone{transform:translateY(-4px) scale(.96)!important}
+.about-client-steps{display:grid!important;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:25px;max-width:620px}
+.about-client-steps>div{padding:12px 13px;border:1px solid #dfe8df;border-radius:15px;background:rgba(250,253,250,.72);display:flex;flex-direction:column;gap:2px}
+.about-client-steps span{font:650 10px var(--soft-font);color:#6f947f;letter-spacing:.08em}
+.about-client-steps b{font:650 13px/1.25 var(--soft-font);color:#3e604e}
+.about-client-steps small{font:400 10.5px/1.35 var(--soft-font);color:#7b8880}
+.about-client-app-card{position:absolute;left:20px;right:20px;bottom:20px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 14px;border:1px solid rgba(216,229,218,.95);border-radius:17px;background:rgba(250,253,250,.94);box-shadow:0 12px 30px rgba(52,75,59,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.about-client-app-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+.about-client-app-copy .about-v30-eyebrow{font-size:9px!important;margin:0!important}
+.about-client-app-copy b{font:650 14px/1.3 var(--soft-font);color:#355d4a}
+.about-client-app-copy small{font:400 10.5px/1.4 var(--soft-font);color:#718078;max-width:390px}
+.about-client-app-card .hero-app-qr{flex-basis:72px}
+.about-client-app-card .hero-app-qr img{width:72px!important;height:72px!important;border-radius:9px!important;padding:4px!important}
+.about-client-app-card .hero-app-qr span{font-size:8.5px!important}
+
+/* Builder section: wrap questions much tighter on every side. */
+.section-canvas-block{box-sizing:border-box!important}
+
+/* Builder right collapse: same warm-white treatment as the left collapse button. */
+.builder-main .right-collapse{background:#fff!important;border:1px solid #d8d2c8!important;color:#526e5c!important;box-shadow:0 4px 12px rgba(70,105,87,.08)!important}
+.builder-main .right-collapse:hover{background:#f5f3ed!important;border-color:#c8c0b4!important;color:#466957!important}
+#properties .right-collapse{top:10px!important;left:10px!important;right:auto!important;position:absolute!important}
+
+@media(max-width:1000px){
+  .about-client-hero{grid-template-columns:1fr!important}
+  .about-client-hero .about-v30-hero-copy{min-height:0!important;padding:36px 40px!important}
+  .about-client-hero .about-v30-hero-art{height:420px!important;min-height:420px!important}
+}
+@media(max-width:700px){
+  .about-client-hero .about-v30-hero-copy{padding:30px 24px!important}
+  .about-client-steps{grid-template-columns:1fr;gap:7px}
+  .about-client-steps>div{padding:9px 11px}
+  .about-client-hero .about-v30-hero-art{height:360px!important;min-height:360px!important}
+  .about-client-app-card{left:10px;right:10px;bottom:10px;padding:10px}
+  .about-client-app-card .hero-app-qr img{width:58px!important;height:58px!important}
+}
+
+
+/* ================= v50 — final overlap / spacing refinement ================= */
+/* About platform: separate the mobile-app card from the phone so neither element
+   occupies the same visual zone. */
+.about-client-hero .about-v30-hero-art{position:relative!important;overflow:hidden!important}
+.about-client-hero .about-v30-phone{
+  left:28px!important;
+  top:50%!important;
+  transform:translateY(-50%) rotate(-4deg) scale(.94)!important;
+  transform-origin:center!important;
+}
+.about-client-hero .about-client-app-card{
+  left:auto!important;
+  right:18px!important;
+  top:18px!important;
+  bottom:auto!important;
+  width:205px!important;
+  max-width:205px!important;
+  box-sizing:border-box!important;
+  padding:12px 12px!important;
+  z-index:6!important;
+}
+.about-client-hero .about-client-app-copy b{font-size:12.5px!important;line-height:1.3!important}
+.about-client-hero .about-client-app-copy small{font-size:9.5px!important;line-height:1.35!important}
+.about-client-hero .about-client-app-card .hero-app-qr{flex:0 0 58px!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important}
+.about-client-hero .about-client-app-card .hero-app-qr img{width:58px!important;height:58px!important;padding:4px!important}
+.about-client-hero .about-client-app-card .hero-app-qr span{font-size:7.5px!important;white-space:nowrap!important}
+/* Keep only the useful floating info card; remove the lower one that competes
+   with the phone on the compact hero artwork. */
+.about-client-hero .float-bottom{display:none!important}
+.about-client-hero .float-top{right:18px!important;top:auto!important;bottom:20px!important;z-index:5!important}
+
+/* Builder: fourfold reduction of the horizontal gap between question and section. */
+/* The builder logic uses 2.25px instead of 9px; these rules keep the section box sizing stable. */
+.section-canvas-block{box-sizing:border-box!important}
+
+/* Right collapse button: warm-white treatment identical to the left collapse button. */
+.builder-main .right-collapse{
+  background:#fff!important;
+  border:1px solid #d8d2c8!important;
+  color:#526e5c!important;
+  box-shadow:0 4px 12px rgba(70,105,87,.08)!important;
+}
+.builder-main .right-collapse:hover{
+  background:#f5f3ed!important;
+  border-color:#c8c0b4!important;
+  color:#466957!important;
+}
+#properties .right-collapse{
+  top:10px!important;
+  left:10px!important;
+  right:auto!important;
+  position:absolute!important;
+}
+
+@media(max-width:700px){
+  .about-client-hero .about-v30-phone{
+    left:18px!important;
+    transform:translateY(-50%) rotate(-4deg) scale(.78)!important;
+  }
+  .about-client-hero .about-client-app-card{
+    right:10px!important;
+    top:10px!important;
+    width:190px!important;
+    max-width:190px!important;
+  }
+  .about-client-hero .about-client-app-card .hero-app-qr img{width:50px!important;height:50px!important}
+}
+
+/* ================= v51 — platform first screen + builder bottom precision ================= */
+/* The landing page starts with the specialist workflow and a visual constructor preview. */
+.about-specialist-hero{
+  display:grid!important;
+  grid-template-columns:minmax(330px,.78fr) minmax(0,1.22fr)!important;
+  gap:22px!important;
+  align-items:stretch!important;
+  margin-top:2px!important;
+}
+.about-specialist-copy{
+  min-height:500px!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  border-radius:30px!important;
+  padding:50px 48px!important;
+  background:rgba(255,253,248,.78)!important;
+  box-shadow:0 24px 65px rgba(61,82,67,.09)!important;
+  -webkit-backdrop-filter:blur(15px)!important;backdrop-filter:blur(15px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+}
+.about-specialist-copy h1{
+  font:500 43px/1.08 Georgia,serif!important;
+  letter-spacing:-.9px!important;
+  color:#294136!important;
+  margin:13px 0 17px!important;
+  max-width:520px!important;
+}
+.about-specialist-copy p{
+  font:400 15px/1.7 var(--soft-font)!important;
+  color:#66736b!important;
+  max-width:520px!important;
+  margin:0!important;
+}
+.about-specialist-copy .about-v30-actions{margin-top:28px!important}
+
+.about-builder-preview{
+  min-height:500px!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  border-radius:30px!important;
+  overflow:hidden!important;
+  background:#f7f4ec!important;
+  box-shadow:0 24px 65px rgba(61,82,67,.13)!important;
+}
+.builder-preview-topbar{
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+  background:rgba(255,253,248,.94);
+  border-bottom:1px solid #e5e3da;
+}
+.builder-preview-title{display:flex;align-items:center;gap:10px;min-width:0}
+.preview-back{width:29px;height:29px;border-radius:9px;background:#f0eee7;color:#607166;display:grid;place-items:center;font-size:16px}
+.builder-preview-title small,.builder-preview-title b{display:block;font-family:var(--soft-font)}
+.builder-preview-title small{font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:#879189}
+.builder-preview-title b{font-size:13px;color:#3c5948;margin-top:1px}
+.builder-preview-tools{display:flex;gap:7px;font:600 8px var(--soft-font);color:#718078}
+.builder-preview-tools span{padding:7px 9px;border:1px solid #dedfd6;border-radius:8px;background:#faf9f4}
+.builder-preview-body{height:436px;display:grid;grid-template-columns:150px minmax(0,1fr) 165px}
+.builder-preview-left{background:#fbfaf6;border-right:1px solid #e2e2d9;padding:13px 9px;overflow:hidden}
+.preview-panel-heading{display:flex;align-items:center;justify-content:space-between;padding:1px 5px 9px;color:#53685a;font:700 9px var(--soft-font)}
+.preview-panel-heading i{font-style:normal;font-size:13px;color:#708577}
+.preview-section{border:1px solid #dbe5dc;border-radius:9px;background:#edf3ed;padding:9px 8px;margin-bottom:7px}
+.preview-section b,.preview-question b{display:block;font-family:var(--soft-font);color:#486050}
+.preview-section b{font-size:9px}.preview-section small,.preview-question small{display:block;font:400 7.5px/1.35 var(--soft-font);color:#89938d;margin-top:2px}
+.preview-question{display:flex;gap:7px;align-items:flex-start;padding:8px 7px;border:1px solid transparent;border-radius:9px;margin:4px 0}
+.preview-question.active{background:#e8f0e9;border-color:#c9daca}.preview-question span{font:700 7px var(--soft-font);color:#73907d;background:#dfeae1;padding:4px 4px;border-radius:6px}.preview-question b{font-size:8px;line-height:1.25}
+.builder-preview-canvas{position:relative;overflow:hidden;background:#f4f1e8}
+.preview-grid{position:absolute;inset:0;background-image:radial-gradient(circle,#d5d9d1 1px,transparent 1px);background-size:19px 19px;opacity:.33}
+.preview-section-label{position:absolute;left:27px;right:27px;top:23px;padding:9px 11px;border:1px solid #bfd0c3;border-radius:12px;background:rgba(231,240,233,.42);z-index:1}
+.preview-section-label small,.preview-section-label b{display:block;font-family:var(--soft-font)}.preview-section-label small{font-size:6.5px;letter-spacing:.12em;color:#789181}.preview-section-label b{font-size:9px;color:#45624f;margin-top:2px}
+.preview-node{position:absolute;z-index:2;width:110px;min-height:83px;box-sizing:border-box;border:1px solid #d6ded7;border-radius:12px;background:rgba(255,253,248,.97);padding:10px;box-shadow:0 8px 20px rgba(54,74,59,.09)}
+.preview-node span{display:inline-block;background:#e2ece4;color:#5f806b;border-radius:6px;padding:3px 5px;font:700 6.5px var(--soft-font);margin-bottom:7px}.preview-node b{display:block;font:650 10px/1.25 var(--soft-font);color:#3f5a4a}.preview-node small{display:block;margin-top:6px;font:400 7px var(--soft-font);color:#8a938d}
+.node-one{left:28px;top:104px}.node-two{left:165px;top:215px}.node-three{right:24px;top:105px}
+.preview-arrow{position:absolute;z-index:3;color:#6e927a;font:700 21px var(--soft-font)}.arrow-one{left:135px;top:140px;transform:rotate(29deg)}.arrow-two{left:268px;top:176px;transform:rotate(-29deg)}
+.preview-route{position:absolute;z-index:3;left:258px;top:248px;background:#e3eee5;border:1px solid #bfd2c4;color:#55725f;border-radius:7px;padding:3px 6px;font:700 6.5px var(--soft-font)}
+.builder-preview-right{position:relative;background:#fbfaf7;border-left:1px solid #e2e2d9;padding:40px 11px 12px;overflow:hidden}.preview-collapse{position:absolute;left:9px;top:10px;width:25px;height:25px;border-radius:8px;background:#fff;border:1px solid #d8d2c8;color:#526e5c;display:grid;place-items:center;font-size:17px}.builder-preview-right small{display:block;font:700 7px var(--soft-font);color:#87928b;margin:0 0 5px}.builder-preview-right b{display:block;font:650 9px var(--soft-font);color:#4d6657;margin-bottom:6px}.preview-field,.preview-select{border:1px solid #dedfd8;border-radius:8px;background:#fffefa;padding:8px 7px;font:400 7.5px/1.3 var(--soft-font);color:#66756b;margin-bottom:14px}.preview-select{display:flex;justify-content:space-between}.preview-green-note{padding:8px;border-radius:8px;background:#edf4ee;border:1px solid #d2e1d4;color:#62806c;font:600 7px/1.4 var(--soft-font)}
+
+/* Full-width mobile application block directly under the specialist hero. */
+.about-mobile-wide{
+  margin-top:24px!important;
+  min-height:250px!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  border:1px solid rgba(255,255,255,.76)!important;
+  border-radius:28px!important;
+  padding:25px 30px!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1.45fr) 190px 230px!important;
+  gap:25px!important;
+  align-items:center!important;
+  background:linear-gradient(135deg,rgba(228,239,230,.88),rgba(249,244,234,.9))!important;
+  box-shadow:0 18px 48px rgba(61,82,67,.08)!important;
+}
+.about-mobile-wide h2{font:500 29px/1.12 Georgia,serif;color:#294136;letter-spacing:-.4px;margin:8px 0 10px;max-width:670px}
+.about-mobile-wide p{font:400 12px/1.65 var(--soft-font);color:#708078;max-width:650px;margin:0}
+.about-mobile-points{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px}.about-mobile-points span{font:600 9px var(--soft-font);color:#587260}
+.about-mobile-phone-art{display:flex;justify-content:center;align-items:center}.mobile-wide-phone{width:122px;height:214px;border:6px solid #f5f1e8;border-radius:25px;background:#fbfaf5;box-shadow:0 16px 30px rgba(38,58,45,.2);padding:10px;color:#355943;transform:rotate(3deg)}.mobile-wide-phone .phone-top{font-size:6.5px}.mobile-wide-phone .phone-brand{margin-top:10px;font-size:9px}.mobile-wide-phone .phone-brand span{font-size:12px}.mobile-wide-phone .phone-title{font-size:13px;margin:18px 0 17px}.mobile-wide-phone .phone-scale span{width:18px;height:18px;border-radius:6px;font-size:7px}.mobile-wide-phone .phone-note{font-size:6.5px;margin:14px 4px}.mobile-wide-phone .phone-btn{padding:7px;border-radius:8px;font-size:7.5px;margin-top:10px}
+.about-mobile-qr-card{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid rgba(206,220,209,.92);border-radius:18px;background:rgba(255,253,248,.76)}.about-mobile-qr-card img{width:102px;height:102px;border-radius:12px;background:#fff;padding:6px;box-sizing:border-box;box-shadow:0 8px 18px rgba(52,75,59,.1);order:2}.mobile-qr-caption{min-width:0}.mobile-qr-caption small,.mobile-qr-caption b,.mobile-qr-caption span{display:block;font-family:var(--soft-font)}.mobile-qr-caption small{font:800 8px var(--soft-font);letter-spacing:.11em;text-transform:uppercase;color:#64816d}.mobile-qr-caption b{font-size:12px;color:#3f604c;margin-top:3px}.mobile-qr-caption span{font-size:8.5px;line-height:1.45;color:#7b887f;margin-top:6px}
+
+/* Preserve the original horizontal breathing room and only minimize the bottom gap. */
+
+@media(max-width:1000px){
+  .about-specialist-hero{grid-template-columns:1fr!important}
+  .about-specialist-copy{min-height:0!important;padding:40px!important}
+  .about-builder-preview{min-height:460px!important}
+  .about-mobile-wide{grid-template-columns:minmax(0,1fr) 170px 210px!important;gap:16px!important;padding:22px!important}
+}
+@media(max-width:700px){
+  .about-specialist-copy{padding:30px 24px!important}
+  .about-specialist-copy h1{font-size:35px!important}
+  .builder-preview-body{grid-template-columns:120px minmax(0,1fr) 130px;height:365px}
+  .builder-preview-topbar{height:56px}
+  .builder-preview-tools{display:none}
+  .node-one{left:16px;top:85px}.node-two{left:105px;top:185px}.node-three{right:12px;top:95px}
+  .preview-arrow,.preview-route{display:none}
+  .preview-section-label{left:15px;right:15px;top:15px}
+  .about-mobile-wide{grid-template-columns:1fr!important;gap:16px!important;padding:22px 20px!important}
+  .about-mobile-phone-art{order:2}.about-mobile-qr-card{order:3;justify-content:space-between}.about-mobile-qr-card img{width:92px;height:92px}
+}
+

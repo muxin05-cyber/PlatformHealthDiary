@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <g id="leaf">
+      <path d="M0 0C20 -17 56 -18 84 0C56 18 20 17 0 0Z" fill-opacity=".34"/>
+      <path d="M6 0H74" stroke-width="1.1" stroke-opacity=".8"/>
+    </g>
+  </defs>
+
+  <g fill="#CBE8D3" stroke="#D8EFDE" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Правая половина шапки: крупная ветвь из угла влево -->
+    <path d="M1444 4C1372 40 1302 62 1234 78C1166 94 1100 106 1032 120" fill="none" stroke-width="2"/>
+    <path d="M1404 20L1370 48" fill="none" stroke-width="1.3"/>
+    <path d="M1344 46L1352 76" fill="none" stroke-width="1.3"/>
+    <path d="M1282 66L1258 94" fill="none" stroke-width="1.3"/>
+    <path d="M1214 84L1224 114" fill="none" stroke-width="1.3"/>
+    <path d="M1146 100L1122 128" fill="none" stroke-width="1.3"/>
+    <path d="M1078 116L1088 140" fill="none" stroke-width="1.3"/>
+    <use href="#leaf" transform="translate(1370,48) rotate(62) scale(.6)"/>
+    <use href="#leaf" transform="translate(1352,76) rotate(106) scale(.64)"/>
+    <use href="#leaf" transform="translate(1258,94) rotate(64) scale(.58)"/>
+    <use href="#leaf" transform="translate(1224,114) rotate(116) scale(.62)"/>
+    <use href="#leaf" transform="translate(1122,128) rotate(66) scale(.55)"/>
+    <use href="#leaf" transform="translate(1088,140) rotate(124) scale(.56)"/>
+
+    <!-- Молодая веточка сверху, ближе к центру шапки -->
+    <path d="M1002 -34C1010 16 1028 48 1058 70" fill="none" stroke-width="1.5"/>
+    <path d="M1018 24L1046 16" fill="none" stroke-width="1.2"/>
+    <use href="#leaf" transform="translate(1046,16) rotate(-18) scale(.44)"/>
+    <use href="#leaf" transform="translate(1058,70) rotate(46) scale(.48)"/>
+
+    <!-- Ветвь по правому краю, уходит под панели -->
+    <path d="M1478 206C1430 258 1394 320 1378 392" fill="none" stroke-width="1.7"/>
+    <path d="M1436 272L1402 298" fill="none" stroke-width="1.2"/>
+    <path d="M1398 344L1366 362" fill="none" stroke-width="1.2"/>
+    <use href="#leaf" transform="translate(1402,298) rotate(152) scale(.5)"/>
+    <use href="#leaf" transform="translate(1366,362) rotate(166) scale(.46)"/>
+
+    <!-- Уголок внизу справа -->
+    <path d="M1488 900C1414 874 1360 820 1338 752" fill="none" stroke-width="1.7"/>
+    <path d="M1420 856L1384 812" fill="none" stroke-width="1.2"/>
+    <use href="#leaf" transform="translate(1384,812) rotate(-42) scale(.52)"/>
+    <use href="#leaf" transform="translate(1338,752) rotate(-88) scale(.46)"/>
+  </g>
+</svg>

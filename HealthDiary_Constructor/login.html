@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthDiary — Вход</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+/* v270: облегчённый режим для слабых машин (hd-lite на <html> до отрисовки):
+   4 и меньше ядер, 4 ГБ памяти и меньше или prefers-reduced-motion.
+   Ручная проверка: localStorage healthdiary_lite_mode_v1 = '1' | '0'. */
+(function(){
+  var lite=false;
+  try{
+    var manual=localStorage.getItem('healthdiary_lite_mode_v1');
+    if(manual==='1')lite=true;
+    else if(manual!=='0'){
+      var cores=Number(navigator.hardwareConcurrency)||8;
+      var memory=Number(navigator.deviceMemory)||8;
+      var still=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      lite=cores<=4||memory<=4||still;
+    }
+  }catch(e){}
+  if(lite)document.documentElement.classList.add('hd-lite');
+})();
+</script>
+<!-- Каскад 01→08: те же файлы, что @import в css/style.css, но без последовательных запросов.
+     css/style.css остаётся точкой входа-описанием и проверяется tools/check-project.mjs. -->
+<link rel="stylesheet" href="css/01-core-dashboard-builder.css">
+<link rel="stylesheet" href="css/02-auth-roles-create-analytics.css">
+<link rel="stylesheet" href="css/03-platform-and-builder-foundation.css">
+<link rel="stylesheet" href="css/04-profile-and-global-refinements.css">
+<link rel="stylesheet" href="css/05-design-system-and-canvas.css">
+<link rel="stylesheet" href="css/06-builder-connections.css">
+<link rel="stylesheet" href="css/07-question-settings-and-scoring.css">
+<link rel="stylesheet" href="css/08-medical-dialogs-and-final-overrides.css"></head>
+<body data-page="login">
+<div class="screen active" id="loginScreen">
+<div aria-hidden="true" class="login-bg"><div class="soft-orb orb-one"></div><div class="soft-orb orb-two"></div></div>
+<main class="login-shell">
+<div class="login-brand"><div class="brand-mark role-mark"><svg viewbox="0 0 64 64"><path d="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"></path><path d="M17 49C27 38 34 28 44 17"></path><path d="M28 38C22 38 17 35 14 30"></path></svg></div><div><div class="brand-name">HealthDiary</div><div class="brand-caption">Платформа опросов</div></div></div>
+<section class="login-card">
+<button class="login-back" onclick="openRoleSelection()" type="button">← Выбрать другую роль</button>
+<div class="login-role-badge"><span id="loginRoleIcon">✦</span><span id="loginRoleLabel">Архитектор опросов</span></div>
+<div class="login-heading">
+<span class="eyebrow" id="loginEyebrow">Вход</span>
+<h1 id="loginHeadingTitle">Войдите в рабочее пространство</h1>
+<p id="loginDescription">Введите данные своей учётной записи.</p>
+</div>
+<div class="auth-tabs" role="tablist">
+<button class="auth-tab active" id="authLoginTab" onclick="switchAuthMode('login')" type="button">Войти</button>
+<button class="auth-tab" id="authRegisterTab" onclick="switchAuthMode('register')" type="button">Зарегистрироваться</button>
+</div>
+<form id="loginForm" onsubmit="handleLogin(event)">
+<div class="login-field"><label for="loginEmail">Электронная почта</label><div class="login-input-wrap"><span>✉</span><input autocomplete="username" id="loginEmail" placeholder="Введите логин" type="text"/></div></div>
+<div class="login-field"><label for="loginPassword">Введите пароль</label><div class="login-input-wrap"><span>⌁</span><input autocomplete="current-password" id="loginPassword" placeholder="Введите пароль" type="password"/><button aria-label="Показать пароль" aria-pressed="false" class="password-toggle" onclick="hdTogglePassword(this)" type="button"><svg aria-hidden="true" class="password-eye password-eye-open" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M2.4 12C5.2 7.6 8.4 5.4 12 5.4C15.6 5.4 18.8 7.6 21.6 12C18.8 16.4 15.6 18.6 12 18.6C8.4 18.6 5.2 16.4 2.4 12Z"></path><circle cx="12" cy="12" r="3.1"></circle></svg><svg aria-hidden="true" class="password-eye password-eye-off" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M2.4 12C5.2 7.6 8.4 5.4 12 5.4C15.6 5.4 18.8 7.6 21.6 12C18.8 16.4 15.6 18.6 12 18.6C8.4 18.6 5.2 16.4 2.4 12Z"></path><path d="M4.2 4.2L19.8 19.8"></path></svg></button></div></div>
+<div class="login-row"><label class="remember-me" title="Вход сохранится в этом браузере на 30 дней даже после его закрытия"><input id="rememberLogin" type="checkbox"/><span>Запомнить меня</span></label><button class="forgot-password" onclick="showToast('Восстановление пароля подключается через сервер авторизации')" type="button">Забыли пароль?</button></div>
+<div aria-live="polite" class="login-error" id="loginError"></div>
+<button class="login-submit" type="submit"><span>Войти</span><b>→</b></button>
+</form>
+<form class="hidden-auth-form" id="registerForm" onsubmit="handleRegister(event)">
+<div class="register-name-grid">
+<div class="login-field"><label for="registerFirstName">Имя</label><div class="login-input-wrap"><span>•</span><input autocomplete="given-name" id="registerFirstName" placeholder="Имя" type="text"/></div></div>
+<div class="login-field"><label for="registerLastName">Фамилия</label><div class="login-input-wrap"><span>•</span><input autocomplete="family-name" id="registerLastName" placeholder="Фамилия" type="text"/></div></div>
+</div>
+<div class="login-field" id="registerRoleField" hidden><label for="registerRole">Роль</label><div class="login-input-wrap"><span>✦</span><select id="registerRole"><option value="clinician" selected>Врач</option><option value="survey_architect">Архитектор опросов</option></select></div></div>
+<div class="login-field"><label for="registerEmail">Электронная почта</label><div class="login-input-wrap"><span>✉</span><input autocomplete="email" id="registerEmail" placeholder="Введите логин" type="text"/></div></div>
+<div class="login-field"><label for="registerPassword">Пароль</label><div class="login-input-wrap"><span>⌁</span><input autocomplete="new-password" id="registerPassword" placeholder="Придумайте пароль" type="password"/><button aria-label="Показать пароль" aria-pressed="false" class="password-toggle" onclick="hdTogglePassword(this)" type="button"><svg aria-hidden="true" class="password-eye password-eye-open" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M2.4 12C5.2 7.6 8.4 5.4 12 5.4C15.6 5.4 18.8 7.6 21.6 12C18.8 16.4 15.6 18.6 12 18.6C8.4 18.6 5.2 16.4 2.4 12Z"></path><circle cx="12" cy="12" r="3.1"></circle></svg><svg aria-hidden="true" class="password-eye password-eye-off" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M2.4 12C5.2 7.6 8.4 5.4 12 5.4C15.6 5.4 18.8 7.6 21.6 12C18.8 16.4 15.6 18.6 12 18.6C8.4 18.6 5.2 16.4 2.4 12Z"></path><path d="M4.2 4.2L19.8 19.8"></path></svg></button></div></div>
+<div class="login-field"><label for="registerPasswordRepeat">Повторите пароль</label><div class="login-input-wrap"><span>⌁</span><input autocomplete="new-password" id="registerPasswordRepeat" placeholder="Повторите пароль" type="password"/><button aria-label="Показать пароль" aria-pressed="false" class="password-toggle" onclick="hdTogglePassword(this)" type="button"><svg aria-hidden="true" class="password-eye password-eye-open" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M2.4 12C5.2 7.6 8.4 5.4 12 5.4C15.6 5.4 18.8 7.6 21.6 12C18.8 16.4 15.6 18.6 12 18.6C8.4 18.6 5.2 16.4 2.4 12Z"></path><circle cx="12" cy="12" r="3.1"></circle></svg><svg aria-hidden="true" class="password-eye password-eye-off" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M2.4 12C5.2 7.6 8.4 5.4 12 5.4C15.6 5.4 18.8 7.6 21.6 12C18.8 16.4 15.6 18.6 12 18.6C8.4 18.6 5.2 16.4 2.4 12Z"></path><path d="M4.2 4.2L19.8 19.8"></path></svg></button></div></div>
+<div aria-live="polite" class="login-error" id="registerError"></div>
+<button class="login-submit" type="submit"><span>Создать аккаунт</span><b>→</b></button>
+</form>
+<div class="login-switch-note"><span id="authSwitchText">Нет аккаунта?</span><button id="authSwitchButton" onclick="switchAuthMode('register')" type="button">Зарегистрироваться</button></div>
+</section>
+<div class="login-foot">HealthDiary · рабочее пространство</div>
+</main>
+</div>
+<script src="js/storage.js" defer></script>
+<script src="js/app-state-dashboard.js" defer></script>
+<script src="js/app-builder-core.js" defer></script>
+<script src="js/app-creation-options-profile.js" defer></script>
+<script src="js/app-auth-and-roles.js" defer></script>
+<script src="js/app-analytics-and-platform.js" defer></script>
+<script src="js/app-creation-flow.js" defer></script>
+<script src="js/builder-interaction-polish.js" defer></script>
+<script src="js/builder-section-frame.js" defer></script>
+<script src="js/builder-section-connection-geometry.js" defer></script>
+<script src="js/builder-connection-routing.js" defer></script>
+<script src="js/builder-answer-routing.js" defer></script>
+<script src="js/builder-question-media-preview.js" defer></script>
+<script src="js/builder-question-settings.js" defer></script>
+<script src="js/builder-branching-scoring.js" defer></script>
+<script src="js/builder-advanced-functions.js" defer></script>
+<script src="js/builder-option-settings-dialog.js" defer></script>
+<script src="js/builder-dialog-behavior.js" defer></script>
+<script src="js/builder-medical-methodology.js" defer></script>
+<script src="js/router.js" defer></script>
+</body></html>

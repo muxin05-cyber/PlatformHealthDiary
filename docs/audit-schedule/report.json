@@ -1,0 +1,1883 @@
+{
+  "generatedAt": "2026-11-20T19:32:37.623Z",
+  "baseUrl": "http://127.0.0.1:8765",
+  "checks": [
+    {
+      "name": "конструктор открылся",
+      "ok": true
+    },
+    {
+      "name": "плашка: статус «Расписание не задано…», кнопка «Настроить расписание»",
+      "ok": true,
+      "details": {
+        "exists": true,
+        "hidden": false,
+        "status": "Расписание не задано — пациент проходит все вопросы каждый день",
+        "title": "Адаптивный режим",
+        "button": "⏱Настроить расписание",
+        "buttonText": "Настроить расписание",
+        "banned": []
+      }
+    },
+    {
+      "name": "окно расписания открывается",
+      "ok": true
+    },
+    {
+      "name": "окно пустое: пояснение, две кнопки, нет периодов и итога",
+      "ok": true,
+      "details": {
+        "open": true,
+        "title": "Расписание прохождений",
+        "description": "Что пациент проходит по дням: все вопросы, только то, что ниже нормы, или итоговый опрос.",
+        "emptyVisible": true,
+        "filledVisible": false,
+        "emptyText": "Расписание пока не задано. Сейчас пациент проходит все вопросы каждый день. Добавьте периоды или возьмите готовое.",
+        "presetsLabel": "Взять готовое:",
+        "addEmpty": "＋ Добавить период",
+        "addFilled": "＋ Добавить период",
+        "addTestEmpty": "＋ Добавить день тестирования",
+        "addTestFilled": "＋ Добавить день тестирования",
+        "presetWeek": "Неделя",
+        "presetMonth": "Месяц",
+        "total": "",
+        "totalHidden": true,
+        "cards": [],
+        "days": [],
+        "chips": [],
+        "chipTitles": [],
+        "testCards": [],
+        "sources": [],
+        "issues": "",
+        "clearDisabled": true,
+        "visibleText": "\n\n×\n\n⏱\nАдаптивный режимРасписание прохожденийЧто пациент проходит по дням: все вопросы, только то, что ниже нормы, или итоговый опрос.\n\n\n\nДни цикла (от даты назначения)\nКалендарные дни\n\n\n\nРасписание пока не задано. Сейчас пациент проходит все вопросы каждый день. Добавьте периоды или возьмите готовое.\n＋ Добавить период＋ Добавить день тестированияВзять готовое:НеделяМесяц\n«Неделя» — 7 дней: 1 день все вопросы, 5 дней только ниже нормы (50 %), 1 день итоговый опрос (20 %). «Месяц» — 28 дней: то же четыре раза.\n\n\n\n\n\n＋ Добавить период＋ Добавить день тестирования\n\n\nДлительность, дней — сколько дней идёт период; следующий начинается сразу после него.Очистить расписаниеОтменаСохранить\n\n",
+        "banned": []
+      }
+    },
+    {
+      "name": "пустой план в meta не добавлен",
+      "ok": true
+    },
+    {
+      "name": "в видимом тексте окна нет слов пул/таймлайн/срез/порог/блок",
+      "ok": true,
+      "details": []
+    },
+    {
+      "name": "в плашке нет слов пул/таймлайн/срез/порог/блок",
+      "ok": true,
+      "details": []
+    },
+    {
+      "name": "клавиатура: Tab с последнего элемента возвращает фокус в окно",
+      "ok": true,
+      "details": {
+        "ok": true,
+        "count": 9
+      }
+    },
+    {
+      "name": "aria: dialog + radiogroup отсчёта подписаны",
+      "ok": true,
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "labelled": "hdschTitle",
+        "anchor": "radiogroup",
+        "anchorLabel": "Отсчёт дней"
+      }
+    },
+    {
+      "name": "Esc закрывает окно расписания",
+      "ok": true,
+      "details": {
+        "closed": true,
+        "ariaHidden": "true"
+      }
+    },
+    {
+      "name": "пустое окно без правок: план не записан, тост «не изменено»",
+      "ok": true,
+      "details": {
+        "saved": true,
+        "plan": null
+      }
+    },
+    {
+      "name": "«Добавить период» добавил три периода",
+      "ok": true,
+      "details": {
+        "open": true,
+        "title": "Расписание прохождений",
+        "description": "Что пациент проходит по дням: все вопросы, только то, что ниже нормы, или итоговый опрос.",
+        "emptyVisible": false,
+        "filledVisible": true,
+        "emptyText": "Расписание пока не задано. Сейчас пациент проходит все вопросы каждый день. Добавьте периоды или возьмите готовое.",
+        "presetsLabel": "Взять готовое:",
+        "addEmpty": "＋ Добавить период",
+        "addFilled": "＋ Добавить период",
+        "addTestEmpty": "＋ Добавить день тестирования",
+        "addTestFilled": "＋ Добавить день тестирования",
+        "presetWeek": "Неделя",
+        "presetMonth": "Месяц",
+        "total": "Итого: 21 день, затем начало заново",
+        "totalHidden": false,
+        "cards": [
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "days": [
+          "дни 1–7",
+          "дни 8–14",
+          "дни 15–21"
+        ],
+        "chips": [
+          "1–7 все вопросы",
+          "8–14 все вопросы",
+          "15–21 все вопросы"
+        ],
+        "chipTitles": [
+          "дни 1–7, все вопросы",
+          "дни 8–14, все вопросы",
+          "дни 15–21, все вопросы"
+        ],
+        "testCards": [],
+        "sources": [],
+        "issues": "",
+        "clearDisabled": false,
+        "visibleText": "\n\n×\n\n⏱\nАдаптивный режимРасписание прохожденийЧто пациент проходит по дням: все вопросы, только то, что ниже нормы, или итоговый опрос.\n\n\n\nДни цикла (от даты назначения)\nКалендарные дни\n\n\n\nРасписание пока не задано. Сейчас пациент проходит все вопросы каждый день. Добавьте периоды или возьмите готовое.\n＋ Добавить период＋ Добавить день тестированияВзять готовое:НеделяМесяц\n«Неделя» — 7 дней: 1 день все вопросы, 5 дней только ниже нормы (50 %), 1 день итоговый опрос (20 %). «Месяц» — 28 дней: то же четыре раза.\n\n\n1–7 все вопросы8–14 все вопросы15–21 все вопросы\nИтого: 21 день, затем начало заново\n⋮⋮дней·Показывать:Все вопросыТолько ниже нормыИтоговый опросПаузадни 1–7↑↓×⋮⋮дней·Показывать:Все вопросыТолько ниже нормыИтоговый опросПаузадни 8–14↑↓×⋮⋮дней·Показывать:Все вопросыТолько ниже нормыИтоговый опросПаузадни 15–21↑↓×\n＋ Добавить период＋ Добавить день тестирования\n\n\nДлительность, дней — сколько дней идёт период; следующий начинается сразу после него.Очистить расписаниеОтменаСохранить\n\n",
+        "banned": []
+      }
+    },
+    {
+      "name": "в заполненном окне под списком две кнопки — период и день тестирования",
+      "ok": true,
+      "details": {
+        "addFilled": "＋ Добавить период",
+        "addTestFilled": "＋ Добавить день тестирования"
+      }
+    },
+    {
+      "name": "три периода: «Итого: 14 дней, затем начало заново»",
+      "ok": true,
+      "details": "Итого: 14 дней, затем начало заново"
+    },
+    {
+      "name": "плашки обзора: 1–7 / 8–13 / 14",
+      "ok": true,
+      "details": [
+        "дни 1–7, все вопросы",
+        "дни 8–13, ниже нормы 50 %",
+        "день 14, итоговый 20 %"
+      ]
+    },
+    {
+      "name": "в карточках подписаны дни 1–7 / 8–13 / 14",
+      "ok": true,
+      "details": [
+        "дни 1–7",
+        "дни 8–13",
+        "день 14"
+      ]
+    },
+    {
+      "name": "без ошибок и предупреждений блок проверки пуст — надписи «Проверка пройдена» нет",
+      "ok": true,
+      "details": {
+        "issues": "",
+        "banned": []
+      }
+    },
+    {
+      "name": "aria: группа периода, «Норма» и «Отдельные вопросы» подписаны",
+      "ok": true,
+      "details": {
+        "card": "group",
+        "cardLabel": "Период 2, дни 8–13, ниже нормы 50 %",
+        "normRole": "group",
+        "normLabel": "Норма — Период 2",
+        "moreExpanded": "false",
+        "moreControls": "hdschMore-b2"
+      }
+    },
+    {
+      "name": "payload: cycleDays 14, непрерывные блоки 1–7 / 8–13 / 14–14",
+      "ok": true,
+      "details": [
+        "1-7",
+        "8-13",
+        "14-14"
+      ]
+    },
+    {
+      "name": "payload: типы все / ниже нормы / итоговый и нормы 50 / 50 / 20",
+      "ok": true,
+      "details": [
+        {
+          "kind": "full",
+          "value": 50,
+          "include": "all"
+        },
+        {
+          "kind": "below",
+          "value": 50,
+          "include": "below"
+        },
+        {
+          "kind": "review",
+          "value": 20,
+          "include": "below"
+        }
+      ]
+    },
+    {
+      "name": "«Отдельные вопросы» раскрывается: «Какие вопросы» и список вопросов",
+      "ok": true,
+      "details": {
+        "pressed": "true",
+        "panelVisible": true,
+        "hasOwnQ2": true,
+        "hasPickQ2": true,
+        "include": [
+          "all",
+          "below",
+          "selected"
+        ]
+      }
+    },
+    {
+      "name": "свёртывание/развёртывание сохраняет «свой» порог Q2 = 3",
+      "ok": true,
+      "details": {
+        "value": "3",
+        "checked": true,
+        "disabled": false
+      }
+    },
+    {
+      "name": "payload: questionThresholds[\"2\"] = { percent, 3 }",
+      "ok": true,
+      "details": {
+        "2": {
+          "mode": "percent",
+          "value": 3,
+          "direction": "less"
+        }
+      }
+    },
+    {
+      "name": "«Очистить расписание» очищает черновик и показывает пустое состояние",
+      "ok": true,
+      "details": []
+    },
+    {
+      "name": "готовый набор «Месяц»: 12 периодов, 28 дней",
+      "ok": true,
+      "details": {
+        "blocks": 12,
+        "total": 28
+      }
+    },
+    {
+      "name": "готовый набор «Неделя»: 3 периода, «Итого: 7 дней»",
+      "ok": true,
+      "details": {
+        "cards": 3,
+        "total": "Итого: 7 дней, затем начало заново",
+        "days": [
+          "день 1",
+          "дни 2–6",
+          "день 7"
+        ]
+      }
+    },
+    {
+      "name": "payload «Недели»: 1–1 full 50 / 2–6 below 50 / 7–7 review 20, cycleDays 7",
+      "ok": true,
+      "details": [
+        "1-1:full:50",
+        "2-6:below:50",
+        "7-7:review:20"
+      ]
+    },
+    {
+      "name": "payload: пустая норма скрытого периода и чужой вопрос не ломают контракт",
+      "ok": true,
+      "details": {
+        "id": "b1",
+        "fromDay": 1,
+        "toDay": 9,
+        "kind": "full",
+        "uniformThreshold": true,
+        "threshold": {
+          "mode": "percent",
+          "value": 50,
+          "direction": "less"
+        },
+        "questionThresholds": {},
+        "include": "all",
+        "questionIds": [],
+        "affectsNext": false,
+        "patientTitle": "Все вопросы",
+        "sourceTestId": null
+      }
+    },
+    {
+      "name": "перезагрузка: план восстановлен из определения",
+      "ok": true,
+      "details": [
+        "1-1:full",
+        "2-6:below",
+        "7-7:review"
+      ]
+    },
+    {
+      "name": "статус плашки: «7 дней · 3 периода»",
+      "ok": true,
+      "details": "7 дней · 3 периода"
+    },
+    {
+      "name": "существующий план без правок не перезаписывается",
+      "ok": true,
+      "details": {
+        "saved": true,
+        "plan": {
+          "anchoring": "cycle",
+          "cycleDays": 7,
+          "blocks": [
+            {
+              "id": "b1",
+              "fromDay": 1,
+              "toDay": 1,
+              "kind": "full",
+              "uniformThreshold": true,
+              "threshold": {
+                "mode": "percent",
+                "value": 50,
+                "direction": "less"
+              },
+              "questionThresholds": {},
+              "include": "all",
+              "questionIds": [],
+              "affectsNext": false,
+              "patientTitle": "Все вопросы",
+              "sourceTestId": null
+            },
+            {
+              "id": "b2",
+              "fromDay": 2,
+              "toDay": 6,
+              "kind": "below",
+              "uniformThreshold": true,
+              "threshold": {
+                "mode": "percent",
+                "value": 50,
+                "direction": "less"
+              },
+              "questionThresholds": {},
+              "include": "below",
+              "questionIds": [],
+              "affectsNext": false,
+              "patientTitle": "Короткое прохождение",
+              "sourceTestId": null
+            },
+            {
+              "id": "b3",
+              "fromDay": 7,
+              "toDay": 7,
+              "kind": "review",
+              "uniformThreshold": true,
+              "threshold": {
+                "mode": "percent",
+                "value": 20,
+                "direction": "less"
+              },
+              "questionThresholds": {},
+              "include": "below",
+              "questionIds": [],
+              "affectsNext": false,
+              "patientTitle": "Контрольный срез",
+              "sourceTestId": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "календарный отсчёт: «Итого: весь месяц (N дней); повторяется с 1-го числа месяца»",
+      "ok": true,
+      "details": {
+        "total": "Итого: весь месяц (30 дней); повторяется с 1-го числа месяца Последний период продлён до конца месяца.",
+        "expected": "Итого: весь месяц (30 дней); повторяется с 1-го числа месяца Последний период продлён до конца месяца.",
+        "monthLength": 30
+      }
+    },
+    {
+      "name": "календарный отсчёт: последний период продлён до конца месяца (дни 7–N · до конца месяца)",
+      "ok": true,
+      "details": [
+        "день 1",
+        "дни 2–6",
+        "дни 7–30 · до конца месяца"
+      ]
+    },
+    {
+      "name": "календарный отсчёт: полоса обзора показывает границы месяца (1 / 2–6 / 7–N)",
+      "ok": true,
+      "details": [
+        "1 все вопросы",
+        "2–6 ниже нормы 50 %",
+        "7–30 итоговый 20 %"
+      ]
+    },
+    {
+      "name": "payload календаря: cycleDays = длине месяца, последний блок toDay = длине месяца, контракт RepeatPlan соблюдён",
+      "ok": true,
+      "details": {
+        "anchoring": "calendar",
+        "cycleDays": 30,
+        "blocks": [
+          "1-1",
+          "2-6",
+          "7-30"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "календарный отсчёт: подсказка объясняет продление до конца месяца",
+      "ok": true,
+      "details": "Календарный отсчёт: дни — числа месяца, расписание покрывает месяц целиком. Если суммарная длительность меньше месяца, последний период автоматически продлевается до его конца."
+    },
+    {
+      "name": "возврат к «Дням цикла»: дни и итог снова по длительностям (1 / 2–6 / 7, 7 дней)",
+      "ok": true,
+      "details": {
+        "days": [
+          "день 1",
+          "дни 2–6",
+          "день 7"
+        ],
+        "total": "Итого: 7 дней, затем начало заново"
+      }
+    },
+    {
+      "name": "пустая длительность: ошибка и сохранение заблокировано",
+      "ok": true,
+      "details": {
+        "issues": "Укажите длительность периода 1",
+        "saved": false,
+        "stillOpen": true
+      }
+    },
+    {
+      "name": "итого меньше 7 дней: ошибка и сохранение заблокировано",
+      "ok": true,
+      "details": {
+        "issues": "Итого меньше 7 дней — сделайте расписание не короче 7 дней.",
+        "saved": false,
+        "stillOpen": true
+      }
+    },
+    {
+      "name": "нет «Все вопросы»: предупреждение, сохранение проходит",
+      "ok": true,
+      "details": {
+        "issues": "Нет ни одного периода «Все вопросы» — пациент может ни разу не пройти весь опрос",
+        "saved": true
+      }
+    },
+    {
+      "name": "очистка: meta без repeatPlan, тост «Расписание очищено»",
+      "ok": true,
+      "details": {
+        "saved": true,
+        "plan": null
+      }
+    },
+    {
+      "name": "перезагрузка после очистки: плана нет, статус пустого расписания",
+      "ok": true,
+      "details": {
+        "hasPlan": false,
+        "status": "Расписание не задано — пациент проходит все вопросы каждый день"
+      }
+    },
+    {
+      "name": "390 px: окно помещается, горизонтальной прокрутки нет",
+      "ok": true,
+      "details": {
+        "width": 380,
+        "viewport": 390,
+        "overflowX": false,
+        "scrollOverflow": false,
+        "headerVisible": true
+      }
+    },
+    {
+      "name": "тёмная тема: окно и карточка периода тёмные",
+      "ok": true,
+      "details": {
+        "dialogDark": true,
+        "cardDark": true,
+        "text": "rgb(221, 232, 224)"
+      }
+    },
+    {
+      "name": "EN: плашка и кнопка переведены",
+      "ok": true,
+      "details": {
+        "exists": true,
+        "hidden": false,
+        "status": "7 days · 3 periods",
+        "title": "Adaptive mode",
+        "button": "⏱Set up the schedule",
+        "buttonText": "Set up the schedule",
+        "banned": []
+      }
+    },
+    {
+      "name": "EN: окно, итог, пресеты и типы периодов переведены",
+      "ok": true,
+      "details": {
+        "title": "Survey schedule",
+        "empty": "The schedule is not set yet. Right now the patient takes all questions every day. Add periods or use a ready-made one.",
+        "total": "Total: 7 days, then it starts over",
+        "add": "＋ Add a period",
+        "presets": "Use a ready-made one:",
+        "week": "Week",
+        "hint": "Duration, days — how long a period lasts; the next one starts right after it.",
+        "kindOptions": [
+          "All questions",
+          "Only below the norm",
+          "Final survey",
+          "Pause"
+        ],
+        "chip": "1 all questions",
+        "more": "⚙ Individual questions"
+      }
+    },
+    {
+      "name": "EN: подсказка на экране создания переведена словарём",
+      "ok": true,
+      "details": "The survey schedule is set up in the builder (the “Set up the schedule” button)."
+    },
+    {
+      "name": "создание: подсказка «Настроить расписание» без слова «таймлайн»",
+      "ok": true,
+      "details": "Расписание прохождений настраивается в конструкторе (кнопка «Настроить расписание»)."
+    },
+    {
+      "name": "старый план с пропуском читается как 1–7 и 8–18, итого 18 дней",
+      "ok": true,
+      "details": {
+        "status": "18 дней · 2 периода",
+        "days": [
+          "дни 1–7",
+          "дни 8–18"
+        ],
+        "total": "Итого: 18 дней, затем начало заново"
+      }
+    },
+    {
+      "name": "старый план без правок не перезаписывается в meta",
+      "ok": true,
+      "details": [
+        "1-7",
+        "10-20"
+      ]
+    },
+    {
+      "name": "календарный режим: больше 31 дня блокируется с понятной ошибкой",
+      "ok": true,
+      "details": {
+        "issues": "В календарном режиме итого не больше 31 дня — сократите длительности периодов.",
+        "total": "Итого: 35 дней; повторяется с 1-го числа месяца",
+        "saved": false
+      }
+    },
+    {
+      "name": "в адаптивном режиме в правой панели нет блока «Порог для повторного прохождения»",
+      "ok": true,
+      "details": {
+        "blocks": 0,
+        "title": -1
+      }
+    },
+    {
+      "name": "в обычном режиме в правой панели тоже нет блока порога",
+      "ok": true,
+      "details": {
+        "blocks": 0,
+        "title": -1
+      }
+    },
+    {
+      "name": "сборка определения не добавляет repeatThreshold* вопросам без порога",
+      "ok": true,
+      "details": {
+        "addedKeys": false,
+        "kept": true,
+        "stable": true,
+        "addedToSecond": true,
+        "backToStart": true,
+        "keys": [
+          "repeatThreshold",
+          "repeatThresholdMode"
+        ]
+      }
+    },
+    {
+      "name": "старый порог вопроса читается и попадает в определение без изменений",
+      "ok": true,
+      "details": {
+        "addedKeys": false,
+        "kept": true,
+        "stable": true,
+        "addedToSecond": true,
+        "backToStart": true,
+        "keys": [
+          "repeatThreshold",
+          "repeatThresholdMode"
+        ]
+      }
+    },
+    {
+      "name": "день тестирования добавился одним днём и стоит в общем порядке",
+      "ok": true,
+      "details": {
+        "cards": [
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "days": [
+          "дни 1–2",
+          "день 3",
+          "дни 4–7"
+        ],
+        "testCards": [
+          {
+            "id": "b2",
+            "aria": "День тестирования 2, день 3, тестирование",
+            "tag": "День",
+            "kind": "Тестирование",
+            "days": "день 3",
+            "hasDuration": false,
+            "hasKindSelect": false,
+            "hasNorm": true,
+            "hasMore": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "карточка тестирования: «День · Тестирование», без длительности и выбора типа, с нормой и «Отдельными вопросами»",
+      "ok": true,
+      "details": {
+        "id": "b2",
+        "aria": "День тестирования 2, день 3, тестирование",
+        "tag": "День",
+        "kind": "Тестирование",
+        "days": "день 3",
+        "hasDuration": false,
+        "hasKindSelect": false,
+        "hasNorm": true,
+        "hasMore": true
+      }
+    },
+    {
+      "name": "«Итого: 7 дней»: тестирование добавило ровно один день",
+      "ok": true,
+      "details": "Итого: 7 дней, затем начало заново"
+    },
+    {
+      "name": "селект источника: у «Все вопросы» его нет, у периода ниже нормы он есть",
+      "ok": true,
+      "details": [
+        {
+          "id": "b3",
+          "disabled": false,
+          "value": "",
+          "describedBy": "",
+          "options": [
+            "Нет (по последним ответам)",
+            "День 3 — тестирование"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "селект источника: у периода после тестирования есть только раньше стоящие тестирования",
+      "ok": true,
+      "details": {
+        "id": "b3",
+        "disabled": false,
+        "value": "",
+        "describedBy": "",
+        "options": [
+          "Нет (по последним ответам)",
+          "День 3 — тестирование"
+        ]
+      }
+    },
+    {
+      "name": "выбор «День 3 — тестирование» сохраняется в селекте периода",
+      "ok": true,
+      "details": [
+        {
+          "id": "b3",
+          "disabled": false,
+          "value": "b2",
+          "describedBy": "",
+          "options": [
+            "Нет (по последним ответам)",
+            "День 3 — тестирование"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "у «Все вопросы» селекта нет, чужое/несуществующее значение не сохраняется",
+      "ok": true,
+      "details": {
+        "forced": {
+          "missing": true,
+          "forcedNull": true
+        },
+        "first": {
+          "id": "b1",
+          "fromDay": 1,
+          "toDay": 2,
+          "kind": "full",
+          "uniformThreshold": true,
+          "threshold": {
+            "mode": "percent",
+            "value": 50,
+            "direction": "less"
+          },
+          "questionThresholds": {},
+          "include": "all",
+          "questionIds": [],
+          "affectsNext": false,
+          "patientTitle": "Все вопросы",
+          "sourceTestId": null
+        }
+      }
+    },
+    {
+      "name": "payload: тестовый блок kind:\"test\", fromDay == toDay, норма и вопросы как у обычного",
+      "ok": true,
+      "details": {
+        "id": "b2",
+        "fromDay": 3,
+        "toDay": 3,
+        "kind": "test",
+        "uniformThreshold": true,
+        "threshold": {
+          "mode": "percent",
+          "value": 50,
+          "direction": "less"
+        },
+        "questionThresholds": {},
+        "include": "below",
+        "questionIds": [],
+        "affectsNext": false,
+        "patientTitle": "Контрольный срез"
+      }
+    },
+    {
+      "name": "payload: у периода sourceTestId — id тестового блока, у периода без ссылки null",
+      "ok": true,
+      "details": [
+        {
+          "id": "b1",
+          "kind": "full",
+          "sourceTestId": null
+        },
+        {
+          "id": "b2",
+          "kind": "test"
+        },
+        {
+          "id": "b3",
+          "kind": "below",
+          "sourceTestId": "b2"
+        }
+      ]
+    },
+    {
+      "name": "пустая норма дня тестирования: ошибка и сохранение заблокировано",
+      "ok": true,
+      "details": {
+        "issues": "Укажите норму для дня тестирования 2",
+        "saved": false,
+        "open": true
+      }
+    },
+    {
+      "name": "перезагрузка вернула план с днём тестирования и sourceTestId",
+      "ok": true,
+      "details": {
+        "status": "7 дней · 3 периода",
+        "blocks": [
+          [
+            1,
+            2,
+            "full",
+            null
+          ],
+          [
+            3,
+            3,
+            "test",
+            null
+          ],
+          [
+            4,
+            7,
+            "below",
+            "b2"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "перезагрузка вернула карточку тестирования и выбранный источник",
+      "ok": true,
+      "details": [
+        {
+          "id": "b3",
+          "disabled": false,
+          "value": "b2",
+          "describedBy": "",
+          "options": [
+            "Нет (по последним ответам)",
+            "День 3 — тестирование"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "в каждой карточке есть кнопки ↑/↓: <button> с aria-label «Переместить выше/ниже»",
+      "ok": true,
+      "details": [
+        {
+          "id": "b1",
+          "dir": "-1",
+          "tag": "BUTTON",
+          "label": "Переместить выше — Период 1",
+          "title": "Переместить выше",
+          "disabled": true,
+          "focusable": true
+        },
+        {
+          "id": "b1",
+          "dir": "1",
+          "tag": "BUTTON",
+          "label": "Переместить ниже — Период 1",
+          "title": "Переместить ниже",
+          "disabled": false,
+          "focusable": true
+        },
+        {
+          "id": "b2",
+          "dir": "-1",
+          "tag": "BUTTON",
+          "label": "Переместить выше — День тестирования 2",
+          "title": "Переместить выше",
+          "disabled": false,
+          "focusable": true
+        },
+        {
+          "id": "b2",
+          "dir": "1",
+          "tag": "BUTTON",
+          "label": "Переместить ниже — День тестирования 2",
+          "title": "Переместить ниже",
+          "disabled": false,
+          "focusable": true
+        },
+        {
+          "id": "b3",
+          "dir": "-1",
+          "tag": "BUTTON",
+          "label": "Переместить выше — Период 3",
+          "title": "Переместить выше",
+          "disabled": false,
+          "focusable": true
+        },
+        {
+          "id": "b3",
+          "dir": "1",
+          "tag": "BUTTON",
+          "label": "Переместить ниже — Период 3",
+          "title": "Переместить ниже",
+          "disabled": true,
+          "focusable": true
+        }
+      ]
+    },
+    {
+      "name": "у первой карточки «↑» отключена, у последней — «↓»",
+      "ok": true,
+      "details": {
+        "first": [
+          {
+            "id": "b1",
+            "dir": "-1",
+            "tag": "BUTTON",
+            "label": "Переместить выше — Период 1",
+            "title": "Переместить выше",
+            "disabled": true,
+            "focusable": true
+          },
+          {
+            "id": "b1",
+            "dir": "1",
+            "tag": "BUTTON",
+            "label": "Переместить ниже — Период 1",
+            "title": "Переместить ниже",
+            "disabled": false,
+            "focusable": true
+          }
+        ],
+        "last": [
+          {
+            "id": "b3",
+            "dir": "-1",
+            "tag": "BUTTON",
+            "label": "Переместить выше — Период 3",
+            "title": "Переместить выше",
+            "disabled": false,
+            "focusable": true
+          },
+          {
+            "id": "b3",
+            "dir": "1",
+            "tag": "BUTTON",
+            "label": "Переместить ниже — Период 3",
+            "title": "Переместить ниже",
+            "disabled": true,
+            "focusable": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "исходный порядок и дни: b1|b2|b3 — дни 1–2 / день 3 / дни 4–7",
+      "ok": true,
+      "details": {
+        "days": [
+          "дни 1–2",
+          "день 3",
+          "дни 4–7"
+        ],
+        "cards": [
+          "b1",
+          "b2",
+          "b3"
+        ]
+      }
+    },
+    {
+      "name": "«↓» на дне тестирования: порядок b1|b3|b2 и дни 1–2 / 3–6 / 7",
+      "ok": true,
+      "details": {
+        "cards": [
+          "b1",
+          "b3",
+          "b2"
+        ],
+        "days": [
+          "дни 1–2",
+          "дни 3–6",
+          "день 7"
+        ]
+      }
+    },
+    {
+      "name": "после сдвига полоса обзора и «Итого» обновились",
+      "ok": true,
+      "details": {
+        "chips": [
+          "1–2",
+          "3–6",
+          "7"
+        ],
+        "total": "Итого: 7 дней, затем начало заново"
+      }
+    },
+    {
+      "name": "ссылка периода на тестирование снята и показано мягкое предупреждение",
+      "ok": true,
+      "details": {
+        "sources": [
+          {
+            "id": "b3",
+            "value": ""
+          }
+        ],
+        "issues": "Ссылка на день тестирования снята: Период 2 (День 7 — тестирование) — тестирование оказалось ниже периода."
+      }
+    },
+    {
+      "name": "перестановка попадает в payload: b1 1–2 full, b3 3–6 below без ссылки, b2 7–7 test",
+      "ok": true,
+      "details": [
+        [
+          "b1",
+          1,
+          2,
+          "full",
+          null
+        ],
+        [
+          "b3",
+          3,
+          6,
+          "below",
+          null
+        ],
+        [
+          "b2",
+          7,
+          7,
+          "test",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "«↑» работает с клавиатуры (фокус + Enter): b2 вернулся на второе место",
+      "ok": true,
+      "details": {
+        "keyboardReady": {
+          "focused": true,
+          "label": "Переместить выше — День тестирования 3"
+        },
+        "cards": [
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "days": [
+          "дни 1–2",
+          "день 3",
+          "дни 4–7"
+        ]
+      }
+    },
+    {
+      "name": "после перестановки фокус остаётся на кнопке того же блока",
+      "ok": true,
+      "details": {
+        "isMoveButton": true,
+        "id": "b2",
+        "dir": "-1"
+      }
+    },
+    {
+      "name": "возврат порядка кнопкой «↑» сохраняется в определении (1–2 | 3–3 | 4–7)",
+      "ok": true,
+      "details": [
+        "1-2:full",
+        "3-3:test",
+        "4-7:below"
+      ]
+    },
+    {
+      "name": "390 px: карточка тестирования и селект источника помещаются без прокрутки",
+      "ok": true,
+      "details": {
+        "width": 380,
+        "viewport": 390,
+        "overflowX": false,
+        "scrollOverflow": false,
+        "cardWidth": 350,
+        "sourceWidth": 324,
+        "cardFits": true,
+        "sourceFits": true
+      }
+    },
+    {
+      "name": "тёмная тема: карточка тестирования и селект источника тёмные",
+      "ok": true,
+      "details": {
+        "cardDark": true,
+        "sourceDark": true,
+        "tagText": "День"
+      }
+    },
+    {
+      "name": "EN: день тестирования и селект источника переведены",
+      "ok": true,
+      "details": {
+        "addTestEmpty": "＋ Add a testing day",
+        "addTestFilled": "＋ Add a testing day",
+        "tag": "Day",
+        "kind": "Testing",
+        "days": "day 3",
+        "aria": "Testing day 2, day 3, testing",
+        "options": [
+          "No (based on the latest answers)",
+          "Day 3 — testing"
+        ],
+        "label": "Questions are determined by the testing",
+        "chip": "3 testing",
+        "hint": "",
+        "beforeText": 0
+      }
+    },
+    {
+      "name": "шрифт в окне «предпросмотр» не мельче 12 px, подписи полей — 13 px",
+      "ok": true,
+      "details": {
+        "min": 12,
+        "labelMin": null,
+        "small": []
+      }
+    },
+    {
+      "name": "шрифт в окне «настройки доступа» не мельче 12 px, подписи полей — 13 px",
+      "ok": true,
+      "details": {
+        "min": 12,
+        "labelMin": null,
+        "small": []
+      }
+    },
+    {
+      "name": "шрифт в окне «расписание» не мельче 12 px, подписи полей — 13 px",
+      "ok": true,
+      "details": {
+        "min": 12,
+        "labelMin": 13,
+        "small": []
+      }
+    },
+    {
+      "name": "шрифт в окне «настройки вариантов» не мельче 12 px, подписи полей — 13 px",
+      "ok": true,
+      "details": {
+        "min": 12,
+        "labelMin": null,
+        "small": []
+      }
+    },
+    {
+      "name": "шрифт в окне «подсчёт баллов» не мельче 12 px, подписи полей — 13 px",
+      "ok": true,
+      "details": {
+        "min": 12,
+        "labelMin": 13,
+        "small": []
+      }
+    },
+    {
+      "name": "шрифт в окне «справка о подсчёте» не мельче 12 px, подписи полей — 13 px",
+      "ok": true,
+      "details": {
+        "min": 12,
+        "labelMin": null,
+        "small": []
+      }
+    },
+    {
+      "name": "шрифт в окне «методика» не мельче 12 px, подписи полей — 13 px",
+      "ok": true,
+      "details": {
+        "min": 12,
+        "labelMin": 13,
+        "small": []
+      }
+    },
+    {
+      "name": "шрифт в окне «импорт вопросов» не мельче 12 px, подписи полей — 13 px",
+      "ok": true,
+      "details": {
+        "min": 12,
+        "labelMin": 13,
+        "small": []
+      }
+    },
+    {
+      "name": "исходный план для перетаскивания: 1–7 / 8–13 / 14 / 15 test",
+      "ok": true,
+      "details": {
+        "cards": [
+          "b1",
+          "b2",
+          "b3",
+          "b4"
+        ],
+        "days": [
+          "дни 1–7",
+          "дни 8–13",
+          "день 14",
+          "день 15"
+        ],
+        "total": "Итого: 15 дней, затем начало заново"
+      }
+    },
+    {
+      "name": "ручка ⋮⋮ в каждой карточке: draggable, title/aria-label «Перетащите…», aria-grabbed, cursor grab",
+      "ok": true,
+      "details": [
+        {
+          "id": "b1",
+          "draggable": "true",
+          "title": "Перетащите, чтобы изменить порядок",
+          "aria": "Перетащите, чтобы изменить порядок — Период 1",
+          "grabbed": "false",
+          "focusable": true,
+          "cursor": "grab",
+          "dots": "⋮⋮",
+          "inCard": true,
+          "cardDraggable": null
+        },
+        {
+          "id": "b2",
+          "draggable": "true",
+          "title": "Перетащите, чтобы изменить порядок",
+          "aria": "Перетащите, чтобы изменить порядок — Период 2",
+          "grabbed": "false",
+          "focusable": true,
+          "cursor": "grab",
+          "dots": "⋮⋮",
+          "inCard": true,
+          "cardDraggable": null
+        },
+        {
+          "id": "b3",
+          "draggable": "true",
+          "title": "Перетащите, чтобы изменить порядок",
+          "aria": "Перетащите, чтобы изменить порядок — Период 3",
+          "grabbed": "false",
+          "focusable": true,
+          "cursor": "grab",
+          "dots": "⋮⋮",
+          "inCard": true,
+          "cardDraggable": null
+        },
+        {
+          "id": "b4",
+          "draggable": "true",
+          "title": "Перетащите, чтобы изменить порядок",
+          "aria": "Перетащите, чтобы изменить порядок — День тестирования 4",
+          "grabbed": "false",
+          "focusable": true,
+          "cursor": "grab",
+          "dots": "⋮⋮",
+          "inCard": true,
+          "cardDraggable": null
+        }
+      ]
+    },
+    {
+      "name": "плашки обзора тянутся сами: draggable, aria-grabbed, cursor grab",
+      "ok": true,
+      "details": [
+        {
+          "id": "b1",
+          "draggable": "true",
+          "grabbed": "false",
+          "cursor": "grab"
+        },
+        {
+          "id": "b2",
+          "draggable": "true",
+          "grabbed": "false",
+          "cursor": "grab"
+        },
+        {
+          "id": "b3",
+          "draggable": "true",
+          "grabbed": "false",
+          "cursor": "grab"
+        },
+        {
+          "id": "b4",
+          "draggable": "true",
+          "grabbed": "false",
+          "cursor": "grab"
+        }
+      ]
+    },
+    {
+      "name": "dragstart по полю ввода и по телу карточки гасится — тянуть можно только за ручку",
+      "ok": true,
+      "details": {
+        "inputDrag": {
+          "ok": true,
+          "prevented": true,
+          "text": "",
+          "types": []
+        },
+        "cardBodyDrag": {
+          "ok": true,
+          "prevented": true,
+          "text": "",
+          "types": []
+        }
+      }
+    },
+    {
+      "name": "dragstart с ручки: id в dataTransfer, карточка полупрозрачная, aria-grabbed/dropeffect",
+      "ok": true,
+      "details": {
+        "startedCard": {
+          "ok": true,
+          "prevented": false,
+          "text": "b4",
+          "types": [
+            "text/plain",
+            "application/x-healthdiary-schedule-block"
+          ]
+        },
+        "dragStateCard": {
+          "dragging": true,
+          "grabbed": "true",
+          "dropeffect": "move"
+        }
+      }
+    },
+    {
+      "name": "dragover над верхней половиной цели: линия вставки сверху, источник ещё полупрозрачный",
+      "ok": true,
+      "details": {
+        "ok": true,
+        "prevented": true,
+        "before": true,
+        "after": false,
+        "dragging": true,
+        "markers": 1
+      }
+    },
+    {
+      "name": "бросок наверх: тест встал первым — 1 test / 2–8 full / 9–14 below / 15 review",
+      "ok": true,
+      "details": {
+        "cards": [
+          "b4",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "days": [
+          "день 1",
+          "дни 2–8",
+          "дни 9–14",
+          "день 15"
+        ],
+        "chips": [
+          "1",
+          "2–8",
+          "9–14",
+          "15"
+        ]
+      }
+    },
+    {
+      "name": "после броска полоса обзора и «Итого» пересчитаны",
+      "ok": true,
+      "details": "Итого: 15 дней, затем начало заново"
+    },
+    {
+      "name": "фокус после броска — на ручке перемещённой карточки, подсветка снята",
+      "ok": true,
+      "details": {
+        "grip": "b4",
+        "tag": "SPAN",
+        "dragging": false,
+        "markers": 0
+      }
+    },
+    {
+      "name": "payload после переноса: b4 1–1 test, b1 2–8 full, b2 9–14 below, b3 15–15 review",
+      "ok": true,
+      "details": "b4:1-1:test|b1:2-8:full|b2:9-14:below|b3:15-15:review"
+    },
+    {
+      "name": "после переноса теста вверх период ниже может на него ссылаться",
+      "ok": true,
+      "details": {
+        "value": "b4",
+        "options": [
+          "Нет (по последним ответам)",
+          "День 1 — тестирование"
+        ]
+      }
+    },
+    {
+      "name": "dragover над нижней половиной цели: индикатор снизу",
+      "ok": true,
+      "details": {
+        "ok": true,
+        "prevented": true,
+        "before": false,
+        "after": true,
+        "dragging": true,
+        "markers": 1
+      }
+    },
+    {
+      "name": "бросок вниз: b1 / b2 / b4 test / b3 — дни 1–7 / 8–13 / 14 / 15",
+      "ok": true,
+      "details": {
+        "cards": [
+          "b1",
+          "b2",
+          "b4",
+          "b3"
+        ],
+        "days": [
+          "дни 1–7",
+          "дни 8–13",
+          "день 14",
+          "день 15"
+        ]
+      }
+    },
+    {
+      "name": "невалидный sourceTestId сброшен: селект «Нет», предупреждение в блоке проверки и тост",
+      "ok": true,
+      "details": {
+        "value": "",
+        "issues": "Ссылка на день тестирования снята: Период 2 (День 14 — тестирование) — тестирование оказалось ниже периода.",
+        "toast": "Ссылка на день тестирования снята: Период 2 (День 14 — тестирование) — тестирование оказалось ниже периода."
+      }
+    },
+    {
+      "name": "в payload sourceTestId сброшен в null",
+      "ok": true,
+      "details": {
+        "nullSource": null
+      }
+    },
+    {
+      "name": "Esc отменяет перетаскивание: подсветка снята, окно открыто, порядок не изменился",
+      "ok": true,
+      "details": {
+        "afterEscKey": {
+          "open": true,
+          "markers": 0,
+          "dragging": false,
+          "grabbed": "false"
+        },
+        "cards": [
+          "b1",
+          "b2",
+          "b4",
+          "b3"
+        ],
+        "cancelOrder": "b1|b2|b4|b3"
+      }
+    },
+    {
+      "name": "плашка-источник полупрозрачная, у цели подсветка слева (карточки не подсвечиваются)",
+      "ok": true,
+      "details": {
+        "ok": true,
+        "prevented": true,
+        "before": true,
+        "after": false,
+        "dragging": true,
+        "markers": 1,
+        "cardMarkers": 0
+      }
+    },
+    {
+      "name": "перетаскивание плашки меняет порядок: b4 test / b1 / b2 / b3 — 1 / 2–8 / 9–14 / 15",
+      "ok": true,
+      "details": {
+        "cards": [
+          "b4",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "days": [
+          "день 1",
+          "дни 2–8",
+          "дни 9–14",
+          "день 15"
+        ],
+        "chips": [
+          "1",
+          "2–8",
+          "9–14",
+          "15"
+        ]
+      }
+    },
+    {
+      "name": "кнопка «↓» после перетаскивания: b1 / b4 test / b2 / b3 — 1–7 / 8 / 9–14 / 15",
+      "ok": true,
+      "details": {
+        "cards": [
+          "b1",
+          "b4",
+          "b2",
+          "b3"
+        ],
+        "days": [
+          "дни 1–7",
+          "день 8",
+          "дни 9–14",
+          "день 15"
+        ]
+      }
+    },
+    {
+      "name": "кнопка «↑» вернула тест наверх: b4 / b1 / b2 / b3",
+      "ok": true,
+      "details": [
+        "b4",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    {
+      "name": "390 px: ручка видна, карточка не выезжает за окно, горизонтальной прокрутки нет",
+      "ok": true,
+      "details": {
+        "has": true,
+        "width": 30,
+        "fits": true,
+        "overflow": false
+      }
+    },
+    {
+      "name": "перестановка перетаскиванием сохраняется по «Сохранить»",
+      "ok": true,
+      "details": [
+        "b4:1-1:test",
+        "b1:2-8:full",
+        "b2:9-14:below",
+        "b3:15-15:review"
+      ]
+    },
+    {
+      "name": "перезагрузка: порядок из перетаскивания восстановлен, статус плашки «15 дней · 4 периода»",
+      "ok": true,
+      "details": {
+        "order": "b4:1-1:test|b1:2-8:full|b2:9-14:below|b3:15-15:review",
+        "status": "15 дней · 4 периода"
+      }
+    },
+    {
+      "name": "живой жест мыши: браузер запустил drag с ручки, drop переставил карточку и пересчитал дни",
+      "ok": true,
+      "details": {
+        "supported": true,
+        "before": "b4|b1|b2|b3",
+        "during": {
+          "dragging": true,
+          "markers": 1
+        },
+        "after": "b1|b4|b2|b3",
+        "days": [
+          "дни 1–7",
+          "день 8",
+          "дни 9–14",
+          "день 15"
+        ],
+        "focus": "b1",
+        "dragging": false,
+        "mime": "text/plain,application/x-healthdiary-schedule-block"
+      }
+    },
+    {
+      "name": "крестик «×» сохраняет правки: окно закрыто, план в meta (1 / 2–7 / 8), тост «Изменения расписания сохранены»",
+      "ok": true,
+      "details": {
+        "afterCross": {
+          "open": false,
+          "ariaHidden": "true",
+          "toast": "Изменения расписания сохранены",
+          "status": "8 дней · 3 периода",
+          "days": "1-1|2-7|8-8",
+          "cycleDays": 8
+        },
+        "closeHint": "Закрыть и сохранить изменения"
+      }
+    },
+    {
+      "name": "Esc сохраняет правки: окно закрыто, норма дня 8 = 25 в плане, тост об автосохранении",
+      "ok": true,
+      "details": {
+        "open": false,
+        "toast": "Изменения расписания сохранены",
+        "value": 25
+      }
+    },
+    {
+      "name": "«Отмена» закрывает БЕЗ сохранения (норма 25 осталась в плане), подсказка «Закрыть без сохранения»",
+      "ok": true,
+      "details": {
+        "afterCancel": {
+          "open": false,
+          "value": 25
+        },
+        "cancelHint": {
+          "text": "Отмена",
+          "title": "Закрыть без сохранения",
+          "aria": "Отмена — Закрыть без сохранения"
+        }
+      }
+    },
+    {
+      "name": "валидация блокирует закрытие: окно открыто, ошибка в блоке проверки, план в meta не изменён",
+      "ok": true,
+      "details": {
+        "open": true,
+        "issues": "Итого меньше 7 дней — сделайте расписание не короче 7 дней.Укажите длительность периода 2",
+        "first": "Итого меньше 7 дней — сделайте расписание не короче 7 дней.",
+        "toast": "Итого меньше 7 дней — сделайте расписание не короче 7 дней.",
+        "days": 7
+      }
+    },
+    {
+      "name": "день тестирования: на карточке сегмент «Все вопросы / Только ниже нормы» (радиокнопки), по умолчанию «Только ниже нормы»",
+      "ok": true,
+      "details": {
+        "id": "b4",
+        "values": [
+          "all",
+          "below"
+        ],
+        "checked": [
+          "below"
+        ],
+        "type": "radio",
+        "labels": [
+          "Все вопросы",
+          "Только ниже нормы"
+        ],
+        "role": "radiogroup",
+        "hasNorm": true,
+        "hasMore": true
+      }
+    },
+    {
+      "name": "«Все вопросы» у теста: норма и «Отдельные вопросы» скрыты, ошибки «Укажите норму» нет, фокус на сегменте",
+      "ok": true,
+      "details": {
+        "checked": "all",
+        "hasNorm": false,
+        "hasMore": false,
+        "focus": true,
+        "aria": "Какие вопросы — День тестирования 4",
+        "issues": "",
+        "chipTitle": "день 9, тестирование"
+      }
+    },
+    {
+      "name": "payload: у дня тестирования include:\"all\", вопросов в наборе нет, индивидуальные нормы не пишутся",
+      "ok": true,
+      "details": {
+        "id": "b4",
+        "fromDay": 9,
+        "toDay": 9,
+        "kind": "test",
+        "uniformThreshold": true,
+        "threshold": {
+          "mode": "percent",
+          "value": 50,
+          "direction": "less"
+        },
+        "questionThresholds": {},
+        "include": "all",
+        "questionIds": [],
+        "affectsNext": false,
+        "patientTitle": "Контрольный срез"
+      }
+    },
+    {
+      "name": "«больше»: сегмент «меньше/больше» в строке «Норма», чип полосы — «выше нормы 50 %», подсказка о смысле",
+      "ok": true,
+      "details": {
+        "role": "radiogroup",
+        "aria": "Направление нормы — Период 2",
+        "checked": "greater",
+        "labels": [
+          "меньше",
+          "больше"
+        ],
+        "hint": "Показывать вопросы, где балл выше нормы",
+        "chip": "2–7 выше нормы 50 %",
+        "chipTitle": "дни 2–7, выше нормы 50 %",
+        "normRole": "group",
+        "normAria": "Норма — Период 2",
+        "modeLabels": [
+          "% от максимума",
+          "балл"
+        ]
+      }
+    },
+    {
+      "name": "своя норма вопроса: селект «меньше/больше» включён у отмеченного вопроса, значение «больше»",
+      "ok": true,
+      "details": {
+        "ownDirBefore": {
+          "value": "greater",
+          "disabled": false,
+          "options": [
+            "меньше",
+            "больше"
+          ]
+        },
+        "ownDirUi": "greater"
+      }
+    },
+    {
+      "name": "payload: threshold.direction = \"greater\" и questionThresholds[\"2\"].direction = \"greater\"",
+      "ok": true,
+      "details": {
+        "threshold": {
+          "mode": "percent",
+          "value": 50,
+          "direction": "greater"
+        },
+        "own": {
+          "2": {
+            "mode": "percent",
+            "value": 4,
+            "direction": "greater"
+          }
+        }
+      }
+    },
+    {
+      "name": "перезагрузка: направление общей нормы и своей нормы восстановлено из определения",
+      "ok": true,
+      "details": {
+        "threshold": "greater",
+        "own": "greater"
+      }
+    },
+    {
+      "name": "после перезагрузки: сегмент «больше» выбран, чип «выше нормы», у дня тестирования «Все вопросы»",
+      "ok": true,
+      "details": {
+        "checked": "greater",
+        "hint": "Показывать вопросы, где балл выше нормы",
+        "chip": "2–7 выше нормы 50 %",
+        "testInclude": "all"
+      }
+    },
+    {
+      "name": "1440×900: окно 1180 px в ширину и min(92vh,900px) в высоту, футер и «Сохранить» видны, страница не прокручивается",
+      "ok": true,
+      "details": {
+        "width": 1180,
+        "height": 828,
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "footerVisible": true,
+        "saveVisible": true,
+        "pageScroll": false,
+        "listHeight": 480
+      }
+    },
+    {
+      "name": "1366×768: окно 1180×707 помещается, футер и кнопки видны, страница не прокручивается",
+      "ok": true,
+      "details": {
+        "width": 1180,
+        "height": 707,
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "footerVisible": true,
+        "saveVisible": true,
+        "pageScroll": false,
+        "listHeight": 358
+      }
+    },
+    {
+      "name": "1920×1080: высота упирается в 900 px (окно ≥ 900 px по высоте), список периодов получил больше места",
+      "ok": true,
+      "details": {
+        "width": 1180,
+        "height": 900,
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "footerVisible": true,
+        "saveVisible": true,
+        "pageScroll": false,
+        "listHeight": 552
+      }
+    },
+    {
+      "name": "390 px: сегменты направления и набора вопросов видны и влезают в окно, кегль не мельче 12 px",
+      "ok": true,
+      "details": {
+        "width": 380,
+        "viewport": 390,
+        "pageScroll": false,
+        "dirFits": true,
+        "includeFits": true,
+        "dirFont": 12,
+        "includeFont": 12,
+        "dirVisible": true,
+        "includeVisible": true
+      }
+    },
+    {
+      "name": "тёмная тема: сегменты направления и набора вопросов тёмные, подписи светлые",
+      "ok": true,
+      "details": {
+        "dirDark": true,
+        "includeDark": true,
+        "hintDark": true,
+        "dirText": "rgb(185, 203, 191)",
+        "includeText": "rgb(207, 194, 242)"
+      }
+    },
+    {
+      "name": "EN: направление нормы, своя норма, набор теста и подсказки закрытия переведены",
+      "ok": true,
+      "details": {
+        "dir": [
+          "below",
+          "above"
+        ],
+        "dirAria": "Norm direction — Period 2",
+        "mode": [
+          "% of the maximum",
+          "points"
+        ],
+        "hint": "Show questions where the score is above the norm",
+        "ownDir": [
+          "below",
+          "above"
+        ],
+        "include": [
+          "All questions",
+          "Only below the norm"
+        ],
+        "chip": "2–7 above the norm 50 %",
+        "cancelTitle": "Close without saving",
+        "closeTitle": "Close and save the changes"
+      }
+    },
+    {
+      "name": "клик по фону сохраняет правки и закрывает окно (как крестик и Esc)",
+      "ok": true,
+      "details": {
+        "open": false,
+        "toast": "Изменения расписания сохранены",
+        "value": 30
+      }
+    },
+    {
+      "name": "нет исключений и ошибок консоли в сценарии",
+      "ok": true,
+      "details": []
+    }
+  ],
+  "problems": []
+}

@@ -1,0 +1,89 @@
+Chrome Chrome/156.0.8078.73
+OK   вход врачом :: {"ok":true}
+OK   светлая тема: атрибут и русский интерфейс :: {"theme":"light","lang":"ru","title":"Кабинет врача — HealthDiary","nav":["Главная","Пациенты","Мои опросы","Настройки"],"h1":"Пациенты и прохождения","lead":"Смотрите список пациентов, их прохождения опросов и актуальные данные.","bg":"rgb(236, 245, 236)","image":"radial-gradient(980px 560px at 90% -10%, rgba(190, 218, 197, 0.5) 0%, rgba(190, 218, 197, 0) 62%), radial-gradient(820px 520px at -6% 102%, rgba(197, 222, 203, 0.44) 0%, rgba(197, 222, 203, 0) 60%), linear-gradient(158deg, rgb(214, 231, 218) 0%, rgb(226, 238, 226) 46%, rgb(236, 245, 236) 100%)","card":"rgb(255, 255, 255)"}
+OK   карточки остались белыми на зелёном фоне :: {"card":"rgb(255, 255, 255)","bg":"rgb(236, 245, 236)"}
+screenshot: 01-patients-light-ru-1440.png
+OK   1440 светлая: горизонтального скролла нет :: {"doc":0,"screen":0,"body":0,"max":0}
+OK   светлая тема: контраст текста ≥ 4.5:1 :: "12 элементов"
+OK   профиль врача: форма сужена и разбита на секции :: {"sections":["Личные данные","Клиника","Контакты","О себе"],"formWidth":800,"panelWidth":840,"columns":2,"saveWidth":186,"status":"Профиль ещё не сохранён на сервере"}
+OK   профиль врача: кнопка сохранения заметная (шире 120 px) :: 186
+screenshot: 02-profile-light-ru-1440.png
+OK   данные пациента: три читаемые группы :: {"groups":["Основное","Медицина","Заметки"],"empty":["Не указано","Не указано","Не указано","Не указано","Не указано"],"emptyNote":"Не указано","legacyBoxes":0,"groupHeights":[154,154,77]}
+OK   пустые значения — компактная строка «Не указано» :: {"empty":["Не указано","Не указано","Не указано","Не указано","Не указано"],"note":"Не указано"}
+OK   светлая тема, карточка пациента: контраст текста ≥ 4.5:1 :: "9 элементов"
+screenshot: 03-patient-light-ru-1440.png
+OK   назначение: у заголовка нет декоративного значка :: "Назначить опрос"
+OK   назначение: крупные названия и метаданные карточек :: {"title":26,"option":15.5,"meta":13}
+OK   назначение: поиск и подписи не мельче 13 px :: {"search":14,"inline":[]}
+OK   назначение: секции «Избранное» и «Глобальный поиск», понятный статус :: {"sections":["Избранное","Глобальный поиск"],"status":"Выберите опрос из избранного или через поиск."}
+screenshot: 04-assign-light-ru-1440.png
+OK   назначение: выбранный опрос подсвечен, статус говорит, что будет назначено :: {"status":"Будет назначено: «Кто ты из марвел»","active":true}
+OK   настройки: переключатели темы и языка на месте :: {"themePressed":"false","language":"ru","languageOptions":["ru","en"]}
+OK   тёмная тема включается и сохраняется :: {"theme":"dark","colorScheme":"dark","pressed":"true","saved":"dark","bg":"rgb(22, 33, 27)","card":"rgb(34, 51, 42)","text":"rgb(234, 242, 236)"}
+screenshot: 05-settings-dark-ru-1440.png
+OK   тёмная тема: контраст текста ≥ 4.5:1 :: "12 элементов"
+OK   настройки: клавиатурный фокус даёт видимую рамку :: {"theme":true,"focusVisible":true,"outline":"solid 2px","color":"rgb(169, 201, 178)"}
+screenshot: 06-patients-dark-ru-1440.png
+OK   1440 тёмная: горизонтального скролла нет :: {"doc":0,"screen":0,"body":0,"max":0}
+screenshot: 07-profile-dark-ru-1440.png
+screenshot: 08-patient-dark-ru-1440.png
+OK   тёмная тема доходит до карточки пациента и «Данных пациента» :: {"card":"rgba(34, 51, 42, 0.94)","group":"rgb(31, 47, 38)","title":"rgb(169, 201, 178)"}
+OK   тёмная тема, карточка пациента: контраст текста ≥ 4.5:1 :: "9 элементов"
+screenshot: 09-assign-dark-ru-1440.png
+OK   английский: атрибуты, <html lang>, заголовок окна :: {"lang":"en","htmlLang":"en","title":"Cabinet settings — HealthDiary","nav":["Home","Patients","My surveys","Settings"],"h1":"Cabinet settings","lead":"Notifications, appearance and the doctor account.","settingsTitle":["Cabinet notifications","Theme and language","Session and role"],"themeChips":["Light","Dark"],"language":"en","saved":"en"}
+OK   английский: сайдбар, шапка, настройки :: {"lang":"en","htmlLang":"en","title":"Cabinet settings — HealthDiary","nav":["Home","Patients","My surveys","Settings"],"h1":"Cabinet settings","lead":"Notifications, appearance and the doctor account.","settingsTitle":["Cabinet notifications","Theme and language","Session and role"],"themeChips":["Light","Dark"],"language":"en","saved":"en"}
+screenshot: 10-settings-dark-en-1440.png
+scan настройки: 0 строк(и) с кириллицей
+OK   английский: «Мои опросы» (избранное и поиск) :: {"tabs":["Favourites","Global search","Enter code"],"hint":"Surveys you added to favourites. They are shown first when assigning a survey to a patient.","title":"Favourites and available surveys","rows":2}
+screenshot: 10b-library-dark-en-1440.png
+scan мои опросы: 0 строк(и) с кириллицей
+OK   английский: таблица пациентов и поиск :: {"heads":["Patient","Email","Latest passage","Status"],"searchPlaceholder":"Name, surname or email","statusPills":["In progress","In progress"],"home":"Patients and passages"}
+screenshot: 11-patients-dark-en-1440.png
+scan пациенты: 0 строк(и) с кириллицей
+OK   английский: главная (рабочий день) :: {"status":"The cabinet has 1 patient, 13 passages; 2 completed. Needs attention: 1.","stats":["Total patients","Surveys passed","Completed","Active now"],"panels":["Needs attention","Recent results"],"title":"Home"}
+screenshot: 12-home-dark-en-1440.png
+scan главная: 0 строк(и) с кириллицей
+OK   английский: профиль врача :: {"sections":["Personal details","Clinic","Contacts","About"],"note":"Server · local cache","save":"Save profile","status":"The profile is not saved on the server yet"}
+screenshot: 13-profile-dark-en-1440.png
+scan профиль: 0 строк(и) с кириллицей
+OK   английский: карточка пациента и данные :: {"tabs":["Overview","Surveys","Notes"],"groups":["Basics","Medical","Notes"],"rows":["Age","City","Allergies","Chronic conditions","Medications"],"empty":"Not specified","assignButton":"Assign a survey"}
+screenshot: 14-patient-dark-en-1440.png
+scan карточка пациента: обзор: 0 строк(и) с кириллицей
+OK   английский: вкладка «Опросы» :: {"cards":1,"hint":"One survey — one card: all passages are collected inside instead of one row per day.","statuses":["In progress"]}
+screenshot: 15-surveys-dark-en-1440.png
+scan вкладка опросы: 0 строк(и) с кириллицей
+OK   английский: экран опроса и календарь :: {"calendar":"PASSAGE CALENDAR","month":"October 2026","weekdays":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"legend":"Completed|Not completed|No passage","stats":["Passages","Completed","Average completion","Last date"],"dynamics":"SURVEY"}
+screenshot: 15b-survey-screen-dark-en-1440.png
+scan экран опроса: 0 строк(и) с кириллицей
+screenshot: 15c-journal-dark-en-1440.png
+scan журнал: 0 строк(и) с кириллицей
+screenshot: 15d-notes-dark-en-1440.png
+scan заметки: 0 строк(и) с кириллицей
+screenshot: 15e-note-dialog-dark-en-1440.png
+scan диалог заметки: 0 строк(и) с кириллицей
+OK   английский: модалка назначения :: {"brand":"Assign a survey","sections":["Favourites","Global search"],"status":"Choose a survey from favourites or through search.","button":"Assign selected"}
+screenshot: 16-assign-dark-en-1440.png
+scan диалог назначения: 0 строк(и) с кириллицей
+OK   английский: переведён весь видимый кабинет (кроме данных сервера) :: []
+INFO непереведённых строк в EN: 0
+screenshot: 17-settings-light-en-1440.png
+screenshot: 18-patients-light-en-1440.png
+OK   1024 светлая (EN): горизонтального скролла нет :: {"doc":0,"screen":0,"body":0,"max":0}
+screenshot: 19-patients-light-en-1024.png
+screenshot: 20-settings-light-en-1024.png
+OK   390 светлая (EN): горизонтального скролла нет :: {"doc":0,"screen":0,"body":0,"max":0}
+screenshot: 21-settings-light-en-390.png
+screenshot: 22-patients-light-en-390.png
+OK   390 тёмная: горизонтального скролла нет :: {"doc":0,"screen":0,"body":0,"max":0}
+screenshot: 23-settings-dark-en-390.png
+OK   390: «Данные пациента» в одну колонку и без скролла :: {"overflow":{"doc":0,"screen":0,"body":0,"max":0},"columns":1,"rows":5}
+screenshot: 24-patient-dark-en-390.png
+OK   reload сохраняет тёмную тему и английский :: {"theme":"dark","atDcl":"dark","lang":"en","nav":["Home","Patients","My surveys","Settings"],"title":"Patients and passages — HealthDiary","language":"en"}
+screenshot: 25-patients-dark-en-reload-1440.png
+OK   возврат к русскому: интерфейс снова русский :: {"lang":"ru","nav":["Главная","Пациенты","Мои опросы","Настройки"],"settingsTitle":["Оповещения кабинета","Тема и язык","Сессия и роль"],"themeChips":["Светлая","Тёмная"],"language":"ru","hidden":"block","saved":"ru"}
+screenshot: 26-settings-dark-ru-back-1440.png
+OK   демо-данные пациента читаются :: {"status":200,"patients":1}
+OK   в консоли нет ошибок JS от v195 :: []
+INFO известных ошибок builder-модулей на analytics.html: 5 (не v195)
+
+Итог: 41 OK, 0 FAIL

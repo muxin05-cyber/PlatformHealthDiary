@@ -1,0 +1,75 @@
+Chrome Chrome/156.0.8078.73
+OK   вход врачом :: {"ok":true}
+OK   главная: приветствие и статус с очередью :: "В кабинете 1 пациент, 9 прохождений; завершено 2. Требуют внимания: 1."
+OK   главная: два списка «Требуют внимания» и «Последние результаты» :: {"attention":"Требуют внимания","results":"Последние результаты"}
+OK   главная: быстрые действия и счётчики на месте :: {"quick":["Найти пациента","Мои опросы","Настройки"],"stats":["1","9","2","1"]}
+OK   главная не дублирует таблицу пациентов :: {"rows":0,"table":false}
+OK   внимание: списки совпадают с правилом 7 дней/незавершённости :: {"attention":["Демо Пациент"],"expectedAttention":["Демо Пациент"],"results":[],"expectedResults":[]}
+OK   внимание: строка = имя, последний опрос, дата, статус :: [{"name":"Демо Пациент","survey":"Демо: сон и самочувствие","reason":"последнее прохождение не завершено","status":"В процессе","statusClass":"hd-cab-pill is-progress","date":"1 нояб., 20:00","label":"Пациент Демо Пациент. Демо: сон и самочувствие, 1 нояб., 20:00. Статус: В процессе. последнее прохождение не завершено. Открыть карточку"}]
+OK   внимание: у каждого пациента причина внимания :: ["последнее прохождение не завершено"]
+OK   результаты: только завершённые прохождения с датой :: "Пока нет завершённых прохожденийЗдесь появятся пациенты, которые завершили последний опрос."
+screenshot: 01-home-1440.png
+OK   внимание: завершённое, но старое прохождение попадает по правилу 7 дней :: [{"name":"Активный Пациент","reason":"последнее прохождение не завершено"},{"name":"Архивный Пациент","reason":"нет активности больше 7 дней"}]
+OK   результаты: свежее завершённое прохождение в списке и открывает пациента :: {"results":[{"name":"Свежий Результат","reason":""},{"name":"Архивный Пациент","reason":""}],"clicked":"v191-done"}
+OK   карточка: три вкладки Обзор / Опросы / Заметки :: {"barHidden":false,"listRole":"tablist","listLabel":"Разделы карточки пациента","roles":["tab","tab","tab"],"labels":["Обзор","Опросы","Заметки"],"selected":["true","false","false"],"tabindex":[0,-1,-1],"controls":["hdPatientTab-overview","hdPatientTab-surveys","hdPatientTab-notes"],"panelRole":"tabpanel","panelTab":"overview","panelLabel":"hdPatientTabBtn-overview","hasPanels":true,"headerActions":["Провести опрос","Назначить опрос","Заметка"],"overviewHasSurveys":false,"overviewHasProfile":true,"overviewHasVisit":true,"overviewHasObservation":true,"noteBtn":1}
+OK   карточка: ARIA tabs — selected/tabindex/controls/panel :: {"barHidden":false,"listRole":"tablist","listLabel":"Разделы карточки пациента","roles":["tab","tab","tab"],"labels":["Обзор","Опросы","Заметки"],"selected":["true","false","false"],"tabindex":[0,-1,-1],"controls":["hdPatientTab-overview","hdPatientTab-surveys","hdPatientTab-notes"],"panelRole":"tabpanel","panelTab":"overview","panelLabel":"hdPatientTabBtn-overview","hasPanels":true,"headerActions":["Провести опрос","Назначить опрос","Заметка"],"overviewHasSurveys":false,"overviewHasProfile":true,"overviewHasVisit":true,"overviewHasObservation":true,"noteBtn":1}
+OK   обзор: профиль, следующий приём и наблюдение; списка всех опросов нет :: {"barHidden":false,"listRole":"tablist","listLabel":"Разделы карточки пациента","roles":["tab","tab","tab"],"labels":["Обзор","Опросы","Заметки"],"selected":["true","false","false"],"tabindex":[0,-1,-1],"controls":["hdPatientTab-overview","hdPatientTab-surveys","hdPatientTab-notes"],"panelRole":"tabpanel","panelTab":"overview","panelLabel":"hdPatientTabBtn-overview","hasPanels":true,"headerActions":["Провести опрос","Назначить опрос","Заметка"],"overviewHasSurveys":false,"overviewHasProfile":true,"overviewHasVisit":true,"overviewHasObservation":true,"noteBtn":1}
+OK   шапка: Провести опрос / Назначить опрос / Заметка :: ["Провести опрос","Назначить опрос","Заметка"]
+screenshot: 02-patient-overview-1440.png
+OK   вкладки: стрелки и Home/End переключают и активируют :: {"arrowRight":{"focused":"surveys","tab":"surveys","selected":["false","true","false"],"tabindex":[-1,0,-1]},"arrowLeft":"overview","endKey":{"focused":"notes","tab":"notes"},"homeKey":{"focused":"overview","tab":"overview"}}
+OK   опросы: одна карточка на опрос, не на прохождение :: {"cards":1,"groups":1,"instances":9,"empty":false,"head":"Опросы пациента"}
+screenshot: 03-patient-surveys-1440.png
+OK   экран опроса: вкладки скрыты, «Назад» ведёт к пациенту :: {"tabsHidden":true,"back":"← К пациенту"}
+OK   опрос → назад: остаётся вкладка «Опросы» :: {"selected":[{"key":"overview","on":"false"},{"key":"surveys","on":"true"},{"key":"notes","on":"false"}],"tab":"surveys","tabsHidden":false}
+OK   заметки: пустое состояние и честная подпись «в этом браузере» :: {"empty":"Заметок пока нетДобавьте вывод по приёму: дата и текст сохранятся в этом браузере.","hint":"Заметки и следующий приём хранятся в этом браузере и не отправляются на сервер.","add":true,"visit":true,"notes":0}
+OK   диалог заметки: aria-modal, фокус в поле ввода :: {"role":"true","focused":"hdNoteText","hasTextarea":true,"hasSave":true}
+screenshot: 04-note-dialog-1440.png
+OK   диалог заметки: Esc закрывает и возвращает фокус на кнопку :: {"focus":"","stored":null}
+OK   заметка: пустой текст не сохраняется, видна ошибка :: {"open":true,"errorHidden":false,"error":"Введите текст заметки","focused":"hdNoteText"}
+OK   заметка добавлена: вкладка «Заметки», автор «Вы», дата и текст :: {"tab":"notes","rows":1,"text":"Контроль давления: 130/85","author":"Вы","date":"29.10.2026, 23:27","focus":"","stored":{"75a80ee3-39c5-4423-839b-8dc86dbb2f43":[{"id":"e29e33c3-e8c1-4f09-8f62-117043eada4b","text":"Контроль давления: 130/85","createdAt":"2026-10-29T20:27:00.558Z"}]}}
+OK   заметка в localStorage по patientId :: {"75a80ee3-39c5-4423-839b-8dc86dbb2f43":[{"id":"e29e33c3-e8c1-4f09-8f62-117043eada4b","text":"Контроль давления: 130/85","createdAt":"2026-10-29T20:27:00.558Z"}]}
+OK   заметки: новые сверху, обе в localStorage :: {"texts":["Вторая заметка: сон 7 часов","Контроль давления: 130/85"],"stored":{"75a80ee3-39c5-4423-839b-8dc86dbb2f43":[{"id":"8f792aba-7aad-408e-80fd-fd8e28e6b48a","text":"Вторая заметка: сон 7 часов","createdAt":"2026-10-29T20:27:00.592Z"},{"id":"e29e33c3-e8c1-4f09-8f62-117043eada4b","text":"Контроль давления: 130/85","createdAt":"2026-10-29T20:27:00.558Z"}]}}
+screenshot: 05-patient-notes-1440.png
+OK   удаление заметки: остаётся одна, есть «Вернуть» и фокус на нём :: {"undo":true,"undoText":"Заметка удалена.Вернуть","focusUndo":true,"stored":{"75a80ee3-39c5-4423-839b-8dc86dbb2f43":[{"id":"e29e33c3-e8c1-4f09-8f62-117043eada4b","text":"Контроль давления: 130/85","createdAt":"2026-10-29T20:27:00.558Z"}]}}
+OK   undo возвращает удалённую заметку, остальные не теряются :: {"texts":["Вторая заметка: сон 7 часов","Контроль давления: 130/85"],"undo":false}
+OK   заметки не попадают к другому patientId :: {"visible":["Вторая заметка: сон 7 часов","Контроль давления: 130/85"],"own":1,"hasForeign":false}
+OK   следующий приём: нативный input type=date в диалоге :: {"type":"date","value":"","role":"true"}
+screenshot: 06-visit-dialog-1440.png
+OK   приём сохранён: шапка, карточка и localStorage :: {"chipHidden":false,"chip":"Приём 15.12.2026","cardDate":"15.12.2026","visits":{"75a80ee3-39c5-4423-839b-8dc86dbb2f43":"2026-12-15"},"panel":"notes"}
+OK   обзор: следующий приём виден, списка опросов по-прежнему нет :: {"date":"15.12.2026","observation":true,"surveys":false}
+OK   reload: заметки и следующий приём сохраняются :: {"afterReload":{"chip":"Приём 15.12.2026","chipHidden":false},"reloadNotes":{"rows":2,"texts":["Вторая заметка: сон 7 часов","Контроль давления: 130/85"],"date":"15.12.2026"}}
+OK   reload: удаление заметки сохраняется, вторая заметка цела :: {"rows":1,"texts":["Контроль давления: 130/85"]}
+OK   focus trap: Tab с последнего и Shift+Tab с первого остаются в карточке :: {"trap":{"inside":true,"firstText":"← Назад","lastText":"Все опросы"},"trapTab":{"inside":true,"back":true},"trapShift":{"inside":true,"last":true}}
+OK   Esc закрывает карточку и возвращает фокус в список пациентов :: {"row":true,"list":true}
+OK   возврат с главной перечитывает пациентов и перерисовывает списки :: {"count":1,"homeVisible":true}
+OK   главная 390: нет горизонтального скролла :: {"viewport":390,"doc":390,"screen":null,"screenClient":null,"body":null,"bodyClient":null,"bar":null,"barClient":null}
+screenshot: 07-home-390.png
+OK   карточка 390: обзор без горизонтального скролла :: {"viewport":390,"doc":390,"screen":390,"screenClient":390,"body":390,"bodyClient":390,"bar":390,"barClient":390}
+screenshot: 08-patient-overview-390.png
+OK   карточка 390: опросы без горизонтального скролла :: {"viewport":390,"doc":390,"screen":390,"screenClient":390,"body":390,"bodyClient":390,"bar":390,"barClient":390}
+screenshot: 09-patient-surveys-390.png
+OK   карточка 390: заметки без горизонтального скролла :: {"viewport":390,"doc":390,"screen":390,"screenClient":390,"body":390,"bodyClient":390,"bar":390,"barClient":390}
+screenshot: 10-patient-notes-390.png
+OK   диалог заметки 390: помещается без горизонтального скролла :: {"doc":390,"viewport":390,"dialog":362,"client":362}
+screenshot: 11-note-dialog-390.png
+OK   главная 768: нет горизонтального скролла :: {"viewport":768,"doc":768,"screen":null,"screenClient":null,"body":null,"bodyClient":null,"bar":null,"barClient":null}
+screenshot: 07-home-768.png
+OK   карточка 768: обзор без горизонтального скролла :: {"viewport":768,"doc":768,"screen":768,"screenClient":768,"body":768,"bodyClient":768,"bar":768,"barClient":768}
+screenshot: 08-patient-overview-768.png
+OK   карточка 768: опросы без горизонтального скролла :: {"viewport":768,"doc":768,"screen":768,"screenClient":768,"body":768,"bodyClient":768,"bar":768,"barClient":768}
+screenshot: 09-patient-surveys-768.png
+OK   карточка 768: заметки без горизонтального скролла :: {"viewport":768,"doc":768,"screen":768,"screenClient":768,"body":768,"bodyClient":768,"bar":768,"barClient":768}
+screenshot: 10-patient-notes-768.png
+OK   главная 1440: нет горизонтального скролла :: {"viewport":1440,"doc":1440,"screen":null,"screenClient":null,"body":null,"bodyClient":null,"bar":null,"barClient":null}
+OK   карточка 1440: обзор без горизонтального скролла :: {"viewport":1440,"doc":1440,"screen":1440,"screenClient":1440,"body":1440,"bodyClient":1440,"bar":1440,"barClient":1440}
+OK   карточка 1440: опросы без горизонтального скролла :: {"viewport":1440,"doc":1440,"screen":1440,"screenClient":1440,"body":1440,"bodyClient":1440,"bar":1440,"barClient":1440}
+OK   карточка 1440: заметки без горизонтального скролла :: {"viewport":1440,"doc":1440,"screen":1440,"screenClient":1440,"body":1440,"bodyClient":1440,"bar":1440,"barClient":1440}
+OK   следующий приём убирается: шапка и localStorage :: {"chipHidden":true,"visits":{},"hasKey":false}
+OK   «Найти пациента» открывает таблицу и фокусирует поиск :: {"patientsVisible":true,"homeHidden":true,"focused":"clientSearch","activeItems":1}
+OK   фильтры пациентов: статус сужает список и сброс возвращает всех :: {"total":1,"completed":0,"progress":1,"reset":1}
+
+консоль: всего ошибок 5, по кабинету 0
+фоновые: ["exception: Uncaught TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31","exception: Uncaught TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31","exception: Uncaught TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31"]
+OK   нет ошибок JS в коде кабинета :: []
+
+ИТОГ: ВСЁ ЧИСТО (54 проверок)

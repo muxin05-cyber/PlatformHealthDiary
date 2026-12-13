@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель RAG — HealthDiary</title>
+    <meta name="description" content="Панель администратора базы знаний HealthDiary: приём документов врачей, нарезка, пары «вопрос-ответ», карточки методик, публикация индекса.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="admin">
+<a class="skip-link" href="#admView">Перейти к содержимому</a>
+
+<div class="adm-shell">
+    <aside class="adm-side" aria-label="Навигация админ-панели">
+        <div class="adm-side-head">
+            <div class="adm-brand">
+                <span class="adm-brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none">
+                        <path d="M16 42C16 25 27 13 48 11C47 31 37 44 20 48" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 46C26 36 33 28 43 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="adm-brand-text">
+                    <span class="adm-brand-name">HealthDiary</span>
+                    <span class="adm-brand-caption">Админ-панель RAG</span>
+                </span>
+            </div>
+            <button type="button" class="adm-btn adm-btn--sm adm-auth-quick" id="admAuthQuick"
+                    data-act="auth-quick" aria-controls="admAuth">Войти</button>
+            <button type="button" class="adm-side-toggle" id="admSideToggle" data-act="sidebar-toggle"
+                    aria-controls="admSidePanel" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <span class="adm-side-toggle-label">Меню</span>
+            </button>
+        </div>
+
+        <div class="adm-side-panel" id="admSidePanel">
+        <nav class="adm-nav">
+            <p class="adm-nav-title">Контент</p>
+            <button type="button" class="adm-nav-btn" data-act="route" data-to="#/dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+                Дашборд
+            </button>
+            <button type="button" class="adm-nav-btn" data-act="route" data-to="#/review">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1Z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="m9 14 2 2 4-4"/></svg>
+                Очередь проверки
+                <span class="adm-nav-count" data-nav-count="review" hidden></span>
+            </button>
+            <button type="button" class="adm-nav-btn" data-act="route" data-to="#/documents">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7Z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/></svg>
+                Документы
+                <span class="adm-nav-count is-soft" data-nav-count="documents" hidden></span>
+            </button>
+
+            <p class="adm-nav-title">Знания</p>
+            <button type="button" class="adm-nav-btn" data-act="route" data-to="#/cards">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg>
+                Карточки методик
+            </button>
+            <button type="button" class="adm-nav-btn" data-act="route" data-to="#/search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+                Поиск и промпт
+            </button>
+            <button type="button" class="adm-nav-btn" data-act="route" data-to="#/index">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+                Индекс и публикация
+            </button>
+
+            <p class="adm-nav-title">Служебное</p>
+            <button type="button" class="adm-nav-btn" data-act="route" data-to="#/letters">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+                Письма врачам
+                <span class="adm-nav-count is-soft" data-nav-count="letters" hidden></span>
+            </button>
+            <button type="button" class="adm-nav-btn" data-act="route" data-to="#/audit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                Аудит
+            </button>
+            <button type="button" class="adm-nav-btn" data-act="route" data-to="#/settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+                Настройки
+            </button>
+        </nav>
+
+        <div class="adm-auth" id="admAuth">
+            <div class="adm-auth-body" id="admAuthLoggedOut">
+                <p class="adm-nav-title">Вход администратора</p>
+                <form id="admLoginForm" novalidate>
+                    <label class="adm-label" for="admLoginEmail">Email</label>
+                    <input class="adm-input" type="email" id="admLoginEmail" name="email"
+                           autocomplete="username" placeholder="Почта администратора">
+                    <label class="adm-label" for="admLoginPassword">Пароль</label>
+                    <input class="adm-input" type="password" id="admLoginPassword" name="password"
+                           autocomplete="current-password" placeholder="Пароль">
+                    <button type="submit" class="adm-btn adm-btn--primary adm-btn--block" id="admLoginSubmit">Войти</button>
+                    <p class="adm-form-error" id="admLoginError" hidden></p>
+                </form>
+            </div>
+            <div class="adm-auth-body" id="admAuthLoggedIn" hidden>
+                <p class="adm-nav-title">Администратор</p>
+                <p class="adm-auth-who" id="admAuthWho">—</p>
+                <button type="button" class="adm-btn adm-btn--ghost adm-btn--block" id="admLogoutBtn">Выйти</button>
+            </div>
+        </div>
+
+        <div class="adm-side-foot">
+            <span id="admModeNote">Локальный режим: данные в браузере. Войдите как администратор, чтобы работать с документами на сервере.</span>
+            <a href="analytics.html">Кабинет аналитика →</a>
+            <a href="index.html">О проекте →</a>
+        </div>
+        </div>
+    </aside>
+
+    <main class="adm-main">
+        <header class="adm-topbar">
+            <div class="adm-topbar-main">
+                <h1 class="adm-topbar-title" id="admTitle">Обзор</h1>
+                <p class="adm-topbar-sub" id="admSub">Загрузка данных панели…</p>
+            </div>
+            <div class="adm-topbar-actions">
+                <button type="button" class="adm-btn adm-btn--sm" id="admTopReview" data-act="route" data-to="#/review" hidden>Проверить очередь</button>
+                <button type="button" class="adm-btn adm-btn--sm adm-btn--primary" id="admTopPublish" data-act="index-publish-open" hidden>Опубликовать индекс</button>
+            </div>
+        </header>
+
+        <div class="adm-banner adm-banner--info" id="admLocalTopBanner" hidden>
+            <strong>Локальный режим</strong>
+            <span>Данные этой вкладки хранятся в браузере. Войдите как администратор, чтобы работать с документами на сервере.</span>
+        </div>
+
+        <div class="adm-view" id="admView" tabindex="-1"></div>
+    </main>
+</div>
+
+<div class="adm-toasts" id="admToasts" aria-live="polite" aria-atomic="false"></div>
+
+<div class="adm-overlay" id="admModal" hidden>
+    <div class="adm-modal" id="admModalPanel" role="dialog" aria-modal="true" aria-labelledby="admModalTitle">
+        <form class="adm-modal-form" id="admModalForm" novalidate>
+            <header class="adm-modal-head">
+                <div class="adm-modal-head-main">
+                    <h2 id="admModalTitle">Диалог</h2>
+                    <p id="admModalSub"></p>
+                </div>
+                <button type="button" class="adm-icon-btn" data-act="modal-close" aria-label="Закрыть окно">✕</button>
+            </header>
+            <div class="adm-modal-body" id="admModalBody"></div>
+            <footer class="adm-modal-foot" id="admModalFoot">
+                <button type="button" class="adm-btn adm-btn--ghost" data-act="modal-close">Отмена</button>
+                <span class="adm-spacer"></span>
+                <button type="submit" class="adm-btn adm-btn--primary" id="admModalSubmit">Сохранить</button>
+            </footer>
+        </form>
+    </div>
+</div>
+
+<script src="js/admin-store.js"></script>
+<script src="js/admin-ui.js"></script>
+<script src="js/admin-docs.js"></script>
+<script src="js/admin-review.js"></script>
+<script src="js/admin-knowledge.js"></script>
+<script src="js/admin-server.js"></script>
+</body>
+</html>

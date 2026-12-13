@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthDiary — Создание опроса</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+/* v270: облегчённый режим для слабых машин (hd-lite на <html> до отрисовки):
+   4 и меньше ядер, 4 ГБ памяти и меньше или prefers-reduced-motion.
+   Ручная проверка: localStorage healthdiary_lite_mode_v1 = '1' | '0'. */
+(function(){
+  var lite=false;
+  try{
+    var manual=localStorage.getItem('healthdiary_lite_mode_v1');
+    if(manual==='1')lite=true;
+    else if(manual!=='0'){
+      var cores=Number(navigator.hardwareConcurrency)||8;
+      var memory=Number(navigator.deviceMemory)||8;
+      var still=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      lite=cores<=4||memory<=4||still;
+    }
+  }catch(e){}
+  if(lite)document.documentElement.classList.add('hd-lite');
+})();
+</script>
+<!-- Каскад 01→08: те же файлы, что @import в css/style.css, но без последовательных запросов.
+     css/style.css остаётся точкой входа-описанием и проверяется tools/check-project.mjs. -->
+<link rel="stylesheet" href="css/01-core-dashboard-builder.css">
+<link rel="stylesheet" href="css/02-auth-roles-create-analytics.css">
+<link rel="stylesheet" href="css/03-platform-and-builder-foundation.css">
+<link rel="stylesheet" href="css/04-profile-and-global-refinements.css">
+<link rel="stylesheet" href="css/05-design-system-and-canvas.css">
+<link rel="stylesheet" href="css/06-builder-connections.css">
+<link rel="stylesheet" href="css/07-question-settings-and-scoring.css">
+<link rel="stylesheet" href="css/08-medical-dialogs-and-final-overrides.css">
+<script>
+/* v227: тема, размер текста и язык кабинета архитектора читаются до первой
+   отрисовки — тот же механизм, что в dashboard.html/analytics.html — иначе при
+   переходе в «Создать опрос» мелькала светлая тема. Настройки те же, что у
+   переключателей «Настройки → Тема и язык» (localStorage
+   healthdiary_creator_settings_v1). Здесь же — предпочтения конструктора:
+   сетка холста и подсказки (data-hd-canvas-grid / data-hd-builder-hints). */
+(function(){
+  var theme='light',font='normal',lang='ru',grid='on',hints='on';
+  try{
+    var saved=JSON.parse(localStorage.getItem('healthdiary_creator_settings_v1')||'{}')||{};
+    if(saved.theme==='dark'||saved.theme==='light')theme=saved.theme;
+    if(saved.fontSize==='large'||saved.fontSize==='xlarge')font=saved.fontSize;
+    if(saved.language==='en')lang='en';
+    if(saved.canvasGrid===false)grid='off';
+    if(saved.builderHints===false)hints='off';
+  }catch(e){}
+  var root=document.documentElement;
+  root.setAttribute('data-hd-theme',theme);
+  root.setAttribute('data-hd-font',font);
+  root.setAttribute('data-hd-lang',lang);
+  root.setAttribute('data-hd-canvas-grid',grid);
+  root.setAttribute('data-hd-builder-hints',hints);
+  root.setAttribute('lang',lang);
+  root.style.colorScheme=theme;
+})();
+</script></head>
+<body data-page="create">
+<div class="screen active start-v26-screen" id="startScreen">
+<div aria-hidden="true" class="start-v26-photo"></div>
+<div aria-hidden="true" class="start-v26-photo-wash"></div>
+<div class="start-v26-shell">
+<header aria-hidden="true" class="start-v26-topbar"></header>
+<main class="start-v26-main">
+<section class="start-v26-hero">
+<button class="start-v26-inline-back" onclick="openDashboard()" type="button">← Мои опросы</button>
+<div>
+<div class="start-v26-kicker">НОВЫЙ ОПРОС</div>
+<h1>Создайте опрос</h1>
+<p>Сделайте первый шаг к удобному сбору данных ваших пользователей.</p>
+</div>
+</section>
+<section class="start-v26-panel">
+<aside class="start-v26-steps">
+<button class="start-v26-step active" onclick="createWizardStep(1)" type="button"><span>1</span><div><b>Основные данные</b><small>Название и назначение</small></div></button>
+<button class="start-v26-step" onclick="createWizardStep(2)" type="button"><span>2</span><div><b>Вопросы</b><small>Структура и логика</small></div></button>
+<button class="start-v26-step" onclick="createWizardStep(3)" type="button"><span>3</span><div><b>Настройки</b><small>Доступ и оформление</small></div></button>
+</aside>
+<div class="start-v26-form">
+<div class="start-v26-form-head">
+<div><span>Основные данные</span><h2>Заполните основные сведения</h2></div>
+<div class="start-v26-progress">01 <i></i> 03</div>
+</div>
+<div class="start-v26-grid">
+<label class="start-v26-field wide"><span>Название опроса <em>*</em></span><input autocomplete="off" id="startTitle" placeholder="Например: Оценка уровня стресса" type="text"/></label>
+<div class="start-v26-field"><span>Категория</span><div class="start-v26-chips" id="categoryChips"><button class="chip active" data-value="Неврология" onclick="selectCategoryChip(this)" type="button">Неврология</button><button class="chip" data-value="Кардиология" onclick="selectCategoryChip(this)" type="button">Кардиология</button><button class="chip" data-value="Психология" onclick="selectCategoryChip(this)" type="button">Психология</button></div><input id="startCategory" placeholder="Или своя категория" type="text"/></div>
+<div class="start-v26-field"><span>Периодичность</span><button class="start-v26-schedule" id="schedulePicker" onclick="openScheduleMenu()" type="button"><span class="sv26-icon">◷</span><span><b id="schedulePickerTitle">Ежедневно</b><small id="schedulePickerSummary">Каждый день</small></span><strong>⌄</strong></button><input id="startType" type="hidden" value="Ежедневный"/></div>
+<div class="start-v26-field wide"><span>Повторные прохождения</span><button class="start-v26-schedule" id="repeatPicker" onclick="openRepeatMenu()" type="button"><span class="sv26-icon">↻</span><span><b id="repeatPickerTitle">Обычные</b><small id="repeatPickerSummary">Каждое прохождение — все вопросы</small></span><strong>⌄</strong></button></div>
+<div class="start-v26-field wide"><span>Опрос для ответа</span><div class="start-respondent-toggle" id="respondentToggle"><button class="active" data-value="patient" onclick="selectRespondentChip(this)" type="button"><b>Пациентом</b><small>Заполняет сам пациент</small></button><button data-value="clinician" onclick="selectRespondentChip(this)" type="button"><b>Врачом</b><small>Заполняет врач в карточке пациента</small></button></div><input id="startRespondent" type="hidden" value="patient"/></div>
+<label class="start-v26-field wide"><span>Описание</span><textarea id="startDescription" placeholder="Опишите цель и особенности опроса"></textarea></label>
+<label class="start-v26-field wide"><span>Инструкция для пользователя</span><textarea id="startInstruction" placeholder="Добавьте инструкцию: что учитывать, как отвечать и т. д."></textarea></label>
+<div class="start-v26-extra wide">
+  <div class="start-v26-extra-head"><span class="start-v26-extra-icon">✦</span><div><b>Метаданные и назначение</b><small>Помогают описать методику и находить опросы в каталоге</small></div></div>
+  <div class="start-v26-grid start-v26-meta-grid">
+    <label class="start-v26-field"><span>Автор методики</span><input id="startAuthor" placeholder="Имя автора или организации" type="text"/></label>
+    <label class="start-v26-field"><span>Источник</span><input id="startSource" placeholder="Публикация, DOI, ссылка" type="text"/></label>
+    <label class="start-v26-field"><span>Язык опроса</span><select id="startLanguage"><option value="ru">Русский</option><option value="en">Английский</option><option value="es">Испанский</option><option value="de">Немецкий</option><option value="other">Другой</option></select></label>
+    <label class="start-v26-field"><span>Теги для поиска</span><input id="startTags" placeholder="стресс, сон, самочувствие" type="text"/></label>
+    <div class="start-v26-field wide"><span>Условия назначения</span><div class="start-respondent-toggle" id="startAccessToggle"><button class="active" data-value="closed" onclick="selectAccessChip(this)" type="button"><b>Закрытый</b><small>Только вы и те, кому вы дадите код</small></button><button data-value="public" onclick="selectAccessChip(this)" type="button"><b>Открытый (публичный)</b><small>Виден всем в поиске</small></button></div><input id="startAccess" type="hidden" value="closed"/><small class="start-v26-field-help">Тот же доступ, что в конструкторе («Настройки доступа»). Открытый опрос видят все в поиске и добавляют себе — опубликовать его может только врач; закрытый доступен вам и тем, кому вы передадите код или кого назначите.</small></div>
+  </div>
+</div>
+</div>
+<div class="start-v26-sections-box">
+<div class="start-v26-box-head"><div><span>Разделы</span><small>Их можно добавить позже в конструкторе</small></div><button onclick="addStartSectionField()" type="button">＋ Добавить раздел</button></div>
+<div class="start-sections-list" id="startSectionsList"></div>
+</div>
+<div class="start-v26-sections-box start-import-box">
+<div class="start-v26-box-head"><div><span>Импорт вопросов</span><small>Вставьте текст или загрузите .txt, .docx, .csv, .json — вопросы и ответы разберутся автоматически</small></div><button onclick="openImportQuestions142()" type="button">⇪ Загрузить</button></div>
+<div class="start-import-summary" id="startImportSummary142">Вопросы пока не загружены. Их можно добавить вручную в конструкторе.</div>
+</div>
+<div class="start-v26-actions"><button class="start-v26-secondary" onclick="openDashboard()" type="button">Сохранить и выйти</button><button class="start-v26-primary" onclick="startBuilder()" type="button">Перейти к конструктору <span>→</span></button></div>
+<div class="start-v26-note">Обязательное поле только одно — название. Остальные настройки можно заполнить позже.</div>
+</div>
+<aside class="start-v26-side">
+<div class="start-v26-icon-card">
+<div class="start-v26-icon-preview"><span id="startIconPreview">✦</span></div>
+<b>Иконка опроса</b>
+<button class="start-v26-pick" onclick="document.getElementById('surveyIconPicker').scrollIntoView({behavior:'smooth',block:'center'})" type="button">Выбрать</button>
+</div>
+<div class="start-v26-access-card">
+<span class="start-v26-side-label">Доступ</span>
+<div class="start-v26-access-row"><span>♙</span><b id="startAccessSummary" style="font-size:12px;font-weight:750;color:#4e5b51;">Закрытый</b></div>
+<small id="startAccessSummaryHint" style="display:block;margin-top:8px;font-size:11px;line-height:1.45;color:#7b867f;">Виден только вам: другие открывают опрос по коду доступа или получают его по назначению.</small>
+</div>
+<div class="start-v26-icon-picker-wrap"><span class="start-v26-side-label">Иконка</span><div class="survey-icon-picker" id="surveyIconPicker"><button class="survey-icon-choice active" data-icon="leaf" onclick="selectSurveyIcon(this)" type="button">✦</button><button class="survey-icon-choice" data-icon="heart" onclick="selectSurveyIcon(this)" type="button">♡</button><button class="survey-icon-choice" data-icon="pulse" onclick="selectSurveyIcon(this)" type="button">⌁</button><button class="survey-icon-choice" data-icon="check" onclick="selectSurveyIcon(this)" type="button">✓</button><button class="survey-icon-choice" data-icon="star" onclick="selectSurveyIcon(this)" type="button">✧</button><button class="survey-icon-choice" data-icon="sun" onclick="selectSurveyIcon(this)" type="button">☼</button></div></div>
+</aside>
+</section>
+</main>
+</div>
+</div>
+<div aria-hidden="true" class="modal-backdrop" id="scheduleModal">
+<div class="schedule-modal">
+<button class="modal-close" onclick="closeScheduleMenu()" type="button">×</button>
+<div class="schedule-modal-head"><span class="schedule-modal-icon">◷</span><div><span class="eyebrow">Настройка расписания</span><h2>Периодичность опроса</h2><p>Выберите режим: каждый день, по дням недели, по числу месяца или несколько раз в день. Время — московское.</p></div></div>
+<div class="schedule-tabs" id="scheduleModes">
+<button class="schedule-mode active" data-mode="daily" onclick="setScheduleMode('daily')" type="button"><b>Ежедневно</b><span>Каждый день</span></button>
+<button class="schedule-mode" data-mode="weekly" onclick="setScheduleMode('weekly')" type="button"><b>Еженедельно</b><span>Выбор дней недели</span></button>
+<button class="schedule-mode" data-mode="monthly" onclick="setScheduleMode('monthly')" type="button"><b>Ежемесячно</b><span>Определённый день</span></button>
+<button class="schedule-mode" data-mode="times" onclick="setScheduleMode('times')" type="button"><b>Несколько раз в день</b><span>Несколько напоминаний</span></button>
+</div>
+<div class="schedule-details">
+<div class="schedule-detail hidden" id="weeklyDetails"><label>Дни недели</label><div class="weekday-picker"><button class="weekday" data-day="0" onclick="toggleWeekday(this)" type="button">Пн</button><button class="weekday" data-day="1" onclick="toggleWeekday(this)" type="button">Вт</button><button class="weekday" data-day="2" onclick="toggleWeekday(this)" type="button">Ср</button><button class="weekday" data-day="3" onclick="toggleWeekday(this)" type="button">Чт</button><button class="weekday" data-day="4" onclick="toggleWeekday(this)" type="button">Пт</button><button class="weekday" data-day="5" onclick="toggleWeekday(this)" type="button">Сб</button><button class="weekday" data-day="6" onclick="toggleWeekday(this)" type="button">Вс</button></div></div>
+<div class="schedule-detail hidden" id="monthlyDetails"><label>День месяца</label><div class="month-day-row"><select id="monthlyDay"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select><span>числа каждого месяца</span></div></div>
+<div class="schedule-detail hidden" id="timesDetails">
+<label>Время напоминаний</label>
+<div class="schedule-times-list" id="scheduleTimesList"></div>
+<button class="schedule-add-time" onclick="addScheduleTime()" type="button">＋ Добавить время</button>
+<small class="schedule-help">До шести времён в течение одного дня. Например: 09:00, 14:00 и 20:00.</small>
+</div>
+<div class="schedule-time-row" id="singleScheduleTimeRow"><label>Время отправки</label><input id="scheduleTime" type="time" value="09:00"/></div>
+</div>
+<div class="schedule-actions"><button class="profile-cancel" onclick="closeScheduleMenu()">Отмена</button><button class="btn-primary compact" onclick="applySchedule()">Сохранить расписание</button></div>
+</div>
+</div>
+<div aria-hidden="true" class="modal-backdrop" id="repeatModal">
+<div aria-labelledby="repeatModalTitle" aria-modal="true" class="schedule-modal repeat-modal" role="dialog">
+<button aria-label="Закрыть" class="modal-close" onclick="closeRepeatMenu()" type="button">×</button>
+<div class="schedule-modal-head repeat-modal-head"><span aria-hidden="true" class="schedule-modal-icon repeat-modal-icon">↻</span><div class="repeat-modal-head-copy"><span class="eyebrow">Повторные прохождения</span><h2 id="repeatModalTitle">Повторные прохождения</h2><p>Первый раз пациент отвечает на все вопросы. В адаптивном режиме дальше — только вопросы, прошедшие свой порог. Порог и его тип (процент от максимума или балл) настраиваются у каждого вопроса в конструкторе.</p></div></div>
+<div class="repeat-modes" id="repeatModes" role="group" aria-label="Режим повторных прохождений">
+<button aria-pressed="true" class="repeat-mode active" data-mode="standard" onclick="setRepeatMode('standard')" type="button"><span class="repeat-mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="repeat-mode-copy"><b>Обычные</b><span>Каждое прохождение — все вопросы</span></span><i class="repeat-mode-check" aria-hidden="true"></i></button>
+<button aria-pressed="false" class="repeat-mode" data-mode="adaptive" onclick="setRepeatMode('adaptive')" type="button"><span class="repeat-mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16l-6.2 7v6.2L10.2 20v-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="repeat-mode-copy"><b>Адаптивные</b><span>Только вопросы, прошедшие порог</span></span><i class="repeat-mode-check" aria-hidden="true"></i></button>
+</div>
+<div class="repeat-details hidden" id="repeatDetails">
+<p class="repeat-explain repeat-timeline-hint">Расписание прохождений настраивается в конструкторе (кнопка «Настроить расписание»).</p>
+<p class="repeat-warning hidden" id="repeatNoScoring">В опросе нет баллов (шкал и весов), поэтому адаптивный режим будет работать как обычный: каждый раз полный опрос. Настройте баллы в конструкторе — и он начнёт отбирать вопросы.</p>
+</div>
+<div class="schedule-actions"><button class="profile-cancel" onclick="closeRepeatMenu()">Отмена</button><button class="btn-primary compact" onclick="applyRepeatSettings()">Сохранить</button></div>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/storage.js" defer></script>
+<script src="js/app-state-dashboard.js" defer></script>
+<script src="js/app-builder-core.js" defer></script>
+<script src="js/app-creation-options-profile.js" defer></script>
+<script src="js/app-auth-and-roles.js" defer></script>
+<script src="js/app-analytics-and-platform.js" defer></script>
+<script src="js/app-creation-flow.js" defer></script>
+<script src="js/builder-interaction-polish.js" defer></script>
+<script src="js/builder-section-frame.js" defer></script>
+<script src="js/builder-section-connection-geometry.js" defer></script>
+<script src="js/builder-connection-routing.js" defer></script>
+<script src="js/builder-answer-routing.js" defer></script>
+<script src="js/builder-question-media-preview.js" defer></script>
+<script src="js/builder-question-settings.js" defer></script>
+<script src="js/builder-branching-scoring.js" defer></script>
+<script src="js/builder-advanced-functions.js" defer></script>
+<script src="js/builder-option-settings-dialog.js" defer></script>
+<script src="js/builder-dialog-behavior.js" defer></script>
+<script src="js/builder-medical-methodology.js" defer></script>
+<script src="js/router.js" defer></script>
+<script src="js/builder-form-polish.js" defer></script>
+</body></html>

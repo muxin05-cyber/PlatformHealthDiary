@@ -1,0 +1,91 @@
+Chrome Chrome/156.0.8078.73
+OK   вход врачом :: {"ok":true}
+OK   размер текста: «Обычный» — ступень 1.07 и запись в healthdiary_doctor_settings_v1 :: {"attr":"normal","scale":"1.07","body":16.585,"saved":"normal"}
+OK   основной текст на шаг крупнее прежнего (основной ≥ 16 px, мелкий ≥ 11.5 px) :: [{"selector":".hd-cab-nav-item span","size":16.05},{"selector":"#hdCabinetTitle","size":42.8},{"selector":".hd-cab-panel-head h2","size":22.47},{"selector":".hd-cab-cell-patient b","size":16.05},{"selector":".hd-cab-stat small","size":12.84},{"selector":".hd-cab-table-head > span","size":11.77}]
+screenshot: 01-patients-light-ru-1440.png
+OK   настройки: блок «Размер текста» с тремя ступенями :: {"label":"Размер текста","chips":["Обычный","Крупный","Очень крупный"],"pressed":["true","false","false"],"role":["group","group","group"],"row":14.98,"hint":"Тема, язык и размер текста применяются сразу и сохраняются в этом браузере. Язык меняет интерфейс кабинета; названия опросов и данные пациентов остаются такими, как в базе."}
+OK   настройки: подсказка говорит о размере текста :: "Тема, язык и размер текста применяются сразу и сохраняются в этом браузере. Язык меняет интерфейс кабинета; названия опросов и данные пациентов остаются такими, как в базе."
+screenshot: 02-settings-light-ru-1440.png
+OK   «Очень крупный»: ступень 1.25, сохранение, переключатели и отсутствие скролла :: {"attr":"xlarge","scale":1.25,"saved":"xlarge","pressed":["false","false","true"],"row":17.5,"chip":15.625,"overflow":{"doc":0,"screen":0,"body":0,"max":0}}
+screenshot: 03-settings-light-ru-xlarge-1440.png
+OK   ступени масштабируют текст пропорционально (≈1.17 от «Обычного») :: {"ratio":1.168,"normal":14.98,"large":17.5}
+OK   масштаб текста применяется к заметкам (диалог заметки) :: {"textarea":18.75,"buttons":[]}
+OK   масштаб текста доходит до карточки пациента и динамики по вопросам :: {"patientHead":27.5,"questionHead":21.25,"questionMeta":16.25,"legend":15.625,"vizKicker":13.125}
+OK   «Очень крупный»: динамика и карточка пациента без горизонтального скролла :: {"doc":0,"screen":0,"body":0,"max":0}
+screenshot: 04-dynamics-light-ru-xlarge-1440.png
+OK   тестовые данные всех типов собраны в странице :: {"ok":true,"blocks":8}
+OK   «Очень крупный», 1440: у каждого типа своя визуализация :: {"blocks":8,"problems":[],"kinds":{"choice":{"donut":true,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":2},"multiple":{"donut":false,"stack":true,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":3},"yesno":{"donut":false,"stack":false,"yesno":true,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":0},"scale":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":true,"timeline":false,"diverging":false,"rows":0},"number":{"donut":false,"stack":false,"yesno":false,"hist":true,"line":false,"timeline":false,"diverging":false,"rows":0},"date":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":true,"diverging":false,"rows":0},"text":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":3},"likert":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":true,"rows":0}}}
+OK   «Очень крупный», 1440: заголовок, число ответов и дата последнего у каждого блока :: []
+OK   «Очень крупный», 1440: динамика без горизонтального скролла :: 0
+screenshot: 05-visualizations-light-ru-xlarge-1440.png
+OK   reload сохраняет размер текста :: {"attr":"normal","body":16.585,"h1":42.8}
+OK   xlarge переживает reload и применяется до первой отрисовки :: {"attr":"xlarge","dcl":null,"h1":50}
+screenshot: 06-patients-light-xlarge-reload-1440.png
+OK   «Главная»: фраза «Рабочий день…» убрана, пустой <p> скрыт, шапка не разъехалась :: {"title":"Главная","lead":"","hidden":true,"display":"none","height":0,"hasPhrase":false,"heroTop":141,"headBottom":119}
+screenshot: 07-home-light-ru-1440.png
+OK   «Мои опросы»: вкладка «Найти опрос» вместо «Глобального поиска» :: ["Избранное","Найти опрос"]
+OK   «Мои опросы»: отдельной кнопки/вкладки «Ввести код» нет, ввод кода — диалог :: {"redeem":false,"dialog":true}
+OK   «Мои опросы»: подзаголовок не обещает отдельного ввода кода :: "Избранное и поиск опросов — всё, что можно назначить пациенту."
+OK   «Найти опрос»: подсказка объясняет код через избранное, а не как раздел :: "Публичные опросы видны всем врачам. Закрытый чужой опрос открывается кодом доступа — код спросим, когда вы добавите опрос в избранное. Поиск по названию, автору или точному ID."
+screenshot: 08-library-light-ru-1440.png
+OK   «Найти опрос»: в пустом результате нет отдельной кнопки ввода кода :: {"empty":"Ничего не найдено. Публичные опросы ищутся по названию и автору; закрытый чужой опрос открывается кодом доступа.","cta":false,"codeButton":false,"tabsCode":false}
+screenshot: 09-search-empty-light-ru-1440.png
+OK   закрытый опрос в поиске: карточка с пометкой «нужен код доступа» :: {"rows":1,"favorite":true,"meta":"ID 990001 · Тест · Закрытый · 5 вопросов · Опубликован · нужен код доступа"}
+OK   «Добавить в избранное» у закрытого опроса просит код: диалог, фокус, масштаб текста :: {"brand":"Введите код доступа","title":"Закрытый опрос (тест)","status":"Введите код из 8 символов","focused":true,"inputFont":17.12,"favoritePosts":0,"description":"Код выдаёт автор закрытого опроса. После ввода опрос появится в избранном — его можно назначить пациенту, а доступ останется за вами. Код при этом не расходуется."}
+screenshot: 10-code-dialog-light-ru-1440.png
+OK   диалог кода закрывается по Esc и возвращает фокус на «В избранное» :: {"tag":"BUTTON","inRow":true}
+OK   неверный код: понятная ошибка 404, фокус остаётся в поле :: {"status":"Код доступа не найден","error":true,"focused":true}
+screenshot: 11-code-error-light-ru-1440.png
+OK   код принят: доступ выдан, опрос сразу в избранном :: {"status":"Доступ получен · «Закрытый опрос (тест)» · ID 990001 — опрос в избранном, его можно назначить пациенту.","favoritePosts":1,"favorites":["Закрытый опрос (тест)"],"calls":["POST http://127.0.0.1:8080/api/clinician/surveys/redeem-code","POST http://127.0.0.1:8080/api/clinician/favorites","GET http://127.0.0.1:8080/api/clinician/favorites"]}
+screenshot: 12-code-granted-light-ru-1440.png
+OK   после доступа опрос можно назначить пациенту :: {"prepareAssign":{"options":1,"found":true},"assigned":{"assignCalls":1,"dialogOpen":false,"patientScreen":true}}
+OK   избранное вернулось к демо-данным после теста :: {"rows":2,"titles":["Кто ты из марвел","Демо: сон и самочувствие"]}
+OK   динамика демо-опроса: три блока (choice / scale / text) без скролла :: {"blocks":3,"kinds":["choice","scale","text"],"heads":["Как вы спали?","Оцените качество сна","Что вас беспокоило ночью?"],"title":"Ответы по датам","overflow":{"doc":0,"screen":0,"body":0,"max":0}}
+screenshot: 14-demo-dynamics-light-ru-1440.png
+OK   тестовые вопросы вставлены в карточку опроса :: {"ok":true,"blocks":8}
+OK   динамика 1440, светлая тема: у каждого типа своя визуализация :: {"blocks":8,"problems":[],"kinds":{"choice":{"donut":true,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":2},"multiple":{"donut":false,"stack":true,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":3},"yesno":{"donut":false,"stack":false,"yesno":true,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":0},"scale":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":true,"timeline":false,"diverging":false,"rows":0},"number":{"donut":false,"stack":false,"yesno":false,"hist":true,"line":false,"timeline":false,"diverging":false,"rows":0},"date":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":true,"diverging":false,"rows":0},"text":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":3},"likert":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":true,"rows":0}}}
+OK   динамика 1440, светлая тема: заголовок, число ответов и дата последнего у каждого блока :: []
+OK   динамика 1440, светлая тема: динамика без горизонтального скролла :: 0
+screenshot: 15-visualizations-light-ru-1440.png
+OK   тёмная тема перекрашивает визуализации динамики :: {"theme":"dark","donutTrack":"rgb(44, 63, 51)","legend":"rgb(214, 226, 216)","question":"rgb(31, 47, 38)","kiker":"rgb(159, 178, 165)"}
+OK   тёмная тема: контраст текста визуализаций ≥ 4.5:1 :: "6 элементов"
+screenshot: 16-visualizations-dark-ru-1440.png
+OK   динамика 1024, тёмная тема: у каждого типа своя визуализация :: {"blocks":8,"problems":[],"kinds":{"choice":{"donut":true,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":2},"multiple":{"donut":false,"stack":true,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":3},"yesno":{"donut":false,"stack":false,"yesno":true,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":0},"scale":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":true,"timeline":false,"diverging":false,"rows":0},"number":{"donut":false,"stack":false,"yesno":false,"hist":true,"line":false,"timeline":false,"diverging":false,"rows":0},"date":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":true,"diverging":false,"rows":0},"text":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":3},"likert":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":true,"rows":0}}}
+OK   динамика 1024, тёмная тема: заголовок, число ответов и дата последнего у каждого блока :: []
+OK   динамика 1024, тёмная тема: динамика без горизонтального скролла :: 0
+screenshot: 17-visualizations-dark-ru-1024.png
+OK   динамика 390, тёмная тема: у каждого типа своя визуализация :: {"blocks":8,"problems":[],"kinds":{"choice":{"donut":true,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":2},"multiple":{"donut":false,"stack":true,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":3},"yesno":{"donut":false,"stack":false,"yesno":true,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":0},"scale":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":true,"timeline":false,"diverging":false,"rows":0},"number":{"donut":false,"stack":false,"yesno":false,"hist":true,"line":false,"timeline":false,"diverging":false,"rows":0},"date":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":true,"diverging":false,"rows":0},"text":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":3},"likert":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":true,"rows":0}}}
+OK   динамика 390, тёмная тема: заголовок, число ответов и дата последнего у каждого блока :: []
+OK   динамика 390, тёмная тема: динамика без горизонтального скролла :: 0
+screenshot: 18-visualizations-dark-ru-390.png
+OK   390: страница и карточка опроса без горизонтального скролла :: {"doc":0,"screen":0,"body":0,"max":0,"patient":0,"patientBody":0}
+OK   390: три ступени размера текста помещаются без скролла :: {"overflow":{"doc":0,"screen":0,"body":0,"max":0},"chips":[{"text":"Обычный","width":93,"right":122},{"text":"Крупный","width":89,"right":219},{"text":"Очень крупный","width":132,"right":359}]}
+screenshot: 19-settings-dark-ru-390.png
+screenshot: 20-library-dark-ru-390.png
+OK   английский: «Text size» и три ступени :: {"lang":"en","htmlLang":"en","fontChips":["Normal","Large","Very large"],"fontLabel":"Text size","hint":"Theme, language and text size apply immediately and are stored in this browser. The language changes the cabinet interface; survey names and patient data stay as they are in the database."}
+screenshot: 21-settings-dark-en-1440.png
+OK   английский: «Find a survey» вместо «Global search» :: {"tabs":["Favourites","Find a survey"],"hint":"Public surveys are visible to every doctor. Another doctor’s closed survey is opened with an access code — we ask for it when you add the survey to favourites. Search by title, author or exact ID.","lead":"Favourites and survey search — everything you can assign to a patient.","title":"Favourites and available surveys"}
+screenshot: 22-library-dark-en-1440.png
+scan библиотека (EN): 0 строк(и) с кириллицей
+OK   английский: диалог кода переведён :: {"brand":"Enter the access code","title":"Closed survey","status":"Enter the 8-character code","placeholder":"For example, ABCD2345","button":"Get access","description":"The author of a closed survey issues the code. After entering it the survey appears in your favourites and can be assigned to a patient; the access stays with you. The code is not consumed."}
+screenshot: 23-code-dialog-dark-en-1440.png
+OK   динамика EN, тёмная тема: у каждого типа своя визуализация :: {"blocks":8,"problems":[],"kinds":{"choice":{"donut":true,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":2},"multiple":{"donut":false,"stack":true,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":3},"yesno":{"donut":false,"stack":false,"yesno":true,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":0},"scale":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":true,"timeline":false,"diverging":false,"rows":0},"number":{"donut":false,"stack":false,"yesno":false,"hist":true,"line":false,"timeline":false,"diverging":false,"rows":0},"date":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":true,"diverging":false,"rows":0},"text":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":false,"rows":3},"likert":{"donut":false,"stack":false,"yesno":false,"hist":false,"line":false,"timeline":false,"diverging":true,"rows":0}}}
+OK   динамика EN, тёмная тема: заголовок, число ответов и дата последнего у каждого блока :: []
+OK   динамика EN, тёмная тема: динамика без горизонтального скролла :: 0
+OK   английский: типы вопросов и подписи визуализаций переведены :: {"kinds":["Single choice","Multiple choice","Yes / No","Scale","Number","Date","Text","Likert"],"kickers":["Latest values","Frequent values","Latest values"],"likertLabels":["Rather not","Neutral","Rather yes"],"captions":["Average line · values from 3 to 8 · 5 an","Ranges from 62 to 80 · 5 answers"],"foots":["5 answers in the distribution","9 options in 5 answers","5 dates from 01.10.2026 to 05.10.2026","5 answers · distinct values 3","Negative, neutral and positive answers ·"],"last":["Latest answer","Latest answer","Latest answer"]}
+screenshot: 24-visualizations-dark-en-1440.png
+scan динамика (EN): 0 строк(и) с кириллицей
+OK   английский: «Главная» без подзаголовка, прежней фразы нет :: {"title":"Home","leadHidden":true,"hasPhrase":false}
+screenshot: 25-home-dark-en-1440.png
+scan главная (EN): 0 строк(и) с кириллицей
+OK   английский: в назначении секция «Find a survey» :: {"sections":["Favourites","Find a survey"],"hint":"Favourites come first, then a search across all available surveys. The patient sees the assigned survey in the app on schedule."}
+screenshot: 26-assign-dark-en-1440.png
+OK   возврат к русскому и светлой теме :: {"lang":"ru","fontChips":["Обычный","Крупный","Очень крупный"],"theme":"light"}
+screenshot: 27-settings-light-ru-steps-1440.png
+OK   демо-данные не изменены: 1 пациент и 2 избранных опроса :: {"patients":1,"favorites":2}
+OK   в консоли нет ошибок JS от v196 :: []
+INFO известных ошибок builder-модулей на analytics.html: 7 (не v196)
+OK   английский: переведён весь видимый кабинет (кроме данных сервера) :: []
+INFO непереведённых строк в EN: 0
+
+Итог: 57 OK, 0 FAIL

@@ -1,0 +1,92 @@
+Chrome Chrome/156.0.8078.73
+OK   вход врачом :: {"ok":true}
+OK   в шапке нет бейджа «Врач» :: {"badge":false,"badges":0}
+OK   меню профиля: Мой профиль / Сменить роль / Выйти :: {"title":"Пациенты и прохождения","badge":false,"roleBadges":0,"menuHidden":true,"items":["Мой профиль","Сменить роль","Выйти"],"logoutButton":false,"expanded":"false","profileName":"Демо-врач"}
+OK   в шапке остаются название и профиль :: {"title":"Пациенты и прохождения","badge":false,"roleBadges":0,"menuHidden":true,"items":["Мой профиль","Сменить роль","Выйти"],"logoutButton":false,"expanded":"false","profileName":"Демо-врач"}
+OK   фон кабинета мягче и зеленее: #E4F0E6 → #F6FAF5 :: {"bg":"radial-gradient(980px 560px at 90% -10%, rgba(206, 228, 210, 0.42) 0%, rgba(206, 228, 210, 0) 62%), radial-gradient(820px 520px at -6% 102%, rgba(214, 232, 218, 0.36) 0%, rgba(214, 232, 218, 0) 60%), linear-gradient(158d","card":"rgb(255, 255, 255)"}
+OK   базовый текст 15–16 px и метки 11–12 px :: {"shellBg":"radial-gradient(980px 560px at 90% -10%, rgba(206, 228, 210, 0.42) 0%, rgba(206, 228, 210, 0) 62%), radial-gradient(820px 520px at -6% 102%, rgba(214, 232, 218, 0.36) 0%, rgba(214, 232, 218, 0) 60%), linear-gradient(158deg, rgb(228, 240, 230) 0%, rgb(238, 246, 236) 48%, rgb(246, 250, 245) 100%)","shellColor":"rgb(244, 248, 243)","cardBg":"rgb(255, 255, 255)","lead":15,"nav":15,"kicker":12,"statLabel":12,"statNote":12,"panelH2":21,"panelKicker":11,"panelHint":13.5,"tableHead":11,"rowName":15,"rowSurvey":14,"rowEmail":14,"pill":12,"font":"\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif"}
+OK   таблица и строки 14–16 px, заголовки панелей крупнее :: {"shellBg":"radial-gradient(980px 560px at 90% -10%, rgba(206, 228, 210, 0.42) 0%, rgba(206, 228, 210, 0) 62%), radial-gradient(820px 520px at -6% 102%, rgba(214, 232, 218, 0.36) 0%, rgba(214, 232, 218, 0) 60%), linear-gradient(158deg, rgb(228, 240, 230) 0%, rgb(238, 246, 236) 48%, rgb(246, 250, 245) 100%)","shellColor":"rgb(244, 248, 243)","cardBg":"rgb(255, 255, 255)","lead":15,"nav":15,"kicker":12,"statLabel":12,"statNote":12,"panelH2":21,"panelKicker":11,"panelHint":13.5,"tableHead":11,"rowName":15,"rowSurvey":14,"rowEmail":14,"pill":12,"font":"\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif"}
+OK   шрифты конструктора без внешних подключений :: "\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif"
+screenshot: 02-patients-1440.png
+OK   «Пациенты» — только таблица пациентов :: {"home":true,"patients":false,"secondary":true,"title":"Пациенты и прохождения","table":true,"nav":true}
+OK   «Главная» — приветствие, быстрые действия и последние пациенты :: {"home":false,"patients":true,"secondary":true,"title":"Главная","hello":"Здравствуйте, Демо-врач","actions":["Найти пациента","Мои опросы","Настройки"],"rows":2}
+screenshot: 01-home-1440.png
+OK   «Мои опросы» — только библиотека, без вкладок :: {"title":"Мои опросы","kicker":"МОИ ОПРОСЫ","tabs":false,"libraryPanel":true,"profilePanel":true,"settingsPanel":true,"libHidden":false,"libText":"МОИ ОПРОСЫ\nИзбранное и доступные опросы\nИзбранное\nГлобальный поиск\nВвести код\n\nОпросы, которые вы добавили в избранное. ","doctorVisible":false}
+OK   в «Моих опросах» нет данных врача :: {"title":"Мои опросы","kicker":"МОИ ОПРОСЫ","tabs":false,"libraryPanel":true,"profilePanel":true,"settingsPanel":true,"libHidden":false,"libText":"МОИ ОПРОСЫ\nИзбранное и доступные опросы\nИзбранное\nГлобальный поиск\nВвести код\n\nОпросы, которые вы добавили в избранное. ","doctorVisible":false}
+screenshot: 03-library-1440.png
+OK   «Настройки» — только настройки, без профиля и библиотеки :: {"title":"Настройки кабинета","kicker":"НАСТРОЙКИ","settingsPanel":true,"profilePanel":true,"libraryPanel":true,"tabs":false,"headings":["Оповещения кабинета","Тема и язык","Сессия и роль"],"switches":3,"profileFields":0,"libraryInside":false}
+screenshot: 04-settings-1440.png
+OK   меню профиля открывается и забирает фокус :: {"open":true,"expanded":"true","focus":"Мой профиль"}
+screenshot: 05-profile-menu-1440.png
+OK   «Профиль врача» — отдельный экран без вкладок :: {"title":"Профиль врача","kicker":"ПРОФИЛЬ ВРАЧА","secondary":false,"profilePanel":true,"settingsPanel":true,"libraryPanel":true,"tabs":0,"fields":8,"menuClosed":true}
+screenshot: 06-profile-1440.png
+OK   старые функции кабинета сохранены :: {"go":"function","tab":"function","open":"function","scrollTo":"function","action":"function"}
+OK   hdCabinetProfileTab("settings") открывает настройки :: {"title":"Настройки кабинета","settings":true,"profile":true}
+OK   «Провести опрос» видна на экране пациента рядом с «Назначить опрос» :: {"exists":true,"hidden":false,"disabled":false,"width":138,"title":"Нет опросов, которые заполняет врач. В конструкторе при создании выберите «Врачом».","available":"0","assign":true}
+screenshot: 07-patient-1440.png
+OK   фильтр статуса работает и сбрасывается :: {"rowsBefore":1,"rowsCompleted":0,"empty":true,"rowsAfter":1}
+OK   «Назначить опрос» открывается и закрывается Esc, карточка пациента остаётся :: {"open":true,"brand":"📤Назначить опрос","closed":true,"patient":true}
+OK   «Провести опрос» ведёт на экран с честным пустым состоянием :: {"text":"ПРИЁМ Провести опрос Опросы, которые заполняет врач. Выберите опрос — откроется форма заполнения на приёме, ответы сохранятся за пациентом. Опросов для приёма нет Нет опросов, которые заполняет врач. В конструкторе при создании выберите «Врачом». Назначить опрос пациенту Опубликованный опрос с типом «врач» появится зде","empty":true,"assign":true}
+screenshot: 08-run-empty-1440.png
+OK   календарь на экране опроса показывает текущий месяц :: {"exists":true,"title":"октябрь 2026","current":true,"dayButtons":34,"done":2,"partial":6,"legend":["Завершено","Не завершено","Нет прохождения"],"prev":true,"next":true,"dates":["2026-10-24","2026-10-25","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-10-31","2026-11-01"]}
+OK   календарь отмечает дни прохождений и показывает легенду :: {"done":2,"partial":6,"legend":["Завершено","Не завершено","Нет прохождения"]}
+OK   клик по дню с прохождением показывает дату и журнал :: {"key":"2026-10-24","selected":1,"detail":"24.10.20261 прохождение · завершено 1Журнал →","journal":true,"focus":"2026-10-24"}
+OK   календарь переключает месяцы ←/→ :: {"before":"октябрь 2026","prevTitle":"сентябрь 2026","nextTitle":"ноябрь 2026","backTitle":"октябрь 2026"}
+OK   тестовые вопросы добавлены в память страницы :: 9
+OK   у каждого вопроса своя статистика: виды вопросов :: {"total":7,"kinds":["choice","scale","text","yesno","number","date","multiple"]}
+OK   число/шкала: среднее, медиана, min, max и количество ответов :: {"stats":[{"label":"Среднее","value":"36,9"},{"label":"Медиана","value":"36,9"},{"label":"Минимум","value":"36,6"},{"label":"Максимум","value":"37,2"},{"label":"Ответов","value":"9"}],"mean":36.9,"caption":"Значения от 36,6 до 37,2 · 9 ответов"}
+OK   шкала: статистика + график :: {"stats":5,"chart":1}
+OK   выбор варианта: count и % на полосах :: {"bars":2,"labels":["Хорошо1 · 50%","Плохо1 · 50%"],"foot":"2 ответа в распределении"}
+OK   несколько вариантов: распределение по отметкам :: {"bars":3,"foot":"Отмечено 12 вариантов в 9 ответах"}
+OK   текст/дата: сколько ответили и последние значения :: {"text":{"foot":"Ответили 2 раза · разных значений 2 · показаны последние 2","values":2},"date":{"foot":"Ответили 9 раз · разных значений 3 · показаны последние 3","values":3}}
+OK   «Да / Нет» — отдельный блок с процентами, не текст :: {"type":"Да / Нет","sides":["Да:33%","Нет:33%"],"stack":3,"unknown":true,"body":"ДА\n33%\n3 ответа\nНЕТ\n33%\n3 ответа\nДа — 3\nНет — 3\nДругое — 3\n\n9 ответов · последни"}
+screenshot: 09-survey-1440.png
+screenshot: 10-survey-questions-1440.png
+screenshot: 11-survey-full-1440.png
+OK   адаптив 390px: главная без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"hero":366,"main":390,"actions":[336,336,336]}
+screenshot: 12-home-390.png
+OK   адаптив 390px: пациенты без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"table":336,"main":390,"toolbar":366}
+screenshot: 13-patients-390.png
+OK   адаптив 390px: «Мои опросы» без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"lib":366,"main":390}
+screenshot: 14-library-390.png
+OK   адаптив 390px: настройки без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"panel":366,"main":390,"switches":3}
+screenshot: 15-settings-390.png
+OK   адаптив 390px: экран опроса и календарь без скролла :: {"docOverflowX":false,"screenOverflowX":false,"cal":342,"body":390,"heroCols":"342px","calAfterHead":true,"numStats":316,"numBlock":342,"calDays":34}
+OK   адаптив 390px: календарь под шапкой опроса :: "342px"
+screenshot: 16-survey-390.png
+OK   адаптив 768px: главная без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"hero":736,"main":768,"actions":[162,137,127]}
+screenshot: 12-home-768.png
+OK   адаптив 768px: пациенты без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"table":706,"main":768,"toolbar":736}
+screenshot: 13-patients-768.png
+OK   адаптив 768px: «Мои опросы» без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"lib":736,"main":768}
+OK   адаптив 768px: настройки без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"panel":736,"main":768,"switches":3}
+OK   адаптив 768px: экран опроса и календарь без скролла :: {"docOverflowX":false,"screenOverflowX":false,"cal":430,"body":768,"heroCols":"694px","calAfterHead":true,"numStats":664,"numBlock":694,"calDays":34}
+OK   адаптив 768px: календарь под шапкой опроса :: "694px"
+screenshot: 16-survey-768.png
+OK   адаптив 1024px: главная без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"hero":722,"main":788,"actions":[162,137,127]}
+screenshot: 12-home-1024.png
+OK   адаптив 1024px: пациенты без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"table":686,"main":788,"toolbar":722}
+screenshot: 13-patients-1024.png
+OK   адаптив 1024px: «Мои опросы» без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"lib":722,"main":788}
+OK   адаптив 1024px: настройки без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"panel":722,"main":788,"switches":3}
+OK   адаптив 1024px: экран опроса и календарь без скролла :: {"docOverflowX":false,"screenOverflowX":false,"cal":318,"body":1024,"heroCols":"604px 318px","calAfterHead":false,"numStats":912,"numBlock":942,"calDays":34}
+OK   адаптив 1024px: календарь справа от шапки опроса :: "604px 318px"
+screenshot: 16-survey-1024.png
+OK   адаптив 1440px: главная без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"hero":1124,"main":1204,"actions":[162,137,127]}
+screenshot: 12-home-1440.png
+OK   адаптив 1440px: пациенты без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"table":712,"main":1204,"toolbar":1124}
+screenshot: 13-patients-1440.png
+OK   адаптив 1440px: «Мои опросы» без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"lib":1124,"main":1204}
+screenshot: 14-library-1440.png
+OK   адаптив 1440px: настройки без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"panel":1060,"main":1204,"switches":3}
+screenshot: 15-settings-1440.png
+OK   адаптив 1440px: экран опроса и календарь без скролла :: {"docOverflowX":false,"screenOverflowX":false,"cal":318,"body":1440,"heroCols":"800px 318px","calAfterHead":false,"numStats":1108,"numBlock":1138,"calDays":34}
+OK   адаптив 1440px: календарь справа от шапки опроса :: "800px 318px"
+screenshot: 16-survey-1440.png
+OK   Esc: опрос → к пациенту → закрытие карточки с возвратом фокуса :: {"inSurvey":true,"backToOverview":true,"closed":true,"focusReturned":true,"focusTag":"analytics-client-row"}
+OK   меню профиля: фокус внутри, Esc закрывает и возвращает фокус :: {"open":true,"inside":true,"closed":true,"focus":"analyticsProfileButton","expanded":"false"}
+OK   «Ввести код»: Esc закрывает модалку, фокус остаётся в библиотеке :: {"open":true,"input":true,"closed":true,"library":true,"focusInside":true}
+OK   без серверной сессии главная показывает честное пустое состояние :: {"status":"Демонстрационный режим: данные пациентов появятся после входа через сервер.","rows":0}
+OK   нет ошибок JS в коде кабинета :: []
+консоль: всего ошибок 4, по кабинету 0
+фоновые: ["exception: Uncaught TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31","exception: Uncaught TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31","exception: Uncaught TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31"]

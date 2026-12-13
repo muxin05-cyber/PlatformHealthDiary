@@ -1,0 +1,43 @@
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Temp / archives
+*.tmp
+~$*
+*.zip
+
+# Backups (pg_dump, шифрованные)
+backups/
+db/backups*/
+*.hdbackup
+
+# Секреты окружения (backend-platform/.env; шаблон .env.example не игнорируется)
+.env
+
+# Локальные реквизиты демо-аккаунтов и дампы БД
+demo-users.txt
+db/*.dump
+
+# Служебный мусор сессий: выгрузки исходников инструментов, черновики
+# дипломных скриптов, отладочные логи сборки. В репозиторий не попадает.
+_dsh_src_extract/
+dsh-element-picker/
+dsh-element-picker-pro/
+tools/ch34/
+tools/fig/
+tools/_*
+tools/dump_*.py
+tools/gen_fig_ch3.py
+__pycache__/
+*.log
+
+# Крупные тестовые фикстуры базы знаний (пересоздаются make-fixtures.py)
+docs/design/*-shots/fixtures/fat-pdf-21mb.pdf
+_perf/

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Правила для shrink ресурсов (R8, v254).
+
+  `QuestionImageLoader` подгружает встроенные иллюстрации вопросов по
+  имени через `Resources.getIdentifier("drawable", …)` — для aapt2 это
+  не ссылка, и без явного keep-resource файл вырезается из release-APK.
+  Картинка, которую присылает демо-опрос/старый кэш, тогда просто не
+  покажется (ошибки не будет — `getIdentifier` вернёт 0).
+
+  Список короткий: всё остальное (эмблема, иконки уведомлений, шрифты,
+  лончер) используется через `R.*` и сохраняется само.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/question_sleep_illustration" />

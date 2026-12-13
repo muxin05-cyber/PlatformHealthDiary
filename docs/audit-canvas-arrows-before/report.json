@@ -1,0 +1,2780 @@
+{
+  "results": [
+    {
+      "name": "стрелки нарисованы (последовательная цепочка)",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "name": "стрелки нарисованы (веер в один приёмник)",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "стрелки нарисованы (общий коридор)",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "рёбра не идут по одному отрезку (≥5 px друг от друга)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "нет «крюков»: длина пути ≤ +40 % манхэттенского минимума",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "линии не заходят на карточки",
+      "ok": true,
+      "detail": "[[],[],[]]"
+    },
+    {
+      "name": "стенд «ребро в нижний ряд»: есть нисходящие рёбра, часть — влево-вниз",
+      "ok": true,
+      "detail": "[[1,true,201],[2,true,143],[3,false,0],[4,false,0],[5,false,0],[6,false,0],[7,true,200],[8,false,0],[9,false,0],[10,true,200],[11,false,0],[12,false,0]]"
+    },
+    {
+      "name": "ребро в нижний ряд не проходит над источником: всё левее его правой границы — ниже его низа",
+      "ok": true,
+      "detail": "[[1,15,0,[]],[2,23,0,[]],[7,15,0,[]],[10,15,0,[]]]"
+    },
+    {
+      "name": "ребро в нижний ряд спускается ниже источника на 14–18 px (с дорожками — до 25 px)",
+      "ok": true,
+      "detail": "[[1,15],[2,23],[7,15],[10,15]]"
+    },
+    {
+      "name": "ребро в нижний ряд: линия не заходит ни на свою, ни на чужую карточку",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "два ребра из одной карточки вниз не слиплись (≥5 px друг от друга)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ребро в нижний ряд без «крюков»: длина ≤ +40 % манхэттенского минимума",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "зум 40 %: ребро в нижний ряд по-прежнему обходит источник снизу",
+      "ok": true,
+      "detail": "[[1,15,0],[2,23,0],[7,15,0],[10,15,0]]"
+    },
+    {
+      "name": "зум 67 %: ребро в нижний ряд по-прежнему обходит источник снизу",
+      "ok": true,
+      "detail": "[[1,15,0],[2,23,0],[7,15,0],[10,15,0]]"
+    },
+    {
+      "name": "зум 100 %: ребро в нижний ряд по-прежнему обходит источник снизу",
+      "ok": true,
+      "detail": "[[1,15,0],[2,23,0],[7,15,0],[10,15,0]]"
+    },
+    {
+      "name": "зум 160 %: ребро в нижний ряд по-прежнему обходит источник снизу",
+      "ok": true,
+      "detail": "[[1,15,0],[2,23,0],[7,15,0],[10,15,0]]"
+    },
+    {
+      "name": "после перетаскивания карточка сдвинулась (жест отработал)",
+      "ok": true,
+      "detail": "{\"before\":[790,820],\"after\":[830,870]}"
+    },
+    {
+      "name": "после перетаскивания карточки ребро в нижний ряд так же обходит снизу",
+      "ok": true,
+      "detail": "[[1,15,0],[2,23,0],[7,15,0],[10,15,0]]"
+    },
+    {
+      "name": "перенос в пустой раздел: раздел справа от источника",
+      "ok": true,
+      "detail": "{\"fa\":{\"id\":1,\"x\":44,\"y\":56,\"w\":684,\"h\":268},\"fb\":{\"id\":2,\"x\":760,\"y\":56,\"w\":684,\"h\":268}}"
+    },
+    {
+      "name": "перенос в пустой раздел: зазор 24–40 px между рамками",
+      "ok": true,
+      "detail": "32"
+    },
+    {
+      "name": "перенос в пустой раздел: наложений рамок нет",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "перенос в пустой раздел: наложений карточек нет",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "перенос в пустой раздел: стрелки перерисованы",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "перенос в пустой раздел: исходный раздел уплотнился",
+      "ok": true,
+      "detail": "{\"before\":1422,\"after\":684}"
+    },
+    {
+      "name": "undo переноса возвращает вопросы в исходный раздел",
+      "ok": true,
+      "detail": "{\"expected\":[[1,1],[2,1],[3,1],[4,1]],\"after\":[[1,1],[2,1],[3,1],[4,1]]}"
+    },
+    {
+      "name": "перенос в существующий раздел: раздел остался на месте",
+      "ok": true,
+      "detail": "{\"before\":{\"x\":44,\"y\":836,\"w\":687,\"h\":258},\"after\":{\"id\":3,\"x\":44,\"y\":836,\"w\":1026,\"h\":268}}"
+    },
+    {
+      "name": "перенос в существующий раздел: наложений рамок и карточек нет",
+      "ok": true,
+      "detail": "{\"frames\":0,\"cards\":0}"
+    },
+    {
+      "name": "одиночный перенос в пустой раздел: раздел справа от источника",
+      "ok": true,
+      "detail": "{\"a\":{\"id\":1,\"x\":44,\"y\":56,\"w\":684,\"h\":268},\"b\":{\"id\":2,\"x\":760,\"y\":56,\"w\":342,\"h\":268}}"
+    },
+    {
+      "name": "одиночный перенос в пустой раздел: зазор 24–40 px",
+      "ok": true,
+      "detail": "32"
+    },
+    {
+      "name": "«＋ Раздел» добавляет раздел",
+      "ok": true,
+      "detail": "{\"id\":3,\"before\":2,\"after\":3,\"prevBottom\":324}"
+    },
+    {
+      "name": "«＋ Раздел»: новый раздел ниже предыдущего",
+      "ok": true,
+      "detail": "{\"newFrame\":{\"id\":3,\"x\":44,\"y\":348,\"w\":357,\"h\":205},\"prevBottom\":324}"
+    },
+    {
+      "name": "раздел перетаскивается за заголовок рамки",
+      "ok": true,
+      "detail": "{\"before\":{\"x\":44,\"y\":136},\"after\":{\"x\":282.806,\"y\":270.328}}"
+    },
+    {
+      "name": "перетаскивание за заголовок двигает карточки",
+      "ok": true,
+      "detail": "[[1,318.80597014925377,334.32835820895525],[2,678.8059701492538,334.32835820895525],[3,1038.8059701492537,334.32835820895525],[4,80,700]]"
+    },
+    {
+      "name": "перетаскивание за заголовок не открывает переименование",
+      "ok": true,
+      "detail": "false"
+    },
+    {
+      "name": "после перетаскивания раздела стрелки перерисованы",
+      "ok": true,
+      "detail": "{\"before\":\"M 1070.0 288.9 L 1082.0 288.9 C 1088.0 288.9 1094.0 294.9 1094.0 300.9 L 1094.0 341.4 C 1094.0 367.6 1067.8 393.8 1041.5 393.8 L 112.0 393.8 C 84.0 393.8 56.0 421.8 56.0 449.8 L 56.0 782.9 C 56.0 785.9 59.0 788.9 62.0 788.9 L 68.0 788.9\",\"after\":\"M 1308.8 423.2 L 1320.8 423.2 C 1326.8 423.2 1332.8 429.2 1332.8 435.2 L 1332.8 475.7 C 1332.8 501.9 1306.6 528.2 1280.3 528.2 L 112.0 528.2 C 84.0 528.2 56.0 556.2 56.0 584.2 L 56.0 782.9 C 56.0 785.9 59.0 788.9 62.0 788.9 L 68.0 788.9\"}"
+    },
+    {
+      "name": "заголовок рамки кликабелен (pointer-events)",
+      "ok": true,
+      "detail": "auto"
+    },
+    {
+      "name": "клик по заголовку открывает переименование",
+      "ok": true,
+      "detail": "{\"open\":true,\"log\":[\"down:DIV\",\"up:DIV\",\"click:DIV\"],\"renames\":[\"window\"],\"hasInput\":true}"
+    },
+    {
+      "name": "Enter в редакторе переименовывает раздел",
+      "ok": true,
+      "detail": "{\"title\":\"Раздел A2\",\"label\":\"Раздел A2\"}"
+    },
+    {
+      "name": "undo возвращает переименование раздела",
+      "ok": true,
+      "detail": "{\"before\":\"Раздел A2\",\"after\":\"Раздел A\"}"
+    },
+    {
+      "name": "undo возвращает раздел на прежнее место",
+      "ok": true,
+      "detail": "{\"start\":{\"x\":44,\"y\":136},\"restored\":{\"x\":44,\"y\":136}}"
+    },
+    {
+      "name": "перенос Q3 из A в B: номер Q3 сохранился",
+      "ok": true,
+      "detail": "{\"before\":3,\"after\":3}"
+    },
+    {
+      "name": "перенос Q3 из A в B: остальные номера не сдвинулись",
+      "ok": true,
+      "detail": "{\"before\":[{\"id\":1,\"sectionId\":1,\"num\":1,\"code\":\"Q1\"},{\"id\":2,\"sectionId\":1,\"num\":2,\"code\":\"Q2\"},{\"id\":3,\"sectionId\":1,\"num\":3,\"code\":\"Q3\"},{\"id\":4,\"sectionId\":2,\"num\":4,\"code\":\"Q4\"},{\"id\":5,\"sectionId\":2,\"num\":5,\"code\":\"Q5\"}],\"after\":[{\"id\":1,\"sectionId\":1,\"num\":1,\"code\":\"Q1\"},{\"id\":2,\"sectionId\":1,\"num\":2,\"code\":\"Q2\"},{\"id\":4,\"sectionId\":2,\"num\":4,\"code\":\"Q4\"},{\"id\":5,\"sectionId\":2,\"num\":5,\"code\":\"Q5\"},{\"id\":3,\"sectionId\":2,\"num\":3,\"code\":\"Q3\"}]}"
+    },
+    {
+      "name": "перенос Q3: бейджи на холсте совпадают с номерами",
+      "ok": true,
+      "detail": "{\"badges\":[\"Q1\",\"Q2\",\"Q3\",\"Q4\",\"Q5\"],\"expected\":[\"Q1\",\"Q2\",\"Q3\",\"Q4\",\"Q5\"]}"
+    },
+    {
+      "name": "удаление Q2: номера уплотнились",
+      "ok": true,
+      "detail": "[[1,1],[3,2],[4,3]]"
+    }
+  ],
+  "evidence": {
+    "stand": {
+      "sections": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "questions": [
+        [
+          1,
+          1,
+          80,
+          120
+        ],
+        [
+          2,
+          1,
+          425,
+          120
+        ],
+        [
+          3,
+          1,
+          770,
+          120
+        ],
+        [
+          4,
+          2,
+          80,
+          470
+        ],
+        [
+          5,
+          2,
+          425,
+          470
+        ],
+        [
+          6,
+          3,
+          80,
+          820
+        ],
+        [
+          7,
+          3,
+          425,
+          820
+        ],
+        [
+          8,
+          3,
+          770,
+          820
+        ],
+        [
+          9,
+          4,
+          80,
+          1170
+        ],
+        [
+          10,
+          4,
+          425,
+          1170
+        ]
+      ],
+      "rules": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          6,
+          7
+        ],
+        [
+          5,
+          7,
+          8
+        ],
+        [
+          6,
+          9,
+          10
+        ],
+        [
+          7,
+          3,
+          4
+        ],
+        [
+          8,
+          5,
+          6
+        ],
+        [
+          9,
+          8,
+          9
+        ]
+      ]
+    },
+    "sequential-geometry": {
+      "paths": 9,
+      "ratios": [
+        {
+          "id": 1,
+          "len": 63,
+          "man": 63,
+          "ratio": 1,
+          "start": {
+            "x": 350,
+            "y": 209
+          },
+          "end": {
+            "x": 413,
+            "y": 209
+          },
+          "d": "M 350.0 208.9 L 413.0 208.9"
+        },
+        {
+          "id": 2,
+          "len": 63,
+          "man": 63,
+          "ratio": 1,
+          "start": {
+            "x": 695,
+            "y": 209
+          },
+          "end": {
+            "x": 758,
+            "y": 209
+          },
+          "d": "M 695.0 208.9 L 758.0 208.9"
+        },
+        {
+          "id": 3,
+          "len": 63,
+          "man": 63,
+          "ratio": 1,
+          "start": {
+            "x": 350,
+            "y": 559
+          },
+          "end": {
+            "x": 413,
+            "y": 559
+          },
+          "d": "M 350.0 558.9 L 413.0 558.9"
+        },
+        {
+          "id": 4,
+          "len": 63,
+          "man": 63,
+          "ratio": 1,
+          "start": {
+            "x": 350,
+            "y": 909
+          },
+          "end": {
+            "x": 413,
+            "y": 909
+          },
+          "d": "M 350.0 908.9 L 413.0 908.9"
+        },
+        {
+          "id": 5,
+          "len": 63,
+          "man": 63,
+          "ratio": 1,
+          "start": {
+            "x": 695,
+            "y": 909
+          },
+          "end": {
+            "x": 758,
+            "y": 909
+          },
+          "d": "M 695.0 908.9 L 758.0 908.9"
+        },
+        {
+          "id": 6,
+          "len": 63,
+          "man": 63,
+          "ratio": 1,
+          "start": {
+            "x": 350,
+            "y": 1259
+          },
+          "end": {
+            "x": 413,
+            "y": 1259
+          },
+          "d": "M 350.0 1258.9 L 413.0 1258.9"
+        },
+        {
+          "id": 7,
+          "len": 1337,
+          "man": 1322,
+          "ratio": 1.01,
+          "start": {
+            "x": 1040,
+            "y": 209
+          },
+          "end": {
+            "x": 68,
+            "y": 559
+          },
+          "d": "M 1040.0 208.9 L 1052.0 208.9 C 1058.0 208.9 1064.0 214.9 1064.0 220.9 L 1064.0 261.4 C 1064.0 287.6 1037.8 313.8 1011.5 313.8 L 112.0 313.8 C 84.0 313.8 56.0 341.8 56.0 369.8 L 56.0 552.9 C 56.0 555.9 59.0 558.9 62.0 558.9 L 68.0 558.9"
+        },
+        {
+          "id": 8,
+          "len": 992,
+          "man": 977,
+          "ratio": 1.02,
+          "start": {
+            "x": 695,
+            "y": 559
+          },
+          "end": {
+            "x": 68,
+            "y": 909
+          },
+          "d": "M 695.0 558.9 L 707.0 558.9 C 713.0 558.9 719.0 564.9 719.0 570.9 L 719.0 611.4 C 719.0 637.6 692.8 663.8 666.5 663.8 L 112.0 663.8 C 84.0 663.8 56.0 691.8 56.0 719.8 L 56.0 902.9 C 56.0 905.9 59.0 908.9 62.0 908.9 L 68.0 908.9"
+        },
+        {
+          "id": 9,
+          "len": 1337,
+          "man": 1322,
+          "ratio": 1.01,
+          "start": {
+            "x": 1040,
+            "y": 909
+          },
+          "end": {
+            "x": 68,
+            "y": 1259
+          },
+          "d": "M 1040.0 908.9 L 1052.0 908.9 C 1058.0 908.9 1064.0 914.9 1064.0 920.9 L 1064.0 961.4 C 1064.0 987.6 1037.8 1013.8 1011.5 1013.8 L 112.0 1013.8 C 84.0 1013.8 56.0 1041.8 56.0 1069.8 L 56.0 1252.9 C 56.0 1255.9 59.0 1258.9 62.0 1258.9 L 68.0 1258.9"
+        }
+      ],
+      "overlaps": [],
+      "onCardCount": 0,
+      "boxes": [
+        {
+          "id": 1,
+          "x": 80,
+          "y": 120,
+          "w": 270,
+          "h": 178
+        },
+        {
+          "id": 2,
+          "x": 425,
+          "y": 120,
+          "w": 270,
+          "h": 178
+        },
+        {
+          "id": 3,
+          "x": 770,
+          "y": 120,
+          "w": 270,
+          "h": 178
+        },
+        {
+          "id": 4,
+          "x": 80,
+          "y": 470,
+          "w": 270,
+          "h": 178
+        },
+        {
+          "id": 5,
+          "x": 425,
+          "y": 470,
+          "w": 270,
+          "h": 178
+        },
+        {
+          "id": 6,
+          "x": 80,
+          "y": 820,
+          "w": 270,
+          "h": 178
+        },
+        {
+          "id": 7,
+          "x": 425,
+          "y": 820,
+          "w": 270,
+          "h": 178
+        },
+        {
+          "id": 8,
+          "x": 770,
+          "y": 820,
+          "w": 270,
+          "h": 178
+        },
+        {
+          "id": 9,
+          "x": 80,
+          "y": 1170,
+          "w": 270,
+          "h": 178
+        },
+        {
+          "id": 10,
+          "x": 425,
+          "y": 1170,
+          "w": 270,
+          "h": 178
+        }
+      ]
+    },
+    "fan-geometry": {
+      "paths": 5,
+      "ratios": [
+        {
+          "id": 1,
+          "len": 420,
+          "man": 471,
+          "ratio": 0.89,
+          "start": {
+            "x": 350,
+            "y": 236
+          },
+          "end": {
+            "x": 548,
+            "y": 509
+          },
+          "d": "M 350.0 235.8 L 362.0 235.8 C 368.0 235.8 374.0 241.8 374.0 247.8 L 374.0 274.8 C 374.0 294.3 393.5 313.8 413.0 313.8 L 480.0 313.8 C 508.0 313.8 536.0 341.8 536.0 369.8 L 536.0 502.9 C 536.0 505.9 539.0 508.9 542.0 508.9 L 548.0 508.9"
+        },
+        {
+          "id": 2,
+          "len": 216,
+          "man": 225,
+          "ratio": 0.96,
+          "start": {
+            "x": 350,
+            "y": 536
+          },
+          "end": {
+            "x": 548,
+            "y": 509
+          },
+          "d": "M 350.0 535.8 L 522.5 535.8 C 529.3 535.8 536.0 529.1 536.0 522.4 L 536.0 514.9 C 536.0 511.9 539.0 508.9 542.0 508.9 L 548.0 508.9"
+        },
+        {
+          "id": 3,
+          "len": 517,
+          "man": 525,
+          "ratio": 0.98,
+          "start": {
+            "x": 350,
+            "y": 836
+          },
+          "end": {
+            "x": 548,
+            "y": 509
+          },
+          "d": "M 350.0 835.8 L 527.0 835.8 C 535.0 835.8 543.0 827.8 543.0 819.8 L 543.0 511.4 C 543.0 510.2 544.3 508.9 545.5 508.9 L 548.0 508.9"
+        },
+        {
+          "id": 4,
+          "len": 754,
+          "man": 778,
+          "ratio": 0.97,
+          "start": {
+            "x": 350,
+            "y": 269
+          },
+          "end": {
+            "x": 888,
+            "y": 509
+          },
+          "d": "M 350.0 268.8 L 365.5 268.8 C 373.3 268.8 381.0 276.6 381.0 284.3 L 381.0 304.8 C 381.0 312.8 389.0 320.8 397.0 320.8 L 860.0 320.8 C 868.0 320.8 876.0 328.8 876.0 336.8 L 876.0 502.9 C 876.0 505.9 879.0 508.9 882.0 508.9 L 888.0 508.9"
+        },
+        {
+          "id": 5,
+          "len": 649,
+          "man": 598,
+          "ratio": 1.09,
+          "start": {
+            "x": 350,
+            "y": 569
+          },
+          "end": {
+            "x": 888,
+            "y": 509
+          },
+          "d": "M 350.0 568.8 L 362.0 568.8 C 368.0 568.8 374.0 574.8 374.0 580.8 L 374.0 592.4 C 374.0 604.2 385.8 616.0 397.6 616.0 L 822.5 616.0 C 849.2 616.0 876.0 589.2 876.0 562.5 L 876.0 514.9 C 876.0 511.9 879.0 508.9 882.0 508.9 L 888.0 508.9"
+        }
+      ],
+      "overlaps": [
+        {
+          "a": 1,
+          "b": 2,
+          "minDist": 0,
+          "nearSamples": 1,
+          "worst": {
+            "a": [
+              542,
+              508.9
+            ],
+            "b": [
+              542,
+              508.9
+            ]
+          }
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "minDist": 0,
+          "nearSamples": 1,
+          "worst": {
+            "a": [
+              882,
+              508.9
+            ],
+            "b": [
+              882,
+              508.9
+            ]
+          }
+        }
+      ],
+      "onCardCount": 0,
+      "boxes": [
+        {
+          "id": 1,
+          "x": 80,
+          "y": 120,
+          "w": 270,
+          "h": 178
+        },
+        {
+          "id": 2,
+          "x": 80,
+          "y": 420,
+          "w": 270,
+          "h": 178
+        },
+        {
+          "id": 3,
+          "x": 80,
+          "y": 720,
+          "w": 270,
+          "h": 178
+        },
+        {
+          "id": 4,
+          "x": 560,
+          "y": 420,
+          "w": 270,
+          "h": 178
+        },
+        {
+          "id": 5,
+          "x": 900,
+          "y": 420,
+          "w": 270,
+          "h": 178
+        }
+      ]
+    },
+    "corridor-geometry": {
+      "paths": 2,
+      "ratios": [
+        {
+          "id": 1,
+          "len": 960,
+          "man": 1011,
+          "ratio": 0.95,
+          "start": {
+            "x": 350,
+            "y": 236
+          },
+          "end": {
+            "x": 888,
+            "y": 709
+          },
+          "d": "M 350.0 235.8 L 362.0 235.8 C 368.0 235.8 374.0 241.8 374.0 247.8 L 374.0 274.8 C 374.0 294.3 393.5 313.8 413.0 313.8 L 820.0 313.8 C 848.0 313.8 876.0 341.8 876.0 369.8 L 876.0 702.9 C 876.0 705.9 879.0 708.9 882.0 708.9 L 888.0 708.9"
+        },
+        {
+          "id": 2,
+          "len": 1005,
+          "man": 1026,
+          "ratio": 0.98,
+          "start": {
+            "x": 695,
+            "y": 236
+          },
+          "end": {
+            "x": 888,
+            "y": 1069
+          },
+          "d": "M 695.0 235.8 L 707.0 235.8 C 713.0 235.8 719.0 241.8 719.0 247.8 L 719.0 304.8 C 719.0 312.8 727.0 320.8 735.0 320.8 L 867.0 320.8 C 875.0 320.8 883.0 328.8 883.0 336.8 L 883.0 1066.4 C 883.0 1067.7 884.3 1068.9 885.5 1068.9 L 888.0 1068.9"
+        }
+      ],
+      "overlaps": [],
+      "onCardCount": 0
+    },
+    "down-stand": {
+      "rules": [
+        [
+          1,
+          3,
+          4,
+          0
+        ],
+        [
+          2,
+          3,
+          5,
+          1
+        ],
+        [
+          3,
+          1,
+          2,
+          null
+        ],
+        [
+          4,
+          2,
+          3,
+          null
+        ],
+        [
+          5,
+          4,
+          5,
+          null
+        ],
+        [
+          6,
+          5,
+          6,
+          null
+        ],
+        [
+          7,
+          6,
+          7,
+          null
+        ],
+        [
+          8,
+          7,
+          8,
+          null
+        ],
+        [
+          9,
+          8,
+          9,
+          null
+        ],
+        [
+          10,
+          9,
+          10,
+          null
+        ],
+        [
+          11,
+          10,
+          11,
+          null
+        ],
+        [
+          12,
+          11,
+          12,
+          null
+        ]
+      ]
+    },
+    "down-rows": [
+      {
+        "ruleId": 1,
+        "from": 3,
+        "to": 4,
+        "descending": true,
+        "srcRight": 1060,
+        "srcBottom": 364,
+        "minInnerY": 379,
+        "belowBy": 15,
+        "innerPoints": 201,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 1371,
+        "manhattan": 1348,
+        "ratio": 1.02
+      },
+      {
+        "ruleId": 2,
+        "from": 3,
+        "to": 5,
+        "descending": true,
+        "srcRight": 1060,
+        "srcBottom": 364,
+        "minInnerY": 387,
+        "belowBy": 23,
+        "innerPoints": 143,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 1022,
+        "manhattan": 960,
+        "ratio": 1.06
+      },
+      {
+        "ruleId": 3,
+        "from": 1,
+        "to": 2,
+        "descending": false,
+        "srcRight": 350,
+        "srcBottom": 364,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      },
+      {
+        "ruleId": 4,
+        "from": 2,
+        "to": 3,
+        "descending": false,
+        "srcRight": 705,
+        "srcBottom": 364,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      },
+      {
+        "ruleId": 5,
+        "from": 4,
+        "to": 5,
+        "descending": false,
+        "srcRight": 350,
+        "srcBottom": 714,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      },
+      {
+        "ruleId": 6,
+        "from": 5,
+        "to": 6,
+        "descending": false,
+        "srcRight": 705,
+        "srcBottom": 714,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      },
+      {
+        "ruleId": 7,
+        "from": 6,
+        "to": 7,
+        "descending": true,
+        "srcRight": 1060,
+        "srcBottom": 714,
+        "minInnerY": 729,
+        "belowBy": 15,
+        "innerPoints": 200,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 1365,
+        "manhattan": 1342,
+        "ratio": 1.02
+      },
+      {
+        "ruleId": 8,
+        "from": 7,
+        "to": 8,
+        "descending": false,
+        "srcRight": 350,
+        "srcBottom": 1064,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      },
+      {
+        "ruleId": 9,
+        "from": 8,
+        "to": 9,
+        "descending": false,
+        "srcRight": 705,
+        "srcBottom": 1064,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      },
+      {
+        "ruleId": 10,
+        "from": 9,
+        "to": 10,
+        "descending": true,
+        "srcRight": 1060,
+        "srcBottom": 1064,
+        "minInnerY": 1079,
+        "belowBy": 15,
+        "innerPoints": 200,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 1365,
+        "manhattan": 1342,
+        "ratio": 1.02
+      },
+      {
+        "ruleId": 11,
+        "from": 10,
+        "to": 11,
+        "descending": false,
+        "srcRight": 350,
+        "srcBottom": 1414,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      },
+      {
+        "ruleId": 12,
+        "from": 11,
+        "to": 12,
+        "descending": false,
+        "srcRight": 705,
+        "srcBottom": 1414,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      }
+    ],
+    "down-paths": [
+      {
+        "id": 1,
+        "len": 1371,
+        "start": {
+          "x": 1060,
+          "y": 236
+        },
+        "end": {
+          "x": 68,
+          "y": 592
+        },
+        "d": "M 1060.0 235.8 L 1072.0 235.8 C 1078.0 235.8 1084.0 241.8 1084.0 247.8 L 1084.0 345.1 C 1084.0 362.5 1066.6 379.8 1049.3 379.8 L 112.0 379.8 C 84.0 379.8 56.0 407.8 56.0 435.8 L 56.0 585.9 C 56.0 588.9 59.0 591.9 62.0 591.9 L 68.0 591.9"
+      },
+      {
+        "id": 2,
+        "len": 1022,
+        "start": {
+          "x": 1060,
+          "y": 269
+        },
+        "end": {
+          "x": 423,
+          "y": 592
+        },
+        "d": "M 1060.0 268.8 L 1075.5 268.8 C 1083.3 268.8 1091.0 276.6 1091.0 284.3 L 1091.0 370.8 C 1091.0 378.8 1083.0 386.8 1075.0 386.8 L 427.0 386.8 C 419.0 386.8 411.0 394.8 411.0 402.8 L 411.0 585.9 C 411.0 588.9 414.0 591.9 417.0 591.9 L 423.0 591.9"
+      },
+      {
+        "id": 3,
+        "len": 73,
+        "start": {
+          "x": 350,
+          "y": 242
+        },
+        "end": {
+          "x": 423,
+          "y": 242
+        },
+        "d": "M 350.0 241.9 L 423.0 241.9"
+      },
+      {
+        "id": 4,
+        "len": 73,
+        "start": {
+          "x": 705,
+          "y": 242
+        },
+        "end": {
+          "x": 778,
+          "y": 242
+        },
+        "d": "M 705.0 241.9 L 778.0 241.9"
+      },
+      {
+        "id": 5,
+        "len": 73,
+        "start": {
+          "x": 350,
+          "y": 592
+        },
+        "end": {
+          "x": 423,
+          "y": 592
+        },
+        "d": "M 350.0 591.9 L 423.0 591.9"
+      },
+      {
+        "id": 6,
+        "len": 73,
+        "start": {
+          "x": 705,
+          "y": 592
+        },
+        "end": {
+          "x": 778,
+          "y": 592
+        },
+        "d": "M 705.0 591.9 L 778.0 591.9"
+      },
+      {
+        "id": 7,
+        "len": 1365,
+        "start": {
+          "x": 1060,
+          "y": 592
+        },
+        "end": {
+          "x": 68,
+          "y": 942
+        },
+        "d": "M 1060.0 591.9 L 1072.0 591.9 C 1078.0 591.9 1084.0 597.9 1084.0 603.9 L 1084.0 695.1 C 1084.0 712.5 1066.6 729.8 1049.3 729.8 L 112.0 729.8 C 84.0 729.8 56.0 757.8 56.0 785.8 L 56.0 935.9 C 56.0 938.9 59.0 941.9 62.0 941.9 L 68.0 941.9"
+      },
+      {
+        "id": 8,
+        "len": 73,
+        "start": {
+          "x": 350,
+          "y": 942
+        },
+        "end": {
+          "x": 423,
+          "y": 942
+        },
+        "d": "M 350.0 941.9 L 423.0 941.9"
+      },
+      {
+        "id": 9,
+        "len": 73,
+        "start": {
+          "x": 705,
+          "y": 942
+        },
+        "end": {
+          "x": 778,
+          "y": 942
+        },
+        "d": "M 705.0 941.9 L 778.0 941.9"
+      },
+      {
+        "id": 10,
+        "len": 1365,
+        "start": {
+          "x": 1060,
+          "y": 942
+        },
+        "end": {
+          "x": 68,
+          "y": 1292
+        },
+        "d": "M 1060.0 941.9 L 1072.0 941.9 C 1078.0 941.9 1084.0 947.9 1084.0 953.9 L 1084.0 1045.1 C 1084.0 1062.5 1066.6 1079.8 1049.3 1079.8 L 112.0 1079.8 C 84.0 1079.8 56.0 1107.8 56.0 1135.8 L 56.0 1285.9 C 56.0 1288.9 59.0 1291.9 62.0 1291.9 L 68.0 1291.9"
+      },
+      {
+        "id": 11,
+        "len": 73,
+        "start": {
+          "x": 350,
+          "y": 1292
+        },
+        "end": {
+          "x": 423,
+          "y": 1292
+        },
+        "d": "M 350.0 1291.9 L 423.0 1291.9"
+      },
+      {
+        "id": 12,
+        "len": 73,
+        "start": {
+          "x": 705,
+          "y": 1292
+        },
+        "end": {
+          "x": 778,
+          "y": 1292
+        },
+        "d": "M 705.0 1291.9 L 778.0 1291.9"
+      }
+    ],
+    "down-pair": [],
+    "down-zoom": {
+      "1": [
+        {
+          "ruleId": 1,
+          "from": 3,
+          "to": 4,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 364,
+          "minInnerY": 379,
+          "belowBy": 15,
+          "innerPoints": 201,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1371,
+          "manhattan": 1348,
+          "ratio": 1.02
+        },
+        {
+          "ruleId": 2,
+          "from": 3,
+          "to": 5,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 364,
+          "minInnerY": 387,
+          "belowBy": 23,
+          "innerPoints": 143,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1022,
+          "manhattan": 960,
+          "ratio": 1.06
+        },
+        {
+          "ruleId": 3,
+          "from": 1,
+          "to": 2,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 364,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 4,
+          "from": 2,
+          "to": 3,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 364,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 5,
+          "from": 4,
+          "to": 5,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 714,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 6,
+          "from": 5,
+          "to": 6,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 714,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 7,
+          "from": 6,
+          "to": 7,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 714,
+          "minInnerY": 729,
+          "belowBy": 15,
+          "innerPoints": 200,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1365,
+          "manhattan": 1342,
+          "ratio": 1.02
+        },
+        {
+          "ruleId": 8,
+          "from": 7,
+          "to": 8,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 1064,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 9,
+          "from": 8,
+          "to": 9,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 1064,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 10,
+          "from": 9,
+          "to": 10,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 1064,
+          "minInnerY": 1079,
+          "belowBy": 15,
+          "innerPoints": 200,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1365,
+          "manhattan": 1342,
+          "ratio": 1.02
+        },
+        {
+          "ruleId": 11,
+          "from": 10,
+          "to": 11,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 1414,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 12,
+          "from": 11,
+          "to": 12,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 1414,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        }
+      ],
+      "0.4": [
+        {
+          "ruleId": 1,
+          "from": 3,
+          "to": 4,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 364,
+          "minInnerY": 379,
+          "belowBy": 15,
+          "innerPoints": 201,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1371,
+          "manhattan": 1348,
+          "ratio": 1.02
+        },
+        {
+          "ruleId": 2,
+          "from": 3,
+          "to": 5,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 364,
+          "minInnerY": 387,
+          "belowBy": 23,
+          "innerPoints": 143,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1022,
+          "manhattan": 960,
+          "ratio": 1.06
+        },
+        {
+          "ruleId": 3,
+          "from": 1,
+          "to": 2,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 364,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 4,
+          "from": 2,
+          "to": 3,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 364,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 5,
+          "from": 4,
+          "to": 5,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 714,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 6,
+          "from": 5,
+          "to": 6,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 714,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 7,
+          "from": 6,
+          "to": 7,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 714,
+          "minInnerY": 729,
+          "belowBy": 15,
+          "innerPoints": 200,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1365,
+          "manhattan": 1342,
+          "ratio": 1.02
+        },
+        {
+          "ruleId": 8,
+          "from": 7,
+          "to": 8,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 1064,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 9,
+          "from": 8,
+          "to": 9,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 1064,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 10,
+          "from": 9,
+          "to": 10,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 1064,
+          "minInnerY": 1079,
+          "belowBy": 15,
+          "innerPoints": 200,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1365,
+          "manhattan": 1342,
+          "ratio": 1.02
+        },
+        {
+          "ruleId": 11,
+          "from": 10,
+          "to": 11,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 1414,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 12,
+          "from": 11,
+          "to": 12,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 1414,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        }
+      ],
+      "0.67": [
+        {
+          "ruleId": 1,
+          "from": 3,
+          "to": 4,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 364,
+          "minInnerY": 379,
+          "belowBy": 15,
+          "innerPoints": 201,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1371,
+          "manhattan": 1348,
+          "ratio": 1.02
+        },
+        {
+          "ruleId": 2,
+          "from": 3,
+          "to": 5,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 364,
+          "minInnerY": 387,
+          "belowBy": 23,
+          "innerPoints": 143,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1022,
+          "manhattan": 960,
+          "ratio": 1.06
+        },
+        {
+          "ruleId": 3,
+          "from": 1,
+          "to": 2,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 364,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 4,
+          "from": 2,
+          "to": 3,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 364,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 5,
+          "from": 4,
+          "to": 5,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 714,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 6,
+          "from": 5,
+          "to": 6,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 714,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 7,
+          "from": 6,
+          "to": 7,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 714,
+          "minInnerY": 729,
+          "belowBy": 15,
+          "innerPoints": 200,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1365,
+          "manhattan": 1342,
+          "ratio": 1.02
+        },
+        {
+          "ruleId": 8,
+          "from": 7,
+          "to": 8,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 1064,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 9,
+          "from": 8,
+          "to": 9,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 1064,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 10,
+          "from": 9,
+          "to": 10,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 1064,
+          "minInnerY": 1079,
+          "belowBy": 15,
+          "innerPoints": 200,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1365,
+          "manhattan": 1342,
+          "ratio": 1.02
+        },
+        {
+          "ruleId": 11,
+          "from": 10,
+          "to": 11,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 1414,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 12,
+          "from": 11,
+          "to": 12,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 1414,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        }
+      ],
+      "1.6": [
+        {
+          "ruleId": 1,
+          "from": 3,
+          "to": 4,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 364,
+          "minInnerY": 379,
+          "belowBy": 15,
+          "innerPoints": 201,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1371,
+          "manhattan": 1348,
+          "ratio": 1.02
+        },
+        {
+          "ruleId": 2,
+          "from": 3,
+          "to": 5,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 364,
+          "minInnerY": 387,
+          "belowBy": 23,
+          "innerPoints": 143,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1022,
+          "manhattan": 960,
+          "ratio": 1.06
+        },
+        {
+          "ruleId": 3,
+          "from": 1,
+          "to": 2,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 364,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 4,
+          "from": 2,
+          "to": 3,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 364,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 5,
+          "from": 4,
+          "to": 5,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 714,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 6,
+          "from": 5,
+          "to": 6,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 714,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 7,
+          "from": 6,
+          "to": 7,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 714,
+          "minInnerY": 729,
+          "belowBy": 15,
+          "innerPoints": 200,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1365,
+          "manhattan": 1342,
+          "ratio": 1.02
+        },
+        {
+          "ruleId": 8,
+          "from": 7,
+          "to": 8,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 1064,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 9,
+          "from": 8,
+          "to": 9,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 1064,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 10,
+          "from": 9,
+          "to": 10,
+          "descending": true,
+          "srcRight": 1060,
+          "srcBottom": 1064,
+          "minInnerY": 1079,
+          "belowBy": 15,
+          "innerPoints": 200,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 1365,
+          "manhattan": 1342,
+          "ratio": 1.02
+        },
+        {
+          "ruleId": 11,
+          "from": 10,
+          "to": 11,
+          "descending": false,
+          "srcRight": 350,
+          "srcBottom": 1414,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        },
+        {
+          "ruleId": 12,
+          "from": 11,
+          "to": 12,
+          "descending": false,
+          "srcRight": 705,
+          "srcBottom": 1414,
+          "minInnerY": null,
+          "belowBy": null,
+          "innerPoints": 0,
+          "aboveCount": 0,
+          "aboveWorst": [],
+          "length": 73,
+          "manhattan": 73,
+          "ratio": 1
+        }
+      ]
+    },
+    "down-drag": {
+      "cardPoint": {
+        "x": 385,
+        "y": 432,
+        "before": [
+          790,
+          820
+        ]
+      },
+      "dragged": {
+        "pos": [
+          830,
+          870
+        ]
+      }
+    },
+    "down-after-drag": [
+      {
+        "ruleId": 1,
+        "from": 3,
+        "to": 4,
+        "descending": true,
+        "srcRight": 1060,
+        "srcBottom": 364,
+        "minInnerY": 379,
+        "belowBy": 15,
+        "innerPoints": 201,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 1371,
+        "manhattan": 1348,
+        "ratio": 1.02
+      },
+      {
+        "ruleId": 2,
+        "from": 3,
+        "to": 5,
+        "descending": true,
+        "srcRight": 1060,
+        "srcBottom": 364,
+        "minInnerY": 387,
+        "belowBy": 23,
+        "innerPoints": 143,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 1022,
+        "manhattan": 960,
+        "ratio": 1.06
+      },
+      {
+        "ruleId": 3,
+        "from": 1,
+        "to": 2,
+        "descending": false,
+        "srcRight": 350,
+        "srcBottom": 364,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      },
+      {
+        "ruleId": 4,
+        "from": 2,
+        "to": 3,
+        "descending": false,
+        "srcRight": 705,
+        "srcBottom": 364,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      },
+      {
+        "ruleId": 5,
+        "from": 4,
+        "to": 5,
+        "descending": false,
+        "srcRight": 350,
+        "srcBottom": 714,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      },
+      {
+        "ruleId": 6,
+        "from": 5,
+        "to": 6,
+        "descending": false,
+        "srcRight": 705,
+        "srcBottom": 714,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      },
+      {
+        "ruleId": 7,
+        "from": 6,
+        "to": 7,
+        "descending": true,
+        "srcRight": 1060,
+        "srcBottom": 714,
+        "minInnerY": 729,
+        "belowBy": 15,
+        "innerPoints": 200,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 1365,
+        "manhattan": 1342,
+        "ratio": 1.02
+      },
+      {
+        "ruleId": 8,
+        "from": 7,
+        "to": 8,
+        "descending": false,
+        "srcRight": 350,
+        "srcBottom": 1064,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      },
+      {
+        "ruleId": 9,
+        "from": 8,
+        "to": 9,
+        "descending": false,
+        "srcRight": 705,
+        "srcBottom": 1064,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 149,
+        "manhattan": 163,
+        "ratio": 0.91
+      },
+      {
+        "ruleId": 10,
+        "from": 9,
+        "to": 10,
+        "descending": true,
+        "srcRight": 1100,
+        "srcBottom": 1114,
+        "minInnerY": 1129,
+        "belowBy": 15,
+        "innerPoints": 199,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 1355,
+        "manhattan": 1332,
+        "ratio": 1.02
+      },
+      {
+        "ruleId": 11,
+        "from": 10,
+        "to": 11,
+        "descending": false,
+        "srcRight": 350,
+        "srcBottom": 1414,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      },
+      {
+        "ruleId": 12,
+        "from": 11,
+        "to": 12,
+        "descending": false,
+        "srcRight": 705,
+        "srcBottom": 1414,
+        "minInnerY": null,
+        "belowBy": null,
+        "innerPoints": 0,
+        "aboveCount": 0,
+        "aboveWorst": [],
+        "length": 73,
+        "manhattan": 73,
+        "ratio": 1
+      }
+    ],
+    "layout-before": {
+      "A": {
+        "x": 44,
+        "y": 56,
+        "w": 1422,
+        "h": 258
+      },
+      "B": {
+        "x": 44,
+        "y": 338,
+        "w": 357,
+        "h": 205
+      },
+      "questions": [
+        [
+          1,
+          1,
+          80,
+          120
+        ],
+        [
+          2,
+          1,
+          440,
+          120
+        ],
+        [
+          3,
+          1,
+          800,
+          120
+        ],
+        [
+          4,
+          1,
+          1160,
+          120
+        ]
+      ]
+    },
+    "layout-after": {
+      "frames": [
+        {
+          "id": 1,
+          "x": 44,
+          "y": 56,
+          "w": 684,
+          "h": 268
+        },
+        {
+          "id": 2,
+          "x": 760,
+          "y": 56,
+          "w": 684,
+          "h": 268
+        }
+      ],
+      "frameOverlaps": 0,
+      "cardOverlaps": 0,
+      "questions": [
+        [
+          3,
+          1,
+          80,
+          120
+        ],
+        [
+          4,
+          1,
+          422,
+          120
+        ],
+        [
+          1,
+          2,
+          796,
+          120
+        ],
+        [
+          2,
+          2,
+          1138,
+          120
+        ]
+      ],
+      "frameB": {
+        "id": 2,
+        "x": 760,
+        "y": 56,
+        "w": 684,
+        "h": 268
+      },
+      "frameA": {
+        "id": 1,
+        "x": 44,
+        "y": 56,
+        "w": 684,
+        "h": 268
+      },
+      "paths": 0
+    },
+    "move-undo": {
+      "undoMove": {
+        "before": {
+          "q": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "frames": [
+            [
+              1,
+              44,
+              56
+            ],
+            [
+              2,
+              760,
+              56
+            ]
+          ]
+        }
+      },
+      "undoMoveAfter": {
+        "q": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "frames": [
+          [
+            1,
+            44,
+            56
+          ],
+          [
+            2,
+            44,
+            348
+          ]
+        ]
+      },
+      "undoExpected": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    "existing-move": {
+      "existingMove": {
+        "frame": {
+          "x": 44,
+          "y": 836,
+          "w": 687,
+          "h": 226
+        },
+        "ids": [
+          5,
+          6
+        ]
+      },
+      "existingAfter": {
+        "frameBefore": {
+          "x": 44,
+          "y": 836,
+          "w": 687,
+          "h": 258
+        }
+      },
+      "existingFrame": {
+        "id": 3,
+        "x": 44,
+        "y": 836,
+        "w": 1026,
+        "h": 268
+      },
+      "frameOverlaps": 0,
+      "cardOverlaps": 0
+    },
+    "single-move": {
+      "singleMove": {
+        "before": {
+          "x": 44,
+          "y": 56,
+          "w": 1062,
+          "h": 254
+        }
+      },
+      "singleAfter": {
+        "frames": [
+          {
+            "id": 1,
+            "x": 44,
+            "y": 56,
+            "w": 684,
+            "h": 268
+          },
+          {
+            "id": 2,
+            "x": 760,
+            "y": 56,
+            "w": 342,
+            "h": 268
+          }
+        ],
+        "sectionOfQ1": 2,
+        "paths": 0
+      }
+    },
+    "add-section": {
+      "addSectionInfo": {
+        "id": 3,
+        "before": 2,
+        "after": 3,
+        "prevBottom": 324
+      },
+      "addSectionPos": {
+        "frames": [
+          {
+            "id": 1,
+            "x": 44,
+            "y": 56,
+            "w": 684,
+            "h": 268
+          },
+          {
+            "id": 2,
+            "x": 760,
+            "y": 56,
+            "w": 342,
+            "h": 268
+          },
+          {
+            "id": 3,
+            "x": 44,
+            "y": 348,
+            "w": 357,
+            "h": 205
+          }
+        ],
+        "hasInput": true
+      }
+    },
+    "drag-start": {
+      "frame": {
+        "x": 44,
+        "y": 136
+      },
+      "labelPoint": {
+        "x": 396,
+        "y": 178
+      },
+      "framePoint": {
+        "x": 334,
+        "y": 318
+      },
+      "questions": [
+        [
+          1,
+          80,
+          200
+        ],
+        [
+          2,
+          440,
+          200
+        ],
+        [
+          3,
+          800,
+          200
+        ],
+        [
+          4,
+          80,
+          700
+        ]
+      ],
+      "labelPointerEvents": "auto",
+      "pathD": "M 1070.0 288.9 L 1082.0 288.9 C 1088.0 288.9 1094.0 294.9 1094.0 300.9 L 1094.0 341.4 C 1094.0 367.6 1067.8 393.8 1041.5 393.8 L 112.0 393.8 C 84.0 393.8 56.0 421.8 56.0 449.8 L 56.0 782.9 C 56.0 785.9 59.0 788.9 62.0 788.9 L 68.0 788.9",
+      "pathCount": 1
+    },
+    "drag-after-label": {
+      "frame": {
+        "x": 282.806,
+        "y": 270.328
+      },
+      "questions": [
+        [
+          1,
+          318.80597014925377,
+          334.32835820895525
+        ],
+        [
+          2,
+          678.8059701492538,
+          334.32835820895525
+        ],
+        [
+          3,
+          1038.8059701492537,
+          334.32835820895525
+        ],
+        [
+          4,
+          80,
+          700
+        ]
+      ],
+      "renameOpen": false,
+      "pathD": "M 1308.8 423.2 L 1320.8 423.2 C 1326.8 423.2 1332.8 429.2 1332.8 435.2 L 1332.8 475.7 C 1332.8 501.9 1306.6 528.2 1280.3 528.2 L 112.0 528.2 C 84.0 528.2 56.0 556.2 56.0 584.2 L 56.0 782.9 C 56.0 785.9 59.0 788.9 62.0 788.9 L 68.0 788.9",
+      "pathCount": 1,
+      "title": "Раздел A"
+    },
+    "rename-click-point": {
+      "x": 556,
+      "y": 268,
+      "labelRect": {
+        "l": 497,
+        "t": 252,
+        "w": 119,
+        "h": 32
+      },
+      "blockRect": {
+        "l": 486,
+        "t": 243,
+        "w": 712,
+        "h": 180
+      },
+      "stageRect": {
+        "l": 297,
+        "t": 62,
+        "w": 1077,
+        "h": 808
+      },
+      "pointer": "auto",
+      "probes": [
+        "section-canvas-label section-block-label-0",
+        "DIV",
+        "section-canvas-block section-block-0 has-section-entry"
+      ],
+      "hasB": true
+    },
+    "rename-click-result": {
+      "open": true,
+      "log": [
+        "down:DIV",
+        "up:DIV",
+        "click:DIV"
+      ],
+      "renames": [
+        "window"
+      ],
+      "hasInput": true
+    },
+    "rename-result": {
+      "title": "Раздел A2",
+      "label": "Раздел A2"
+    },
+    "drag-undo": {
+      "undoState": {
+        "before": {
+          "x": 282.806,
+          "q": [
+            [
+              1,
+              319,
+              334
+            ],
+            [
+              2,
+              679,
+              334
+            ],
+            [
+              3,
+              1039,
+              334
+            ],
+            [
+              4,
+              80,
+              700
+            ]
+          ],
+          "title": "Раздел A2"
+        }
+      },
+      "undoAfter": {
+        "x": 282.806,
+        "q": [
+          [
+            1,
+            319,
+            334
+          ],
+          [
+            2,
+            679,
+            334
+          ],
+          [
+            3,
+            1039,
+            334
+          ],
+          [
+            4,
+            80,
+            700
+          ]
+        ],
+        "title": "Раздел A",
+        "history": 2
+      }
+    },
+    "drag-undo-restore": {
+      "dragBack": true,
+      "dragRestored": {
+        "frame": {
+          "x": 44,
+          "y": 136
+        },
+        "q": [
+          [
+            1,
+            80,
+            200
+          ],
+          [
+            2,
+            440,
+            200
+          ],
+          [
+            3,
+            800,
+            200
+          ],
+          [
+            4,
+            80,
+            700
+          ]
+        ]
+      },
+      "dragStartX": 44
+    },
+    "numbers-before": {
+      "qs": [
+        {
+          "id": 1,
+          "sectionId": 1,
+          "num": 1,
+          "code": "Q1"
+        },
+        {
+          "id": 2,
+          "sectionId": 1,
+          "num": 2,
+          "code": "Q2"
+        },
+        {
+          "id": 3,
+          "sectionId": 1,
+          "num": 3,
+          "code": "Q3"
+        },
+        {
+          "id": 4,
+          "sectionId": 2,
+          "num": 4,
+          "code": "Q4"
+        },
+        {
+          "id": 5,
+          "sectionId": 2,
+          "num": 5,
+          "code": "Q5"
+        }
+      ],
+      "badges": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ]
+    },
+    "numbers-after-move": {
+      "qs": [
+        {
+          "id": 1,
+          "sectionId": 1,
+          "num": 1,
+          "code": "Q1"
+        },
+        {
+          "id": 2,
+          "sectionId": 1,
+          "num": 2,
+          "code": "Q2"
+        },
+        {
+          "id": 4,
+          "sectionId": 2,
+          "num": 4,
+          "code": "Q4"
+        },
+        {
+          "id": 5,
+          "sectionId": 2,
+          "num": 5,
+          "code": "Q5"
+        },
+        {
+          "id": 3,
+          "sectionId": 2,
+          "num": 3,
+          "code": "Q3"
+        }
+      ],
+      "badges": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ],
+      "list": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "3"
+      ]
+    },
+    "delete-numbering": {
+      "delBefore": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "delAfter": {
+        "nums": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "badges": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      }
+    }
+  }
+}

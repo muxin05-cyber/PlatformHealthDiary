@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru" data-hd-theme="light" data-hd-font="normal" data-hd-lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthDiary — Мои опросы</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+/* v270: облегчённый режим для слабых машин (hd-lite на <html> до отрисовки):
+   4 и меньше ядер, 4 ГБ памяти и меньше или prefers-reduced-motion.
+   Ручная проверка: localStorage healthdiary_lite_mode_v1 = '1' | '0'. */
+(function(){
+  var lite=false;
+  try{
+    var manual=localStorage.getItem('healthdiary_lite_mode_v1');
+    if(manual==='1')lite=true;
+    else if(manual!=='0'){
+      var cores=Number(navigator.hardwareConcurrency)||8;
+      var memory=Number(navigator.deviceMemory)||8;
+      var still=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      lite=cores<=4||memory<=4||still;
+    }
+  }catch(e){}
+  if(lite)document.documentElement.classList.add('hd-lite');
+})();
+</script>
+<!-- Каскад 01→08: те же файлы, что @import в css/style.css, но без последовательных запросов.
+     css/style.css остаётся точкой входа-описанием и проверяется tools/check-project.mjs. -->
+<link rel="stylesheet" href="css/01-core-dashboard-builder.css">
+<link rel="stylesheet" href="css/02-auth-roles-create-analytics.css">
+<link rel="stylesheet" href="css/03-platform-and-builder-foundation.css">
+<link rel="stylesheet" href="css/04-profile-and-global-refinements.css">
+<link rel="stylesheet" href="css/05-design-system-and-canvas.css">
+<link rel="stylesheet" href="css/06-builder-connections.css">
+<link rel="stylesheet" href="css/07-question-settings-and-scoring.css">
+<link rel="stylesheet" href="css/08-medical-dialogs-and-final-overrides.css">
+<script>
+/* v220: тема, размер текста и язык кабинета архитектора читаются до первой
+   отрисовки — иначе при reload была бы вспышка светлой темы. Настройки те же,
+   что у переключателей в «Настройках» (localStorage healthdiary_creator_settings_v1). */
+(function(){
+  var theme='light',font='normal',lang='ru';
+  try{
+    var saved=JSON.parse(localStorage.getItem('healthdiary_creator_settings_v1')||'{}')||{};
+    if(saved.theme==='dark'||saved.theme==='light')theme=saved.theme;
+    if(saved.fontSize==='large'||saved.fontSize==='xlarge')font=saved.fontSize;
+    if(saved.language==='en')lang='en';
+  }catch(e){}
+  var root=document.documentElement;
+  root.setAttribute('data-hd-theme',theme);
+  root.setAttribute('data-hd-font',font);
+  root.setAttribute('data-hd-lang',lang);
+  root.setAttribute('lang',lang);
+  root.style.colorScheme=theme;
+})();
+</script></head>
+<body data-page="dashboard">
+<div class="screen active hd-cab-shell" id="dashboardScreen">
+  <aside class="hd-cab-sidebar" aria-label="Рабочее пространство">
+    <div aria-hidden="true" class="hd-cab-botanical"><svg viewBox="0 0 240 420"><path d="M124 412C118 316 92 226 30 132"></path><path d="M132 342C106 346 74 330 56 300C90 296 116 310 132 336"></path><path d="M126 278C152 282 182 264 196 234C162 232 134 246 126 272"></path><path d="M112 214C84 208 60 186 50 154C82 158 104 176 112 208"></path><path d="M94 156C120 152 144 132 152 102C122 108 100 126 94 150"></path><path d="M76 104C100 96 118 74 122 44C96 54 80 74 76 98"></path></svg></div>
+    <a class="hd-cab-brand" href="dashboard.html" aria-label="HealthDiary — мои опросы">
+      <span aria-hidden="true" class="hd-cab-emblem"><svg viewBox="0 0 64 64"><path d="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"></path><path d="M17 49C27 38 34 28 44 17"></path><path d="M28 38C22 38 17 35 14 30"></path></svg></span>
+      <span class="hd-cab-brand-copy"><b>HealthDiary</b><small>Платформа опросов</small></span>
+    </a>
+    <nav aria-label="Рабочее пространство" class="hd-cab-nav">
+      <a aria-current="page" class="hd-cab-nav-item active" data-hd-creator-nav="surveys" href="dashboard.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="17" rx="2.4" width="13" x="4" y="3.5"></rect><path d="M8 8.2h5M8 12h5M8 15.8h3"></path></svg><span>Мои опросы</span></a>
+      <a class="hd-cab-nav-item" href="create.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span>Создать опрос</span></a>
+      <button class="hd-cab-nav-item" data-hd-creator-nav="settings" onclick="hdCreatorGo('settings')" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"></circle><path d="M12 3.6v2.1M12 18.3v2.1M5.3 8.3l1.8 1M16.9 14.7l1.8 1M5.3 15.7l1.8-1M16.9 9.3l1.8-1"></path></svg><span>Настройки</span></button>
+      <button class="hd-cab-nav-item" data-hd-creator-nav="instructions" onclick="hdCreatorGo('instructions')" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.4 9.3a2.6 2.6 0 1 1 3.7 2.4c-.9.5-1.4 1-1.4 2"></path><path d="M12 16.9h.01"></path></svg><span>Инструкция</span></button>
+    </nav>
+    <button class="hd-cab-user" onclick="openCreatorProfile()" title="Профиль архитектора" type="button">
+      <span aria-hidden="true" class="hd-cab-user-avatar"><svg viewBox="0 0 24 24"><path d="M8 20C8 12 12 5 20 4C20 13 16 20 8 20Z"></path><path d="M8 20C11 14 15 10 19 7"></path></svg></span>
+      <span class="hd-cab-user-copy"><b>Архитектор опросов</b><small>Проектирование опросов</small></span>
+      <span aria-hidden="true" class="hd-cab-user-arrow">→</span>
+    </button>
+  </aside>
+
+  <div class="hd-cab-main-col">
+    <header class="hd-cab-header">
+      <div class="hd-cab-header-text">
+        <span class="hd-cab-kicker" id="hdCreatorKicker">РАБОЧЕЕ ПРОСТРАНСТВО</span>
+        <h1 class="hd-cab-h1" id="hdCreatorTitle">Мои опросы</h1>
+        <p class="hd-cab-lead" id="hdCreatorLead">Создавайте, настраивайте и отслеживайте использование опросов.</p>
+      </div>
+      <div class="hd-cab-header-actions">
+        <button class="hd-cab-ghost" onclick="openRoleSelection()" type="button">Сменить роль</button>
+      </div>
+    </header>
+
+    <main class="hd-cab-main">
+      <section class="hd-cab-view" id="hdCreatorSurveys">
+      <section class="hd-cab-stats" aria-label="Сводка рабочего пространства">
+        <article class="hd-cab-stat">
+          <span aria-hidden="true" class="hd-cab-stat-icon"><svg viewBox="0 0 24 24"><rect height="17" rx="2.4" width="13" x="4" y="3.5"></rect><path d="M8 8.2h5M8 12h5M8 15.8h3"></path></svg></span>
+          <div><small>Всего опросов</small><strong id="statTotal">0</strong><em>в рабочем пространстве</em></div>
+        </article>
+        <article class="hd-cab-stat">
+          <span aria-hidden="true" class="hd-cab-stat-icon tone-green"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"></circle><path d="m8.4 12.2 2.4 2.4 4.8-4.9"></path></svg></span>
+          <div><small>Опубликовано</small><strong id="statDrafts">0</strong><em>доступны пациентам</em></div>
+        </article>
+        <article class="hd-cab-stat">
+          <span aria-hidden="true" class="hd-cab-stat-icon tone-sand"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"></circle><path d="M9.6 9.4a2.5 2.5 0 1 1 3.7 2.3c-.8.5-1.3 1-1.3 1.9"></path><path d="M12 16.7h.01"></path></svg></span>
+          <div><small>Вопросов создано</small><strong id="statQuestions">0</strong><em>во всех опросах</em></div>
+        </article>
+      </section>
+
+      <section class="hd-cab-panel dash-surveys" aria-labelledby="dashSurveysTitle">
+        <div class="hd-cab-panel-head">
+          <div>
+            <span class="hd-cab-panel-kicker">БИБЛИОТЕКА</span>
+            <h2 id="dashSurveysTitle">Созданные опросы</h2>
+            <p class="hd-cab-panel-hint dash-panel-summary" id="surveySummary">Пока нет созданных опросов</p>
+          </div>
+          <div class="hd-dash-actions">
+            <div aria-label="Фильтр опросов" class="hd-cab-chips" role="group">
+              <button class="filter-chip hd-cab-chip active" onclick="filterSurveys('all',this)" type="button">Все</button>
+              <button class="filter-chip hd-cab-chip" onclick="filterSurveys('published',this)" type="button">Опубликованные</button>
+            </div>
+            <button id="hdImportSurveyBtn" class="hd-cab-ghost hd-import-survey-btn" onclick="hdImportSurveyOpen()" title="Импортировать опрос из JSON-файла: он появится в списке как черновик" type="button">⇪ Импорт из файла</button>
+          </div>
+        </div>
+        <div class="survey-grid" id="surveyGrid"></div>
+        <div class="dashboard-empty" id="emptyDashboard"><div class="empty-illustration"><div class="brand-mark medium-mark"><svg viewBox="0 0 64 64"><path d="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"></path><path d="M17 49C27 38 34 28 44 17"></path></svg></div></div><h3>Создайте первый опрос</h3><p>Начните с названия и категории, затем добавьте вопросы и настройте переходы.</p><a class="hd-cab-primary" href="create.html">Создать опрос</a></div>
+      </section>
+
+      <section class="hd-cab-panel kb-panel" id="kbPanel" aria-labelledby="kbPanelTitle">
+        <div class="hd-cab-panel-head">
+          <div><span class="hd-cab-panel-kicker">БАЗА ЗНАНИЙ</span><h2 id="kbPanelTitle">Документы по методологиям опросов</h2><p class="hd-cab-panel-hint dash-panel-summary" id="kbSummary">Методики, привязанные к опросам</p></div>
+          <div class="kb-head-actions"><button class="hd-cab-primary" type="button" onclick="hdKbOpenUpload()">Добавить документ <span aria-hidden="true">+</span></button></div>
+        </div>
+        <p class="kb-scope-note" id="kbScopeNote">Это база знаний по методикам опросов. Документ привязывается к одному опросу, проходит проверку прав и участвует в ответах только после подтверждения администратором.</p>
+        <div class="kb-grid">
+          <div class="kb-list-col">
+            <div class="kb-toolbar">
+              <label class="kb-field"><span>Опрос</span><select id="kbSurveyFilter" onchange="hdKbChangeSurvey(this.value)"><option value="">Все опросы</option></select></label>
+              <label class="kb-field"><span>Поиск по документам</span><input id="kbSearchInput" type="search" placeholder="например: усталость после нагрузки" onkeydown="hdKbSearchKey(event)"></label>
+            </div>
+            <div class="kb-documents" id="kbDocuments"><div class="kb-loading">Загружаем документы из базы…</div></div>
+            <div class="kb-review-strip" id="kbReviewStrip" hidden></div>
+            <div class="kb-search-results" id="kbSearchResults" hidden></div>
+          </div>
+          <aside class="kb-rules" id="kbRestrictions" aria-label="Ограничения на файлы">
+            <button class="kb-rules-toggle" type="button" aria-expanded="true" aria-controls="kbRestrictionsBody" onclick="hdKbToggleRestrictions(this)">Что можно загрузить <span aria-hidden="true">⌃</span></button>
+            <div id="kbRestrictionsBody" class="kb-rules-body">
+              <p class="kb-rules-lead">Загружаем список форматов…</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+      </section>
+
+      <!-- v226: экран «Инструкция» — справка о платформе, ролях и создании
+           опросов. v241: добавлены снимки экранов с маркерами «куда нажимать»
+           и FAQ-аккордеон. Открывается из левого меню hdCreatorGo('instructions'). -->
+      <section class="hd-cab-view" id="hdCreatorInstructionsScreen" hidden>
+        <section class="hd-cab-panel">
+          <section class="hd-cab-form-section">
+            <div class="hd-cab-form-section-head">
+              <h3 id="hdGuidePlatformTitle">Что такое HealthDiary</h3>
+              <p>Платформа для опросов о самочувствии и здоровье.</p>
+            </div>
+            <p class="hd-guide-text">HealthDiary помогает собрать опрос, передать его пациенту и посмотреть, как на него отвечают.</p>
+            <p class="hd-guide-text">Ниже — экраны платформы с номерами на тех местах, куда нужно нажимать. Снимки сделаны в русском интерфейсе, поэтому подписи и кнопки на них русские.</p>
+          </section>
+
+          <section class="hd-cab-form-section">
+            <div class="hd-cab-form-section-head">
+              <h3 id="hdGuideRolesTitle">Три роли платформы</h3>
+              <p>Каждый участник делает свою часть.</p>
+            </div>
+            <ul class="hd-guide-list">
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>Архитектор — создаёт и публикует опросы. Это ваша роль.</li>
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>Врач — назначает опросы пациентам и смотрит результаты.</li>
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>Пациент — проходит опросы в мобильном приложении.</li>
+            </ul>
+          </section>
+
+          <section class="hd-cab-form-section">
+            <div class="hd-cab-form-section-head">
+              <h3 id="hdGuideStepsTitle">Создание опроса по шагам</h3>
+              <p>От названия до публикации — шесть шагов.</p>
+            </div>
+            <ol class="hd-guide-steps">
+              <li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">1</span><p>Нажмите «Создать опрос» в левом меню.</p></li>
+              <li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">2</span><p>Укажите название и категорию опроса.</p></li>
+              <li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">3</span><p>Добавьте разделы, а внутри них — вопросы.</p></li>
+              <li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">4</span><p>Для каждого вопроса укажите варианты ответа.</p></li>
+              <li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">5</span><p>Настройте переходы между вопросами, если нужно.</p></li>
+              <li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">6</span><p>Опубликуйте опрос или оставьте его черновиком.</p></li>
+            </ol>
+          </section>
+
+          <section class="hd-cab-form-section">
+            <div class="hd-cab-form-section-head">
+              <h3 id="hdGuideCreateScreenTitle">Экран «Создать опрос»</h3>
+              <p>Поля, доступ и расписание нового опроса.</p>
+            </div>
+            <p class="hd-guide-text">Слева — три шага формы, в центре — поля, справа — доступ и иконка. Обязательное поле только одно — название: остальное можно заполнить позже.</p>
+            <figure class="hd-guide-shot">
+              <a class="hd-guide-shot-media" href="img/guide/create-fields.webp" rel="noopener" target="_blank">
+                <img alt="Экран «Создать опрос»: название, категория, периодичность, кто заполняет, и блок доступа" height="1620" loading="lazy" decoding="async" src="img/guide/create-fields.webp" width="1590"/>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:50.5%;--y:38.3%">1</span>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:37.5%;--y:49.4%">2</span>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:63.4%;--y:47.8%">3</span>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:50.5%;--y:66.3%">4</span>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:88.3%;--y:46.5%">5</span>
+              </a>
+              <figcaption><b>Экран «Создать опрос»</b><span>1 — название; 2 — категория; 3 — периодичность; 4 — кто заполняет; 5 — доступ.</span><span class="hd-guide-shot-hint">Нажмите на снимок, чтобы открыть его в полном размере.</span></figcaption>
+            </figure>
+            <h4 class="hd-guide-subtitle">Что ещё есть на экране</h4>
+            <ul class="hd-guide-list">
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«Описание» и «Инструкция для пользователя» — текст, который увидит пациент.</li>
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«Разделы» — можно добавить сразу или позже в конструкторе.</li>
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«Импорт вопросов» — текст, CSV или JSON: вопросы и варианты ответов разберутся автоматически.</li>
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«Метаданные» — автор, источник, язык и теги; помогают описать методику и найти опрос.</li>
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«Перейти к конструктору» — сохраняет данные и открывает холст с вопросами.</li>
+            </ul>
+          </section>
+
+          <section class="hd-cab-form-section">
+            <div class="hd-cab-form-section-head">
+              <h3 id="hdGuideScheduleTitle">Расписание опроса</h3>
+              <p>Как часто пациент видит опрос.</p>
+            </div>
+            <figure class="hd-guide-shot">
+              <a class="hd-guide-shot-media" href="img/guide/create-schedule.webp" rel="noopener" target="_blank">
+                <img alt="Окно «Периодичность опроса»: ежедневно, еженедельно, ежемесячно, несколько раз в день и время отправки" height="795" loading="lazy" decoding="async" src="img/guide/create-schedule.webp" width="1050"/>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:48.6%;--y:44.6%">1</span>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:18.1%;--y:74.3%">2</span>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:77.2%;--y:88.5%">3</span>
+              </a>
+              <figcaption><b>Окно «Периодичность опроса»</b><span>1 — режим; 2 — время отправки; 3 — «Сохранить расписание».</span><span class="hd-guide-shot-hint">Нажмите на снимок, чтобы открыть его в полном размере.</span></figcaption>
+            </figure>
+            <p class="hd-guide-text">Ежедневно — каждый день в одно время. Еженедельно — выбранные дни недели. Ежемесячно — выбранное число. «Несколько раз в день» — до шести напоминаний. Время в окне — московское.</p>
+            <p class="hd-guide-text">Расписание можно поменять позже: в конструкторе нажмите «Данные опроса» и выберите новую периодичность.</p>
+          </section>
+
+          <section class="hd-cab-form-section">
+            <div class="hd-cab-form-section-head">
+              <h3 id="hdGuideAccessTitle">Доступ и назначение пациенту</h3>
+            </div>
+            <p class="hd-guide-text">Опубликованный опрос бывает публичным (доступен всем) или закрытым — тогда его назначает врач конкретному пациенту.</p>
+            <p class="hd-guide-text">Назначение делает врач в своём кабинете: выбирает пациента и опрос.</p>
+          </section>
+
+          <section class="hd-cab-form-section">
+            <div class="hd-cab-form-section-head">
+              <h3 id="hdGuideSurveysTitle">Мои опросы: карточки и кнопки</h3>
+              <p>Список опросов, статусы и быстрые действия.</p>
+            </div>
+            <figure class="hd-guide-shot">
+              <a class="hd-guide-shot-media" href="img/guide/my-surveys.webp" rel="noopener" target="_blank">
+                <img alt="Экран «Мои опросы»: сводка, фильтры, карточки опросов и кнопки действий" height="1065" loading="lazy" decoding="async" src="img/guide/my-surveys.webp" width="1695"/>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:88%;--y:41.7%">1</span>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:17.8%;--y:72.6%">2</span>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:24.9%;--y:89.3%">3</span>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:10.8%;--y:89.3%">4</span>
+              </a>
+              <figcaption><b>Экран «Мои опросы»</b><span>1 — фильтры; 2 — карточка опроса; 3 — «Открыть»; 4 — публикация и пауза.</span><span class="hd-guide-shot-hint">Нажмите на снимок, чтобы открыть его в полном размере.</span></figcaption>
+            </figure>
+            <p class="hd-guide-text">Сверху — счётчики: всего опросов, опубликовано, вопросов создано. Ниже — карточки: категория, статус, название, описание, число вопросов и разделов, дата.</p>
+            <ul class="hd-guide-list">
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«Открыть» — открыть опрос в конструкторе.</li>
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«Опубликовать» / «Поставить на паузу» — сменить статус. Перед публикацией проверяется подсчёт баллов.</li>
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«Экспорт JSON» — скачать файл опроса для резервной копии.</li>
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«Удалить» — убрать опрос из списка; в демонстрационном режиме отменить нельзя.</li>
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«Все» и «Опубликованные» — фильтр по статусу.</li>
+            </ul>
+            <p class="hd-guide-text">Ниже списка — «База знаний»: документы по методикам, привязанные к опросам. Документ участвует в ответах после проверки администратором.</p>
+            <p class="hd-guide-text">Набор кнопок зависит от режима: при работе через сервер на карточке появляются «Версии», «Код доступа», «Создать копию», «Скачать JSON» и «Удалить» (в архив).</p>
+          </section>
+
+          <section class="hd-cab-form-section">
+            <div class="hd-cab-form-section-head">
+              <h3 id="hdGuideBuilderTitle">Конструктор: три панели</h3>
+              <p>Слева — структура, в центре — холст, справа — настройки выбранного вопроса.</p>
+            </div>
+            <figure class="hd-guide-shot">
+              <a class="hd-guide-shot-media" href="img/guide/builder-canvas.webp" rel="noopener" target="_blank">
+                <img alt="Конструктор опроса: панель структуры, холст с вопросами и стрелками, панель свойств вопроса" height="1350" loading="lazy" decoding="async" src="img/guide/builder-canvas.webp" width="2160"/>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:9.5%;--y:27.1%">1</span>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:49.2%;--y:53.4%">2</span>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:89.2%;--y:53.4%">3</span>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:95.2%;--y:3.4%">4</span>
+              </a>
+              <figcaption><b>Конструктор опроса</b><span>1 — панель структуры; 2 — холст; 3 — свойства вопроса; 4 — «Опубликовать».</span><span class="hd-guide-shot-hint">Нажмите на снимок, чтобы открыть его в полном размере.</span></figcaption>
+            </figure>
+            <p class="hd-guide-text">Слева: разделы и вопросы, «Импорт», «Данные опроса» и доступ. В центре: карточки вопросов и стрелки переходов. Справа: тип вопроса, варианты ответа, пояснение и подсчёт баллов.</p>
+            <p class="hd-guide-text">Связь рисуется перетаскиванием: от правого края вопроса или от конкретного варианта ответа — к другому вопросу. Лишнюю связь убирают кликом по стрелке.</p>
+            <p class="hd-guide-text">Черновик сохраняется кнопкой «Сохранить» и автоматически — копия в браузере, если в настройках включено «Автосохранение черновика».</p>
+            <p class="hd-guide-text">В шапке: «Отменить», «Последовательно», «Предпросмотр», «Полный экран», «Сохранить» и «Опубликовать». Масштаб — кнопками «−» и «+», «⌗» подгоняет схему.</p>
+          </section>
+
+          <section class="hd-cab-form-section">
+            <div class="hd-cab-form-section-head">
+              <h3 id="hdGuidePublishTitle">Публикация</h3>
+              <p>От черновика до опроса, который проходит пациент.</p>
+            </div>
+            <figure class="hd-guide-shot">
+              <a class="hd-guide-shot-media" href="img/guide/publish-access.webp" rel="noopener" target="_blank">
+                <img alt="Окно «Настройки доступа»: публичный или закрытый опрос и кнопка «Опубликовать опрос»" height="705" loading="lazy" decoding="async" src="img/guide/publish-access.webp" width="1110"/>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:50%;--y:56.5%">1</span>
+                <span aria-hidden="true" class="hd-guide-mark" style="--x:77.9%;--y:81.9%">2</span>
+              </a>
+              <figcaption><b>Окно «Настройки доступа»</b><span>1 — публичный или закрытый; 2 — «Опубликовать опрос».</span><span class="hd-guide-shot-hint">Нажмите на снимок, чтобы открыть его в полном размере.</span></figcaption>
+            </figure>
+            <ol class="hd-guide-steps">
+              <li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">1</span><p>Заполните название и добавьте хотя бы один вопрос.</p></li>
+              <li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">2</span><p>Настройте подсчёт баллов, если он нужен: без корректной настройки публикация не начнётся.</p></li>
+              <li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">3</span><p>Нажмите «Опубликовать» в шапке конструктора.</p></li>
+              <li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">4</span><p>Выберите доступ: публичный — виден всем в поиске; закрытый — только по коду доступа.</p></li>
+              <li class="hd-guide-step"><span aria-hidden="true" class="hd-guide-num">5</span><p>Нажмите «Опубликовать опрос». Опрос появится в «Моих опросах» со статусом «Опубликован».</p></li>
+            </ol>
+            <p class="hd-guide-text">После публикации опрос проходит пациент по расписанию. Изменения сохраняются в черновик; в серверном кабинете они становятся новой версией только после повторной публикации.</p>
+          </section>
+
+          <section class="hd-cab-form-section">
+            <div class="hd-cab-form-section-head">
+              <h3 id="hdGuideAnalyticsTitle">Как смотреть аналитику</h3>
+            </div>
+            <p class="hd-guide-text">В «Моих опросах» нажмите на карточку опубликованного опроса — откроется экран с числом прохождений, пациентов и ответами.</p>
+            <p class="hd-guide-text">Экран «Аналитика использования» показывает пациентов, прохождения, завершённые, последнюю активность, график и последние ответы. Он работает при серверной сессии; в демонстрационном режиме ответы не собираются.</p>
+          </section>
+
+          <section class="hd-cab-form-section">
+            <div class="hd-cab-form-section-head">
+              <h3 id="hdGuideNavTitle">Где что находится</h3>
+            </div>
+            <ul class="hd-guide-list">
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«Мои опросы» — список опросов и база знаний.</li>
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«Создать опрос» — запускает конструктор нового опроса.</li>
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«База знаний» — документы по методологиям опросов, внизу «Моих опросов».</li>
+              <li><span aria-hidden="true" class="hd-guide-dot"></span>«Настройки» — значения по умолчанию для новых опросов, тема, язык и аккаунт.</li>
+            </ul>
+          </section>
+
+          <section class="hd-cab-form-section">
+            <div class="hd-cab-form-section-head">
+              <h3 id="hdGuideFaqTitle">Частые вопросы</h3>
+              <p>Коротко о том, что спрашивают первым делом.</p>
+            </div>
+            <div class="hd-guide-faq">
+              <details class="hd-guide-faq-item">
+                <summary>Чем закрытый опрос отличается от публичного?</summary>
+                <p class="hd-guide-faq-a">Публичный опрос виден всем в поиске — пациенты могут добавить его сами. Закрытый виден только по коду доступа: код выдаёт автор, и опрос появляется у того, кто его ввёл. Тип выбирается при создании и в окне «Настройки доступа» перед публикацией.</p>
+              </details>
+              <details class="hd-guide-faq-item">
+                <summary>Можно ли изменить опрос после публикации?</summary>
+                <p class="hd-guide-faq-a">Да. В демонстрационном режиме правки сохраняются сразу. При работе через сервер опубликованная версия продолжает работать, а изменения уходят в черновик: пациенты увидят их только после публикации новой версии.</p>
+              </details>
+              <details class="hd-guide-faq-item">
+                <summary>Куда пропадают стрелки и переходы?</summary>
+                <p class="hd-guide-faq-a">Стрелка — это связь между вопросами. Если удалить вопрос-источник или вопрос-цель, связь отбрасывается при сохранении и загрузке черновика. Проведите её заново: потяните от правого края вопроса или от нужного варианта ответа к другому вопросу.</p>
+              </details>
+              <details class="hd-guide-faq-item">
+                <summary>Как назначить опрос пациенту и что увидит пациент?</summary>
+                <p class="hd-guide-faq-a">Назначение делает врач в кабинете аналитика: «Пациенты» → карточка пациента → «Назначить опрос» → выбрать опрос и подтвердить. Пациент увидит его в мобильном приложении и пройдёт по расписанию. Архитектор опросы не назначает — это роль врача.</p>
+              </details>
+              <details class="hd-guide-faq-item">
+                <summary>Можно ли вернуть удалённый опрос?</summary>
+                <p class="hd-guide-faq-a">В демонстрационном режиме удаление необратимо: корзины нет, подтверждение предупреждает об этом. При работе через сервер опрос уходит в архив: из списка исчезает, но начатые прохождения и результаты сохраняются. Надёжнее заранее скачать JSON: его можно загрузить через «Импорт», вопросы и переходы восстановятся.</p>
+              </details>
+              <details class="hd-guide-faq-item">
+                <summary>Как работает расписание (ежедневно/еженедельно/ежемесячно)?</summary>
+                <p class="hd-guide-faq-a">Режим задаёт, как часто пациент получает опрос: ежедневно — каждый день, еженедельно — выбранные дни недели, ежемесячно — выбранное число, «несколько раз в день» — до шести напоминаний. Время указывается московское. Расписание меняется в конструкторе: «Данные опроса» → «Периодичность».</p>
+              </details>
+              <details class="hd-guide-faq-item">
+                <summary>Что видит врач в кабинете аналитика?</summary>
+                <p class="hd-guide-faq-a">Своих пациентов, их прохождения, результаты и динамику, историю событий и заметки. В карточке пациента врач назначает опросы, видит статусы «завершён», «в процессе», «частично», «просрочен», график ответов по прохождениям и ответы по датам.</p>
+              </details>
+              <details class="hd-guide-faq-item">
+                <summary>Где посмотреть ответы и статистику?</summary>
+                <p class="hd-guide-faq-a">В «Моих опросах» откройте опубликованный опрос — появится «Аналитика использования»: пациенты, прохождения, завершённые, последняя активность, график и последние ответы. Экран работает при серверной сессии; в демонстрационном режиме ответы не собираются.</p>
+              </details>
+              <details class="hd-guide-faq-item">
+                <summary>Что делать, если опрос не сохранился?</summary>
+                <p class="hd-guide-faq-a">Проверьте название — это обязательное поле. Конструктор хранит копию в этом браузере, если включено «Настройки → Автосохранение черновика»: после перезагрузки работу можно восстановить. Если браузер не даёт сохранить, обычно переполнено или заблокировано хранилище — скачайте JSON и повторите в другом браузере.</p>
+              </details>
+              <details class="hd-guide-faq-item">
+                <summary>Как скопировать опрос?</summary>
+                <p class="hd-guide-faq-a">При работе через сервер на карточке есть «Создать копию» — появится отдельный опрос с тем же содержимым. В демонстрационном режиме копии нет: скачайте JSON и загрузите его через «Импорт» в новом опросе — вопросы и переходы восстановятся, расположение на холсте разложится автоматически.</p>
+              </details>
+              <details class="hd-guide-faq-item">
+                <summary>Можно ли экспортировать опрос?</summary>
+                <p class="hd-guide-faq-a">Да. «Экспорт JSON» (или «Скачать JSON» на серверной карточке) сохраняет файл healthdiary-survey версии 1: название, разделы, вопросы, варианты и переходы. Его можно хранить как резервную копию и загрузить обратно через «Импорт».</p>
+              </details>
+              <details class="hd-guide-faq-item">
+                <summary>Безопасно ли хранить данные пациентов?</summary>
+                <p class="hd-guide-faq-a">Платформа разделяет роли: архитектор видит свои опросы, врач — только своих пациентов. В демонстрационном режиме данные лежат в хранилище этого браузера, поэтому не работайте с реальными пациентами на чужом или общем компьютере. При серверной работе данные пациентов и заметки хранятся на сервере; не вносите лишние персональные данные в название и описание опроса.</p>
+              </details>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <!-- v222: аналитика использования опубликованного опроса. Экран
+           показывает, сколько прохождений и пациентов у опроса и как
+           отвечают; открывается кликом по карточке опубликованного опроса,
+           кнопка «Открыть» на карточке по-прежнему ведёт в конструктор. -->
+      <section class="hd-cab-view" id="hdSurveyUsageScreen" hidden>
+        <div class="hd-usage-head">
+          <button class="hd-usage-back" onclick="hdCreatorGo('surveys')" type="button"><span aria-hidden="true">←</span> Назад к опросам</button>
+          <div class="hd-usage-head-main">
+            <span class="hd-cab-panel-kicker">ОПУБЛИКОВАННЫЙ ОПРОС</span>
+            <h2 class="hd-usage-title" id="hdUsageTitle">Аналитика использования</h2>
+            <p class="hd-usage-sub" id="hdUsageSubtitle">Выберите опубликованный опрос в списке «Мои опросы».</p>
+          </div>
+          <div class="hd-cab-chips hd-usage-meta" id="hdUsageMeta" hidden></div>
+        </div>
+        <div class="hd-usage-body" id="hdUsageBody">
+          <p class="hd-cab-loading">Загружаем аналитику…</p>
+        </div>
+      </section>
+
+      <section class="hd-cab-view" id="hdCreatorProfileScreen" hidden>
+        <section class="hd-cab-panel" aria-labelledby="hdCreatorProfileTitle">
+          <div class="hd-cab-panel-head">
+            <div><span class="hd-cab-panel-kicker">ПРОФИЛЬ</span><h2 id="hdCreatorProfileTitle">Данные архитектора</h2></div>
+          </div>
+          <div class="hd-cab-profile-form" id="hdDoctorProfileForm">
+            <div class="hd-cab-profile-top">
+              <div class="hd-cab-photo">
+                <span aria-hidden="true" class="hd-cab-photo-frame" id="hdDoctorPhoto"><svg viewBox="0 0 32 32"><path d="M16 27C16 19 17 12 24 6C25 15 22 22 16 27Z"></path><path d="M16 27C16 20 12 15 7 13C7 20 10 24 16 27Z"></path><path d="M16 27V8"></path></svg></span>
+                <label class="hd-cab-photo-upload" for="hdDoctorPhotoInput">Загрузить фото<input accept="image/*" id="hdDoctorPhotoInput" onchange="hdDoctorPhotoChanged(event)" type="file"/></label>
+              </div>
+              <div class="hd-cab-profile-name">
+                <b id="hdDoctorNamePreview">Имя не указано</b>
+                <small id="hdDoctorRolePreview">Добавьте специализацию и должность</small>
+              </div>
+            </div>
+            <section class="hd-cab-form-section">
+              <div class="hd-cab-form-section-head"><h3>Личные данные</h3><p>Как к вам обращаться в кабинете.</p></div>
+              <div class="hd-cab-form-grid">
+                <div class="hd-cab-field"><label for="hdDoctorFirstName">Имя</label><input autocomplete="given-name" id="hdDoctorFirstName" oninput="hdDoctorProfilePreview()" placeholder="Например, Анна" type="text"/></div>
+                <div class="hd-cab-field"><label for="hdDoctorLastName">Фамилия</label><input autocomplete="family-name" id="hdDoctorLastName" oninput="hdDoctorProfilePreview()" placeholder="Например, Петрова" type="text"/></div>
+              </div>
+            </section>
+            <section class="hd-cab-form-section">
+              <div class="hd-cab-form-section-head"><h3>Клиника</h3><p>Где вы работаете и кем.</p></div>
+              <div class="hd-cab-form-grid">
+                <div class="hd-cab-field"><label for="hdDoctorSpeciality">Специализация</label><input id="hdDoctorSpeciality" oninput="hdDoctorProfilePreview()" placeholder="Например, методолог медицинских опросов" type="text"/></div>
+                <div class="hd-cab-field"><label for="hdDoctorPosition">Должность</label><input id="hdDoctorPosition" oninput="hdDoctorProfilePreview()" placeholder="Например, руководитель исследования" type="text"/></div>
+                <div class="hd-cab-field"><label for="hdDoctorClinic">Клиника или место работы</label><input id="hdDoctorClinic" placeholder="Например, научный центр" type="text"/></div>
+                <div class="hd-cab-field"><label for="hdDoctorCity">Город</label><input id="hdDoctorCity" placeholder="Например, Москва" type="text"/></div>
+              </div>
+            </section>
+            <section class="hd-cab-form-section">
+              <div class="hd-cab-form-section-head"><h3>Контакты</h3></div>
+              <div class="hd-cab-form-grid">
+                <div class="hd-cab-field"><label for="hdDoctorEmail">Рабочая почта</label><input autocomplete="email" id="hdDoctorEmail" placeholder="name@company.ru" type="email"/></div>
+                <div class="hd-cab-field"><label for="hdDoctorPhone">Телефон</label><input autocomplete="tel" id="hdDoctorPhone" placeholder="+7 (___) ___-__-__" type="tel"/></div>
+              </div>
+            </section>
+            <section class="hd-cab-form-section">
+              <div class="hd-cab-form-section-head"><h3>О себе</h3><p>Коротко о вашей специализации и опыте.</p></div>
+              <div class="hd-cab-form-grid">
+                <div class="hd-cab-field hd-cab-field-wide"><label for="hdDoctorBio">О себе</label><textarea id="hdDoctorBio" placeholder="Коротко о вашей специализации и опыте" rows="4"></textarea></div>
+              </div>
+            </section>
+            <div class="hd-cab-form-actions">
+              <span aria-live="polite" class="hd-cab-save-note" data-hd-profile-sync="checking" id="hdDoctorSaveNote">Проверяем сохранение на сервере…</span>
+              <button class="hd-cab-primary" onclick="saveCreatorProfile()" type="button">Сохранить профиль</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="hd-cab-view" id="hdCreatorSettingsScreen" hidden>
+        <!-- v227: вместо уведомлений про пациентов (архитектор с пациентами не
+             работает) — значения по умолчанию для новых опросов. Ключи те же:
+             healthdiary_creator_settings_v1; читают create.html и builder.html. -->
+        <section class="hd-cab-panel" aria-labelledby="hdCreatorDefaultsTitle">
+          <div class="hd-cab-panel-head">
+            <div><span class="hd-cab-panel-kicker">НОВЫЙ ОПРОС</span><h2 id="hdCreatorDefaultsTitle">Значения по умолчанию</h2></div>
+          </div>
+          <div class="hd-cab-setting-row"><span id="hdCreatorDefaultAccessLabel">Доступ по умолчанию</span>
+            <div aria-labelledby="hdCreatorDefaultAccessLabel" class="hd-cab-chips" role="group">
+              <button aria-pressed="false" class="hd-cab-chip" data-hd-creator-default="defaultAccess" data-value="closed" onclick="hdCreatorDefaultOption('defaultAccess','closed')" type="button">Закрытый</button>
+              <button aria-pressed="false" class="hd-cab-chip" data-hd-creator-default="defaultAccess" data-value="public" onclick="hdCreatorDefaultOption('defaultAccess','public')" type="button">Публичный</button>
+            </div></div>
+          <div class="hd-cab-setting-row"><span id="hdCreatorDefaultPeriodicityLabel">Периодичность по умолчанию</span>
+            <div aria-labelledby="hdCreatorDefaultPeriodicityLabel" class="hd-cab-chips" role="group">
+              <button aria-pressed="false" class="hd-cab-chip" data-hd-creator-default="defaultPeriodicity" data-value="daily" onclick="hdCreatorDefaultOption('defaultPeriodicity','daily')" type="button">Ежедневно</button>
+              <button aria-pressed="false" class="hd-cab-chip" data-hd-creator-default="defaultPeriodicity" data-value="weekly" onclick="hdCreatorDefaultOption('defaultPeriodicity','weekly')" type="button">Еженедельно</button>
+              <button aria-pressed="false" class="hd-cab-chip" data-hd-creator-default="defaultPeriodicity" data-value="monthly" onclick="hdCreatorDefaultOption('defaultPeriodicity','monthly')" type="button">Ежемесячно</button>
+            </div></div>
+          <div class="hd-cab-setting-row"><span id="hdCreatorDefaultRespondentLabel">Тип респондента по умолчанию</span>
+            <div aria-labelledby="hdCreatorDefaultRespondentLabel" class="hd-cab-chips" role="group">
+              <button aria-pressed="false" class="hd-cab-chip" data-hd-creator-default="defaultRespondent" data-value="patient" onclick="hdCreatorDefaultOption('defaultRespondent','patient')" type="button">Пациент</button>
+              <button aria-pressed="false" class="hd-cab-chip" data-hd-creator-default="defaultRespondent" data-value="clinician" onclick="hdCreatorDefaultOption('defaultRespondent','clinician')" type="button">Врач</button>
+            </div></div>
+          <p class="hd-cab-panel-hint">Эти значения подставляются на экране «Создать опрос» для каждого нового опроса: уровень доступа, периодичность и то, кто заполняет опрос. Сохраняются в этом браузере.</p>
+        </section>
+        <section class="hd-cab-panel" aria-labelledby="hdCreatorBuilderTitle">
+          <div class="hd-cab-panel-head">
+            <div><span class="hd-cab-panel-kicker">КОНСТРУКТОР</span><h2 id="hdCreatorBuilderTitle">Холст и черновики</h2></div>
+          </div>
+          <ul class="hd-cab-switch-list">
+            <li><span class="hd-cab-switch-copy"><b>Автосохранение черновика</b><small>Конструктор держит копию опроса в этом браузере: после случайной перезагрузки работу можно восстановить.</small></span><label class="hd-cab-switch"><input id="hdCreatorSettingAutosaveDraft" onchange="hdCreatorSettingsToggle('autosaveDraft',this.checked)" type="checkbox"/><span aria-hidden="true"></span><em class="hd-cab-sr">Автосохранение черновика</em></label></li>
+            <li><span class="hd-cab-switch-copy"><b>Сетка холста</b><small>Точечная сетка на рабочем поле конструктора помогает выравнивать вопросы.</small></span><label class="hd-cab-switch"><input id="hdCreatorSettingCanvasGrid" onchange="hdCreatorSettingsToggle('canvasGrid',this.checked)" type="checkbox"/><span aria-hidden="true"></span><em class="hd-cab-sr">Сетка холста</em></label></li>
+            <li><span class="hd-cab-switch-copy"><b>Показывать подсказки в конструкторе</b><small>Плашка с расшифровкой связей под холстом конструктора.</small></span><label class="hd-cab-switch"><input id="hdCreatorSettingBuilderHints" onchange="hdCreatorSettingsToggle('builderHints',this.checked)" type="checkbox"/><span aria-hidden="true"></span><em class="hd-cab-sr">Показывать подсказки в конструкторе</em></label></li>
+          </ul>
+          <p class="hd-cab-panel-hint">Применяется к конструктору опроса при следующем открытии: сетка и подсказки видны сразу, автосохранение работает при каждом выходе с холста. Значения хранятся в этом браузере.</p>
+        </section>
+        <section class="hd-cab-panel" aria-labelledby="hdCreatorAppearanceTitle">
+          <div class="hd-cab-panel-head"><div><span class="hd-cab-panel-kicker">ОФОРМЛЕНИЕ</span><h2 id="hdCreatorAppearanceTitle">Тема и язык</h2></div></div>
+          <div class="hd-cab-setting-row"><span id="hdCreatorThemeLabel">Тема</span>
+            <div aria-labelledby="hdCreatorThemeLabel" class="hd-cab-chips" role="group">
+              <button aria-pressed="true" class="hd-cab-chip active" data-hd-theme-option="light" onclick="hdCreatorSettingsTheme('light')" type="button">Светлая</button>
+              <button aria-pressed="false" class="hd-cab-chip" data-hd-theme-option="dark" onclick="hdCreatorSettingsTheme('dark')" type="button">Тёмная</button>
+            </div></div>
+          <div class="hd-cab-setting-row"><span id="hdCreatorFontLabel">Размер текста</span>
+            <div aria-labelledby="hdCreatorFontLabel" class="hd-cab-chips" role="group">
+              <button aria-pressed="true" class="hd-cab-chip active" data-hd-font-option="normal" onclick="hdCreatorSettingsFont('normal')" type="button">Обычный</button>
+              <button aria-pressed="false" class="hd-cab-chip" data-hd-font-option="large" onclick="hdCreatorSettingsFont('large')" type="button">Крупный</button>
+              <button aria-pressed="false" class="hd-cab-chip" data-hd-font-option="xlarge" onclick="hdCreatorSettingsFont('xlarge')" type="button">Очень крупный</button>
+            </div></div>
+          <label class="hd-cab-setting-row"><span>Язык интерфейса</span><select class="hd-cab-select" id="hdCreatorSettingLanguage" onchange="hdCreatorSettingsLanguage(this.value)"><option value="ru">Русский</option><option value="en">English</option></select></label>
+          <p class="hd-cab-panel-hint">Тема, язык и размер текста применяются сразу и сохраняются в этом браузере. Язык переводит заголовки и подписи кабинета архитектора; названия опросов, документы и данные профиля остаются такими, как заданы.</p>
+        </section>
+        <section class="hd-cab-panel" aria-labelledby="hdCreatorAccountTitle">
+          <div class="hd-cab-panel-head"><div><span class="hd-cab-panel-kicker">АККАУНТ</span><h2 id="hdCreatorAccountTitle">Сессия и роль</h2></div></div>
+          <div class="hd-cab-setting-row"><span>Почта</span><b class="hd-cab-setting-value" id="hdCreatorSettingEmail">—</b></div>
+          <div class="hd-cab-setting-row"><span>Роль</span><b class="hd-cab-setting-value" id="hdCreatorSettingRole">Архитектор опросов</b></div>
+          <div class="hd-cab-form-actions">
+            <button class="hd-cab-secondary" onclick="openRoleSelection()" type="button">Сменить роль</button>
+            <button class="hd-cab-danger" onclick="logoutUser()" type="button">Выйти</button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+</div>
+<div aria-hidden="true" class="modal-backdrop kb-backdrop" id="kbUploadModal">
+<div class="kb-modal" role="dialog" aria-modal="true" aria-labelledby="kbUploadHeading">
+  <button class="modal-close kb-modal-close" type="button" onclick="hdKbCloseUpload()" aria-label="Закрыть">×</button>
+  <header class="kb-modal-head">
+    <span class="dash-panel-kicker">База знаний</span>
+    <h2 id="kbUploadHeading">Отправить документ на проверку</h2>
+    <p>Документ привязывается к одному опросу и хранится в базе знаний. В ответах он участвует только после проверки администратором.</p>
+  </header>
+  <form class="kb-form" id="kbUploadForm" onsubmit="hdKbSubmitUpload(event)">
+    <label class="kb-field"><span>Опрос</span><select id="kbUploadSurvey" required><option value="">Нет доступных опросов</option></select></label>
+    <label class="kb-field"><span>Название документа</span><input id="kbUploadTitleInput" type="text" maxlength="200" placeholder="Методика оценки усталости, 2023"></label>
+    <label class="kb-field"><span>Файл</span><input id="kbUploadFile" type="file" required onchange="hdKbFilePicked()"></label>
+    <div class="kb-filedrop" id="kbFileInfo" hidden></div>
+    <p class="kb-form-note" id="kbUploadNote"></p>
+    <div class="kb-form-actions">
+      <button class="profile-cancel" type="button" onclick="hdKbCloseUpload()">Отмена</button>
+      <button class="btn-primary compact" type="submit" id="kbUploadSubmit">Отправить на проверку</button>
+    </div>
+  </form>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/storage.js" defer></script>
+<script src="js/scoring-engine.js" defer></script>
+<script src="js/app-state-dashboard.js" defer></script>
+<script src="js/app-builder-core.js" defer></script>
+<script src="js/app-creation-options-profile.js" defer></script>
+<script src="js/app-auth-and-roles.js" defer></script>
+<script src="js/app-analytics-and-platform.js" defer></script>
+<script src="js/app-creation-flow.js" defer></script>
+<script src="js/builder-interaction-polish.js" defer></script>
+<script src="js/builder-section-frame.js" defer></script>
+<script src="js/builder-section-connection-geometry.js" defer></script>
+<script src="js/builder-connection-routing.js" defer></script>
+<script src="js/builder-answer-routing.js" defer></script>
+<script src="js/builder-question-media-preview.js" defer></script>
+<script src="js/builder-question-settings.js" defer></script>
+<script src="js/builder-branching-scoring.js" defer></script>
+<script src="js/builder-advanced-functions.js" defer></script>
+<script src="js/builder-option-settings-dialog.js" defer></script>
+<script src="js/builder-dialog-behavior.js" defer></script>
+<script src="js/builder-medical-methodology.js" defer></script>
+<script src="js/kb-documents.js" defer></script>
+<script src="js/router.js" defer></script>
+</body></html>

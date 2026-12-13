@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>HealthDiary — 10 вариаций «Гербария»</title>
+<style>
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_semibold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Gelasio'; src: url('../app/src/main/res/font/gelasio_bold.ttf'); font-weight: 700; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #EBE8E1; font-family: 'Fira', 'Segoe UI', sans-serif; color: #2B2C29; padding: 20px 22px; }
+
+  h1 { font-family: 'Gelasio', Georgia, serif; font-size: 20px; margin: 0 0 4px; }
+  .sub { font-size: 12px; color: #6B6E66; margin: 0 0 14px; max-width: 1150px; line-height: 1.45; }
+
+  .grid { display: grid; grid-template-columns: repeat(5, 292px); gap: 16px 16px; }
+  .cell { width: 292px; }
+  .cap { display: flex; align-items: baseline; gap: 7px; margin: 0 2px 6px; }
+  .cap b { font-size: 12.5px; font-weight: 600; }
+  .cap i { font-style: normal; font-size: 10.5px; color: #7A7D74; }
+
+  .panel { position: relative; width: 292px; height: 556px; border-radius: 16px; overflow: hidden;
+           box-shadow: 0 8px 22px rgba(50,55,45,.13); background: #FCFAF5; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  .ghost { position: absolute; left: 15px; right: 15px; border-radius: 13px;
+           background: rgba(255, 253, 248, .96); border: 1px solid rgba(231, 225, 212, .95); }
+  .ghost.pale { background: rgba(233, 241, 235, .94); border-color: rgba(207, 220, 210, .9); }
+</style>
+</head>
+<body>
+
+<h1>«Гербарий» — 10 вариаций</h1>
+<p class="sub">
+  Один приём (листья-контуры на бумаге), разные тона и характер рисунка. В каждой ячейке — только фон;
+  белые плашки показывают, как поверх читается карточка.
+</p>
+
+<div class="grid" id="grid"></div>
+
+<script src="variants-data.js"></script>
+<script src="herbarium-data.js"></script>
+<script>
+const grid = document.getElementById('grid');
+
+HERBARIUM.forEach(v => {
+  const cell = document.createElement('div');
+  cell.className = 'cell';
+  cell.innerHTML = `
+    <div class="cap"><b>${v.name}</b><i>${v.note}</i></div>
+    <div class="panel">
+      <canvas></canvas>
+      <div class="ghost pale" style="top:88px;height:66px"></div>
+      <div class="ghost" style="top:178px;height:58px"></div>
+      <div class="ghost" style="top:262px;height:58px"></div>
+    </div>`;
+  grid.appendChild(cell);
+  drawBackground(cell.querySelector('canvas'), v);
+});
+</script>
+</body>
+</html>

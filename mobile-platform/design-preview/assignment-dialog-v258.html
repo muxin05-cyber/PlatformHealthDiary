@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<!--
+  Превью окон назначения v258 — статичная копия Compose-вёрстки
+  NewAssignmentDialog / AssignmentDetailsDialog. Цвета тёмной темы
+  (Color.kt / Theme.kt), размеры в dp = px при ширине экрана 390 px.
+  Это макет для глазной проверки, а не работающее приложение.
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Назначение опроса — v258</title>
+<style>
+  :root {
+    --bg: #17231D;
+    --surface: #203028;
+    --primary: #86AB96;
+    --on-primary: #17231D;
+    --primary-container: #314A3C;
+    --text: #F1F3EE;
+    --text-secondary: #B9C5BC;
+    --border: #3B4C42;
+    --surface-variant: #293A30;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0F1713;
+    display: flex; gap: 28px; align-items: flex-start; justify-content: center;
+    padding: 28px 22px 34px;
+    font-family: "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .frame { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .caption { font-size: 12px; line-height: 17px; color: #8FA396; text-align: center; max-width: 390px; }
+  .caption b { color: #CBD8CF; font-weight: 600; }
+  .phone {
+    position: relative; width: 390px; height: 844px; overflow: hidden;
+    border-radius: 22px; box-shadow: 0 0 0 1px #2B3A32; background: var(--bg);
+  }
+  .app-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(41,58,48,.55), transparent 200px), var(--bg);
+  }
+  .scrim {
+    position: absolute; inset: 0; background: rgba(0,0,0,.42);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .dialog {
+    width: 358px; background: var(--surface); border-radius: 28px; padding: 22px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .icon-circle {
+    width: 58px; height: 58px; border-radius: 50%; background: var(--primary-container);
+    display: grid; place-items: center;
+  }
+  .icon-circle svg { width: 28px; height: 28px; color: var(--primary); }
+  .dialog-title {
+    margin-top: 14px; font-size: 22px; line-height: 28px; font-weight: 600;
+    color: var(--text); text-align: center;
+  }
+  .content { margin-top: 18px; width: 100%; }
+
+  /* hero-плашка */
+  .hero { background: var(--primary-container); border-radius: 20px; padding: 14px 16px; }
+  .doctor { display: flex; align-items: center; }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%; background: var(--primary);
+    color: var(--on-primary); display: grid; place-items: center;
+    font-size: 15px; font-weight: 600; letter-spacing: .3px;
+  }
+  .doctor-text { margin-left: 11px; }
+  .doctor-label { font-size: 12px; line-height: 16px; color: rgba(241,243,238,.72); }
+  .doctor-name { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--text); }
+
+  /* v258: название опроса — 18 sp вместо 21 sp */
+  .hero-title { margin-top: 12px; font-size: 18px; line-height: 24px; font-weight: 500; color: var(--text); }
+  .hero-title.old { font-size: 21px; line-height: 27px; }
+  .hero-meta { margin-top: 5px; font-size: 12px; line-height: 16px; color: rgba(241,243,238,.78); }
+  .badges { margin-top: 11px; display: flex; gap: 8px; }
+  .badge { border-radius: 11px; padding: 4px 9px; font-size: 12px; line-height: 16px; font-weight: 500; }
+  .badge.filled { background: var(--primary); color: var(--on-primary); }
+  .badge.outline {
+    background: var(--primary-container); color: var(--primary);
+    border: 1px solid rgba(134,171,150,.45);
+  }
+
+  /* карточка фактов */
+  .facts {
+    margin-top: 12px; border-radius: 18px; border: 1px solid var(--border);
+    background: var(--surface); padding: 4px 14px;
+  }
+  .fact { display: flex; align-items: center; padding: 9px 0; }
+  .fact-icon {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--primary-container);
+    display: grid; place-items: center; color: var(--primary); flex: none;
+  }
+  .fact-icon svg { width: 17px; height: 17px; }
+  .fact-text { margin-left: 10px; }
+  .fact-label { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+  .fact-value { font-size: 16px; line-height: 22px; font-weight: 500; color: var(--text); margin-top: 1px; }
+
+  .description { margin-top: 14px; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+
+  .section-label { display: flex; align-items: center; gap: 7px; color: var(--primary); font-size: 14px; font-weight: 500; }
+  .section-label svg { width: 17px; height: 17px; }
+  .section-text { margin-top: 6px; font-size: 16px; line-height: 24px; color: var(--text); }
+  .instruction {
+    margin-top: 14px; border-radius: 18px; background: var(--surface-variant);
+    padding: 12px 14px;
+  }
+
+  /* кнопки */
+  .buttons { margin-top: 20px; display: flex; gap: 10px; width: 100%; }
+  .btn {
+    height: 50px; border-radius: 15px; font-size: 14px; font-weight: 600;
+    display: grid; place-items: center; flex: 1; letter-spacing: .1px;
+  }
+  .btn.outline { border: 1px solid #6C8477; color: var(--text); font-weight: 500; }
+  .btn.filled { background: var(--primary); color: var(--on-primary); }
+  .btn.block { flex: none; width: 100%; }
+  .buttons.column { flex-direction: column; gap: 10px; margin-top: 0; }
+  .hint {
+    margin-top: 18px; font-size: 11px; line-height: 16px; color: #7F9187; text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Было: v253 -->
+<div class="frame">
+  <div class="phone">
+    <div class="app-bg"></div>
+    <div class="scrim">
+      <div class="dialog">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+            <path d="M8 8h8M8 12h8M8 16h5"></path>
+          </svg>
+        </div>
+        <div class="dialog-title">Вам назначен опрос</div>
+        <div class="content">
+          <div class="hero">
+            <div class="doctor">
+              <div class="avatar">ПА</div>
+              <div class="doctor-text">
+                <div class="doctor-label">Назначил</div>
+                <div class="doctor-name">Петрова А.</div>
+              </div>
+            </div>
+            <div class="hero-title old">Дневник тревожности, 14 дней</div>
+            <div class="hero-meta">Неврология · Закрытый</div>
+            <div class="badges">
+              <div class="badge filled">Новый</div>
+              <div class="badge outline">14 вопросов</div>
+            </div>
+          </div>
+          <div class="facts">
+            <div class="fact">
+              <div class="fact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                  <path d="M8 3v4M16 3v4M3 11h18"></path>
+                </svg>
+              </div>
+              <div class="fact-text">
+                <div class="fact-label">Когда назначен</div>
+                <div class="fact-value">22.11.2026</div>
+              </div>
+            </div>
+          </div>
+          <div class="description">Заполняйте короткий дневник каждый вечер…</div>
+        </div>
+        <div class="buttons">
+          <div class="btn outline">Пройти</div>
+          <div class="btn filled">Позже</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="caption"><b>Было (v253).</b> Название 21 sp — три строки на 390 px, кнопки «Пройти»/«Позже».</div>
+</div>
+
+<!-- 2. Стало: сводка -->
+<div class="frame">
+  <div class="phone">
+    <div class="app-bg"></div>
+    <div class="scrim">
+      <div class="dialog">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+            <path d="M8 8h8M8 12h8M8 16h5"></path>
+          </svg>
+        </div>
+        <div class="dialog-title">Вам назначен опрос</div>
+        <div class="content">
+          <div class="hero">
+            <div class="doctor">
+              <div class="avatar">ПА</div>
+              <div class="doctor-text">
+                <div class="doctor-label">Назначил</div>
+                <div class="doctor-name">Петрова А.</div>
+              </div>
+            </div>
+            <div class="hero-title">Дневник тревожности, 14 дней</div>
+            <div class="hero-meta">Неврология · Закрытый</div>
+            <div class="badges">
+              <div class="badge filled">Новый</div>
+              <div class="badge outline">14 вопросов</div>
+            </div>
+          </div>
+          <div class="facts">
+            <div class="fact">
+              <div class="fact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                  <path d="M8 3v4M16 3v4M3 11h18"></path>
+                </svg>
+              </div>
+              <div class="fact-text">
+                <div class="fact-label">Когда назначен</div>
+                <div class="fact-value">22.11.2026</div>
+              </div>
+            </div>
+          </div>
+          <div class="description">Заполняйте короткий дневник каждый вечер…</div>
+        </div>
+        <div class="buttons">
+          <div class="btn outline">Позже</div>
+          <div class="btn filled">Подробнее</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="caption">
+    <b>Стало (v258), сводка.</b> Название — 18 sp / 24 sp (как название карточки списка),
+    hero-плашка, врач и бейджи на месте. Кнопки «Позже» и «Подробнее».
+  </div>
+</div>
+
+<!-- 3. Стало: подробности -->
+<div class="frame">
+  <div class="phone">
+    <div class="app-bg"></div>
+    <div class="scrim">
+      <div class="dialog">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+            <path d="M8 8h8M8 12h8M8 16h5"></path>
+          </svg>
+        </div>
+        <div class="dialog-title">Об опросе</div>
+        <div class="content">
+          <div class="buttons column">
+            <div class="btn filled block">Добавить в Мои опросы</div>
+            <div class="btn outline block">Отклонить</div>
+          </div>
+          <div style="height:16px"></div>
+          <div class="hero">
+            <div class="doctor">
+              <div class="avatar">ПА</div>
+              <div class="doctor-text">
+                <div class="doctor-label">Назначил</div>
+                <div class="doctor-name">Петрова А.</div>
+              </div>
+            </div>
+            <div class="hero-title">Дневник тревожности, 14 дней</div>
+            <div class="hero-meta">Неврология · Закрытый</div>
+            <div class="badges">
+              <div class="badge filled">Новый</div>
+              <div class="badge outline">14 вопросов</div>
+            </div>
+          </div>
+          <div class="facts">
+            <div class="fact">
+              <div class="fact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                  <path d="M8 3v4M16 3v4M3 11h18"></path>
+                </svg>
+              </div>
+              <div class="fact-text">
+                <div class="fact-label">Когда назначен</div>
+                <div class="fact-value">22.11.2026</div>
+              </div>
+            </div>
+            <div class="fact">
+              <div class="fact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
+                </svg>
+              </div>
+              <div class="fact-text">
+                <div class="fact-label">Вопросов</div>
+                <div class="fact-value">14 вопросов</div>
+              </div>
+            </div>
+          </div>
+          <div class="section-label" style="margin-top:14px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5h16M4 12h16M4 19h10"></path>
+            </svg>
+            Описание
+          </div>
+          <div class="section-text">Короткий дневник самонаблюдения: заполняйте его каждый вечер, чтобы врач видел динамику.</div>
+          <div class="instruction">
+            <div class="section-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+              Инструкция
+            </div>
+            <div class="section-text">Отвечайте за прошедший день, не пропускайте вопросы.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="caption">
+    <b>Стало (v258), «Подробнее».</b> Действия сверху: «Добавить в Мои опросы» и «Отклонить»;
+    ниже — врач, вопросы, когда назначен, описание и инструкция. На телефоне содержимое
+    прокручивается (видимая часть 420 dp). Тап мимо и «Назад» возвращают к сводке.
+  </div>
+</div>
+
+</body>
+</html>
+

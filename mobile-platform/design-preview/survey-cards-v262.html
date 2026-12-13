@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Карточки опросов — два оттенка зелёного и бейджи статуса (v262)</title>
+<!--
+  Макет для проверки глазами: карточки опросов после правки v262.
+
+  Два столбца (светлая и тёмная тема), ширина 390 px, px = dp.
+
+  Состояния:
+   • «К прохождению» — насыщенный зелёный фон + бейдж Pending
+     (тёмно-зелёная заливка, белый текст, 6.4:1);
+   • «Пройден» — спокойный приглушённый зелёный + бейдж Completed
+     (светло-зелёная заливка, тёмно-зелёный текст, 5.9:1);
+   • «Просрочен» — терракота + бейдж Overdue (5.7:1);
+   • «Мои опросы» — та же пара оттенков на большой карточке.
+
+  Контраст текста карточки (onSurface #292B28 на #DCEBDD / #F1F3EE на
+  #2C4838) — 11–13:1, заведомо выше AA.
+-->
+<style>
+  :root {
+    --bg: #F8F5ED;
+    --surface: #FFFDF8;
+    --outline: #E7E1D4;
+    --primary: #6F947F;
+    --secondary: #466957;
+    --text: #292B28;
+    --text-2: #646660;
+    --pending: #DCEBDD;
+    --completed: #EEF4EE;
+    --overdue: #F1E4DE;
+    --badge-pending-bg: #466957;
+    --badge-pending-fg: #FFFFFF;
+    --badge-completed-bg: #DCE8DF;
+    --badge-completed-fg: #466957;
+    --badge-overdue-bg: #F1E4DE;
+    --badge-overdue-fg: #7E4A3E;
+    --circle: #FFFDF8;
+    --accent-completed: #6F947F;
+    --accent-overdue: #9C5D4E;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 28px 26px 40px;
+    background: #EDE8DC;
+    color: var(--text);
+    font-family: "Fira Sans", "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .col { width: 390px; flex: none; }
+
+  .frame-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    color: #4A544C;
+    margin: 0 0 8px 4px;
+  }
+
+  .frame-title small {
+    display: block;
+    font-family: "Fira Sans", sans-serif;
+    font-size: 11.5px;
+    color: #7A8078;
+    margin-top: 2px;
+  }
+
+  .screen {
+    background: var(--bg);
+    border: 1px solid #DED7C7;
+    border-radius: 26px;
+    padding: 16px 20px 22px;
+    box-shadow: 0 10px 30px rgba(41, 43, 40, .12);
+  }
+
+  .screen h2 {
+    margin: 4px 0 12px;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 20px;
+    padding: 13px 13px 13px 15px;
+    margin-bottom: 12px;
+    min-height: 76px;
+    box-shadow: 0 2px 6px rgba(41, 43, 40, .06);
+  }
+
+  .card.pending { background: var(--pending); }
+  .card.completed { background: var(--completed); }
+  .card.overdue { background: var(--overdue); }
+
+  .circle {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--circle);
+    display: grid; place-items: center;
+    flex: none;
+    font-size: 16px;
+  }
+
+  .card.pending .circle { color: var(--primary); }
+  .card.completed .circle { color: var(--accent-completed); }
+  .card.overdue .circle { color: var(--accent-overdue); }
+
+  .body { flex: 1; min-width: 0; }
+
+  .title {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 22px;
+    color: var(--text);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .meta {
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .meta b { color: var(--primary); font-weight: 500; }
+
+  .badge {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 3px 9px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 500;
+  }
+
+  .badge.pending {
+    background: var(--badge-pending-bg);
+    color: var(--badge-pending-fg);
+  }
+
+  .badge.completed {
+    background: var(--badge-completed-bg);
+    color: var(--badge-completed-fg);
+  }
+
+  .badge.overdue {
+    background: var(--badge-overdue-bg);
+    color: var(--badge-overdue-fg);
+  }
+
+  .arrow {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--circle);
+    display: grid; place-items: center;
+    flex: none;
+    font-size: 14px;
+  }
+
+  .card.pending .arrow { color: var(--primary); }
+  .card.completed .arrow { color: var(--accent-completed); }
+  .card.overdue .arrow { color: var(--accent-overdue); }
+
+  /* ── Большая карточка «Мои опросы» ─────────────────────────── */
+  .big {
+    border-radius: 18px;
+    border: 1px solid var(--outline);
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+
+  .big.pending { background: var(--pending); }
+  .big.completed { background: var(--completed); }
+
+  .big h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 23px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .big .by {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .big .desc {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--text-2);
+  }
+
+  .big .facts {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+
+  .big .foot {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+
+  .big .foot .badge { margin-top: 0; }
+  .big .foot .spacer { flex: 1; }
+
+  /* ── Тёмная тема ───────────────────────────────────────────── */
+  .dark {
+    --bg: #17231D;
+    --surface: #203028;
+    --outline: #3B4C42;
+    --primary: #86AB96;
+    --secondary: #A8C4B2;
+    --text: #F1F3EE;
+    --text-2: #B9C5BC;
+    --pending: #2C4838;
+    --completed: #24332B;
+    --overdue: #3A2A24;
+    --badge-pending-bg: #86AB96;
+    --badge-pending-fg: #17231D;
+    --badge-completed-bg: #314A3C;
+    --badge-completed-fg: #F1F3EE;
+    --badge-overdue-bg: #3A2A24;
+    --badge-overdue-fg: #D79C88;
+    --circle: #203028;
+    --accent-completed: #86AB96;
+    --accent-overdue: #D79C88;
+    background: #17231D;
+    border-color: #3B4C42;
+  }
+
+  .legend {
+    width: 100%;
+    max-width: 830px;
+    font-size: 12.5px;
+    color: #55605A;
+    line-height: 19px;
+    background: #FBF9F2;
+    border: 1px solid #E4DECF;
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  .legend b { color: #2F3A33; }
+
+  .contrast {
+    width: 100%;
+    max-width: 830px;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    background: #FBF9F2;
+    border: 1px solid #E4DECF;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .contrast th, .contrast td {
+    text-align: left;
+    padding: 7px 12px;
+    border-bottom: 1px solid #E4DECF;
+  }
+
+  .contrast th { background: #F3EFE6; color: #2F3A33; font-weight: 600; }
+  .contrast tr:last-child td { border-bottom: none; }
+</style>
+</head>
+<body>
+
+  <!-- Светлая тема -->
+  <div class="col">
+    <p class="frame-title">1 · Главная — светлая тема
+      <small>насыщенный зелёный «к прохождению», приглушённый — «пройден»</small>
+    </p>
+    <div class="screen">
+      <h2>Сегодня</h2>
+
+      <div class="card pending">
+        <div class="circle">▤</div>
+        <div class="body">
+          <div class="title">Дневник самочувствия</div>
+          <div class="meta"><b>Самочувствие</b> · 02.12.2026 · 09:00</div>
+          <span class="badge pending">К прохождению</span>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+
+      <div class="card pending">
+        <div class="circle">▶</div>
+        <div class="body">
+          <div class="title">Опросник тревожности</div>
+          <div class="meta"><b>Психическое здоровье</b> · 02.12.2026</div>
+          <span class="badge pending">Начат</span>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+
+      <h2 style="margin-top:16px;">Пройдено</h2>
+
+      <div class="card completed">
+        <div class="circle">✓</div>
+        <div class="body">
+          <div class="title">Качество сна</div>
+          <div class="meta"><b>Сон</b> · 01.12.2026 · 21:15</div>
+          <span class="badge completed">Пройден</span>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+
+      <div class="card overdue">
+        <div class="circle">⏱</div>
+        <div class="body">
+          <div class="title">Боль в спине</div>
+          <div class="meta">Психическое здоровье · 28.11.2026</div>
+          <span class="badge overdue">Просрочен</span>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Тёмная тема -->
+  <div class="col">
+    <p class="frame-title">2 · Главная — тёмная тема
+      <small>те же роли, приглушённые оттенки; бейдж светлый с тёмным текстом</small>
+    </p>
+    <div class="screen dark">
+      <h2>Сегодня</h2>
+
+      <div class="card pending">
+        <div class="circle">▤</div>
+        <div class="body">
+          <div class="title">Дневник самочувствия</div>
+          <div class="meta"><b>Самочувствие</b> · 02.12.2026 · 09:00</div>
+          <span class="badge pending">К прохождению</span>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+
+      <div class="card pending">
+        <div class="circle">▶</div>
+        <div class="body">
+          <div class="title">Опросник тревожности</div>
+          <div class="meta"><b>Психическое здоровье</b> · 02.12.2026</div>
+          <span class="badge pending">Начат</span>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+
+      <h2 style="margin-top:16px;">Пройдено</h2>
+
+      <div class="card completed">
+        <div class="circle">✓</div>
+        <div class="body">
+          <div class="title">Качество сна</div>
+          <div class="meta"><b>Сон</b> · 01.12.2026 · 21:15</div>
+          <span class="badge completed">Пройден</span>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+
+      <div class="card overdue">
+        <div class="circle">⏱</div>
+        <div class="body">
+          <div class="title">Боль в спине</div>
+          <div class="meta">Психическое здоровье · 28.11.2026</div>
+          <span class="badge overdue">Просрочен</span>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Мои опросы -->
+  <div class="col">
+    <p class="frame-title">3 · «Мои опросы» — тот же язык
+      <small>подложка карточки по состоянию + бейдж в нижней строке</small>
+    </p>
+    <div class="screen">
+      <h2>Мои опросы</h2>
+
+      <div class="big pending">
+        <h3>Дневник самочувствия</h3>
+        <div class="by">Назначил врач: Иванова А. П.</div>
+        <div class="desc">Короткий ежедневный опрос о сне, боли и уровне энергии.</div>
+        <div class="facts">#100245 · закрытый · 7 вопросов</div>
+        <div class="facts">Первое прохождение: 02.12.2026</div>
+        <div class="foot">
+          <span class="badge pending">К прохождению</span>
+          <span class="spacer"></span>
+          <span>Изменён 02.12.2026</span>
+        </div>
+      </div>
+
+      <div class="big completed">
+        <h3>Качество сна</h3>
+        <div class="by">Назначил врач: Иванова А. П.</div>
+        <div class="desc">Опрос о сне за последние две недели.</div>
+        <div class="facts">#100231 · закрытый · 12 вопросов</div>
+        <div class="facts">Первое прохождение: 14.11.2026</div>
+        <div class="foot">
+          <span class="badge completed">Пройден</span>
+          <span class="spacer"></span>
+          <span>Изменён 01.12.2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <table class="contrast">
+    <tr>
+      <th>Пара</th><th>Светлая тема</th><th>Тёмная тема</th><th>Контраст</th>
+    </tr>
+    <tr>
+      <td>Бейдж «К прохождению»</td>
+      <td>#FFFFFF на #466957</td>
+      <td>#17231D на #86AB96</td>
+      <td>6.4:1 · 8.0:1</td>
+    </tr>
+    <tr>
+      <td>Бейдж «Пройден»</td>
+      <td>#466957 на #DCE8DF</td>
+      <td>#F1F3EE на #314A3C</td>
+      <td>5.9:1 · 8.6:1</td>
+    </tr>
+    <tr>
+      <td>Бейдж «Просрочен»</td>
+      <td>#7E4A3E на #F1E4DE</td>
+      <td>#D79C88 на #3A2A24</td>
+      <td>5.7:1 · 5.9:1</td>
+    </tr>
+    <tr>
+      <td>Текст карточки</td>
+      <td>#292B28 на #DCEBDD / #EEF4EE</td>
+      <td>#F1F3EE на #2C4838 / #24332B</td>
+      <td>12.3:1 · 11.1:1</td>
+    </tr>
+  </table>
+
+  <div class="legend">
+    <b>Что изменилось.</b> Раньше «к прохождению» и «пройденный» опрос
+    отличались почти ничем: первый был бежевым (<code>surfaceVariant</code>),
+    второй — пастельно-зелёным. Теперь активный опрос заметно зелёный,
+    пройденный — спокойный приглушённый зелёный, просроченный остался в
+    терракоте. У каждой карточки появился <b>бейдж состояния</b>
+    («К прохождению», «Начат», «Пройден», «Остановлен», «Просрочен») —
+    один и тот же компонент <code>StatusBadge</code> на Главной, в «Моих
+    опросах», в деталях опроса и в истории Статистики. Цвета вынесены в
+    семантические пары темы (<code>surveyCardPending()</code>,
+    <code>surveyCardCompleted()</code>, <code>badgePending*</code>,
+    <code>badgeCompleted*</code>, <code>badgeOverdue*</code>), контраст
+    проверен по WCAG AA (таблица выше) — в обеих темах.
+  </div>
+
+</body>
+</html>

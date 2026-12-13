@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthDiary — платформа опросов и аналитики</title>
+<meta name="description" content="HealthDiary — платформа опросов: конструктор и фабрика опросов, кабинет аналитика, база знаний с рекомендациями, мобильное приложение для пациента и защита данных.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" as="image" href="img/landing/patient-card.webp" fetchpriority="high">
+<script>
+/* v270: облегчённый режим для слабых машин. Класс hd-lite ставится на <html>
+   до первой отрисовки: 4 и меньше логических ядер, 4 ГБ памяти и меньше
+   (navigator.deviceMemory) или системное «уменьшить движение». Стили — новый
+   блок в конце css/08. Ручная проверка: localStorage.setItem(
+   'healthdiary_lite_mode_v1','1' | '0') и перезагрузка страницы. */
+(function(){
+  var lite=false;
+  try{
+    var manual=localStorage.getItem('healthdiary_lite_mode_v1');
+    if(manual==='1')lite=true;
+    else if(manual!=='0'){
+      var cores=Number(navigator.hardwareConcurrency)||8;
+      var memory=Number(navigator.deviceMemory)||8;
+      var still=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      lite=cores<=4||memory<=4||still;
+    }
+  }catch(e){}
+  if(lite)document.documentElement.classList.add('hd-lite');
+})();
+</script>
+<!-- Каскад 01→08: те же файлы, что @import в css/style.css, но без последовательных запросов.
+     css/style.css остаётся точкой входа-описанием и проверяется tools/check-project.mjs. -->
+<link rel="stylesheet" href="css/01-core-dashboard-builder.css">
+<link rel="stylesheet" href="css/02-auth-roles-create-analytics.css">
+<link rel="stylesheet" href="css/03-platform-and-builder-foundation.css">
+<link rel="stylesheet" href="css/04-profile-and-global-refinements.css">
+<link rel="stylesheet" href="css/05-design-system-and-canvas.css">
+<link rel="stylesheet" href="css/06-builder-connections.css">
+<link rel="stylesheet" href="css/07-question-settings-and-scoring.css">
+<link rel="stylesheet" href="css/08-medical-dialogs-and-final-overrides.css">
+</head>
+<body data-page="index">
+<div class="screen about-screen" id="aboutScreen">
+  <div class="about-visual-bg" aria-hidden="true"></div>
+  <main class="hd-land-shell">
+
+    <header class="hd-land-header">
+      <a class="hd-land-brand" href="index.html" aria-label="HealthDiary — о платформе">
+        <span class="hd-land-mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"></path><path d="M17 49C27 38 34 28 44 17"></path><path d="M28 38C22 38 17 35 14 30"></path></svg></span>
+        <span class="hd-land-brand-copy"><b>HealthDiary</b><small>Платформа опросов и аналитики</small></span>
+      </a>
+      <nav class="hd-land-header-nav" aria-label="Разделы страницы">
+        <a class="hd-land-header-link" href="#examples">Возможности</a>
+        <a class="hd-land-header-link" href="#screens">Экраны</a>
+        <a class="hd-land-header-link" href="#security">Безопасность</a>
+        <button class="hd-land-head-btn" onclick="openRoleSelection()" type="button">Выбрать роль <span aria-hidden="true">→</span></button>
+      </nav>
+    </header>
+
+    <section class="hd-land-hero" aria-labelledby="landHeroTitle">
+      <div class="hd-land-hero-copy">
+        <span class="hd-land-kicker">Платформа опросов HealthDiary</span>
+        <h1 id="landHeroTitle">Опросы для пациентов — от идеи до динамики в одном сервисе</h1>
+        <p class="hd-land-lead">HealthDiary — платформа для врачей: соберите опрос в визуальном конструкторе, назначьте его пациенту, а ответы соберутся в понятную историю и персональные рекомендации.</p>
+        <div class="hd-land-actions">
+          <button class="hd-land-cta" onclick="openRoleSelection()" type="button">Начать работу <span aria-hidden="true">→</span></button>
+          <a class="hd-land-cta-ghost" href="#examples">Посмотреть возможности</a>
+        </div>
+        <ul class="hd-land-points">
+          <li>Без программирования</li>
+          <li>Прохождение с телефона</li>
+          <li>Данные в России</li>
+        </ul>
+      </div>
+      <figure class="hd-land-shot">
+        <div class="hd-land-shot-bar" aria-hidden="true"><span></span><span></span><span></span><i>Карточка пациента</i></div>
+        <button class="hd-land-shot-open" type="button" aria-label="Открыть скриншот карточки пациента на весь экран" data-hd-shot-open>
+          <img src="img/landing/patient-card.webp" alt="Карточка пациента HealthDiary: шапка со счётчиками, профиль, медицина и наблюдение по опросу" width="1440" height="940" fetchpriority="high" decoding="async">
+        </button>
+        <figcaption>Пациент, его опросы и календарь прохождений — на одном экране.</figcaption>
+      </figure>
+    </section>
+
+    <section class="hd-land-section" id="screens" aria-labelledby="landScreensTitle">
+      <div class="hd-land-section-head">
+        <span class="hd-land-kicker">Экраны платформы</span>
+        <h2 id="landScreensTitle">Как это выглядит</h2>
+        <p>Два экрана, с которых начинается работа врача: кабинет аналитика и конструктор опросов. Нажмите на превью — снимок откроется целиком.</p>
+      </div>
+      <div class="hd-land-gallery">
+
+        <figure class="hd-land-gallery-item">
+          <button class="hd-land-gallery-trigger" type="button" data-hd-shot-open aria-label="Открыть снимок «Кабинет аналитика» на весь экран">
+            <img src="img/landing/analytics-home.webp" alt="Кабинет аналитика: сводка, новости кабинета и три графика общей аналитики" width="1440" height="1180" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="hd-land-gallery-copy"><b>Кабинет аналитика</b><span>Сводка кабинета, новости и три графика: пациенты, прохождения и доля завершённых — за 7 дней, 30 дней или за всё время.</span></figcaption>
+        </figure>
+
+        <figure class="hd-land-gallery-item">
+          <button class="hd-land-gallery-trigger" type="button" data-hd-shot-open aria-label="Открыть снимок «Конструктор опросов» на весь экран">
+            <img src="img/landing/builder.webp" alt="Конструктор опросов: разделы, вопросы на холсте, переход по ответу и панель настроек вопроса" width="1440" height="900" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="hd-land-gallery-copy"><b>Конструктор опросов</b><span>Разделы и вопросы на холсте, связи «ответ → вопрос», типы вопросов и предпросмотр глазами пациента.</span></figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <section class="hd-land-section" id="examples" aria-labelledby="landFeaturesTitle">
+      <div class="hd-land-section-head">
+        <span class="hd-land-kicker">Возможности</span>
+        <h2 id="landFeaturesTitle">Всё для опросов — в одном месте</h2>
+        <p>Конструктор, фабрика опросов, кабинет врача и советчик работают вместе: от первого вопроса до истории ответов и рекомендаций.</p>
+      </div>
+      <div class="hd-land-cards">
+
+        <article class="hd-land-card">
+          <span class="hd-land-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="7" rx="2"></rect><rect x="13.5" y="4" width="7" height="7" rx="2"></rect><rect x="3.5" y="13" width="7" height="7" rx="2"></rect><path d="M17 13.5v6M14 16.5h6"></path></svg></span>
+          <h3>Конструктор опросов</h3>
+          <p>Соберите опрос визуально: разделы, вопросы, варианты ответов, шкалы и картинки. Переход по ответу ведёт пациента к нужному следующему вопросу, а готовый опрос можно пройти в предпросмотре.</p>
+          <ul class="hd-land-tags"><li>Разделы</li><li>Вопросы</li><li>Шкалы</li><li>Картинки</li><li>Ветвления</li><li>Предпросмотр</li></ul>
+        </article>
+
+        <article class="hd-land-card">
+          <span class="hd-land-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5-8 4.5z"></path><path d="M4 12.5l8 4.5 8-4.5"></path><path d="M4 17.5l8 4.5 8-4.5"></path></svg></span>
+          <h3>Фабрика опросов</h3>
+          <p>Шаблоны экономят время, версии хранят историю правок, публикация открывает опрос пациентам. Опрос бывает публичным — его видно всем — или закрытым: тогда его назначают пациенту и при необходимости защищают кодом доступа. Расписание задаёт, как часто спрашивать: ежедневно, еженедельно, ежемесячно или несколько раз в день.</p>
+          <ul class="hd-land-tags"><li>Шаблоны</li><li>Версии</li><li>Публикация</li><li>Публичный и закрытый</li><li>Код доступа</li><li>Расписания</li></ul>
+        </article>
+
+        <article class="hd-land-card">
+          <span class="hd-land-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19v-7M10 19V6M15 19v-5M20 19V4"></path><path d="M3 21h18"></path></svg></span>
+          <h3>Кабинет аналитика</h3>
+          <p>Врач видит своих пациентов: добавляет их, открывает динамику и историю прохождений, оставляет заметки. Календарь прохождений показывает, в какие дни опрос завершён, а в какие — нет. Опросы, которые пациент удалил или срок которых истёк, не пропадают — они остаются в истории.</p>
+          <ul class="hd-land-tags"><li>Пациенты</li><li>Динамика</li><li>Календарь</li><li>История</li><li>Заметки</li></ul>
+        </article>
+
+        <article class="hd-land-card">
+          <span class="hd-land-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l1.6 4.2L18 9.8l-4.4 1.6L12 15.6l-1.6-4.2L6 9.8l4.4-1.6z"></path><path d="M18 15l.9 2.3 2.3.9-2.3.9L18 21.4l-.9-2.3-2.3-.9 2.3-.9z"></path></svg></span>
+          <h3>База знаний и анализ от ИИ</h3>
+          <p>Внутри платформы есть база знаний: документы по методикам проходят проверку, прежде чем попасть в неё. Разбор ответов от ИИ открывается из карточки пациента — по всем его опросам сразу, и опирается на факты из прохождений, а не на выдуманные баллы.</p>
+          <ul class="hd-land-tags"><li>База знаний</li><li>Проверка документов</li><li>Анализ от ИИ</li><li>Факты из ответов</li></ul>
+        </article>
+
+        <article class="hd-land-card">
+          <span class="hd-land-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg></span>
+          <h3>Мобильное приложение</h3>
+          <p>Пациент регистрируется, получает напоминания и проходит опрос с телефона. Если связи нет, ответы сохраняются на устройстве и догружаются позже.</p>
+          <ul class="hd-land-tags"><li>Регистрация</li><li>Напоминания</li><li>Офлайн</li><li>Догрузка ответов</li></ul>
+        </article>
+
+        <article class="hd-land-card">
+          <span class="hd-land-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 5 6v6c0 4 3 7 7 8.5 4-1.5 7-4.5 7-8.5V6z"></path><path d="m9.2 11.6 2 2 3.6-3.8"></path></svg></span>
+          <h3>Безопасность и приватность</h3>
+          <p>Данные передаются по HTTPS и хранятся в зашифрованном виде. У каждой роли свои права, а персональные данные — на серверах в России, по 152-ФЗ.</p>
+          <a class="hd-land-card-link" href="#security">Подробнее о безопасности <span aria-hidden="true">→</span></a>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="hd-land-section" id="app" aria-labelledby="landAppTitle">
+      <div class="hd-land-app">
+        <div class="hd-land-app-copy">
+          <span class="hd-land-kicker">Мобильное приложение</span>
+          <h2 id="landAppTitle">Пациент открывает приложение — и отвечает</h2>
+          <p>Опрос приходит на телефон: не нужно искать ссылку на компьютере. Ответы сразу попадают в кабинет врача.</p>
+          <ul class="hd-land-app-points">
+            <li><span><b>Регистрация.</b> Аккаунт и профиль создаются на телефоне.</span></li>
+            <li><span><b>Напоминания.</b> Приложение подскажет, когда пора ответить.</span></li>
+            <li><span><b>Офлайн.</b> Ответы сохранятся и догрузятся, когда вернётся связь.</span></li>
+          </ul>
+        </div>
+        <div class="hd-land-app-art">
+          <div class="hd-land-phone" aria-hidden="true">
+            <div class="hd-land-phone-screen">
+              <div class="hd-land-phone-top"><span>9:41</span><span>●●</span></div>
+              <div class="hd-land-phone-title">Как вы себя чувствуете?</div>
+              <div class="hd-land-phone-scale"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div>
+              <p class="hd-land-phone-note">Ответ помогает врачу.</p>
+              <div class="hd-land-phone-btn">Ответить →</div>
+            </div>
+          </div>
+          <div class="hd-land-qr">
+            <img src="healthdiary-mobile-qr.png" alt="QR-код мобильного приложения HealthDiary" width="370" height="370" loading="lazy" decoding="async">
+            <div class="hd-land-qr-copy"><b>Отсканируйте QR-код</b><span>и откройте приложение на телефоне</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hd-land-section" id="how" aria-labelledby="landHowTitle">
+      <div class="hd-land-section-head">
+        <span class="hd-land-kicker">Как это работает</span>
+        <h2 id="landHowTitle">Четыре шага от вопроса до результата</h2>
+        <p>Ничего не нужно программировать: все настройки — обычные поля и кнопки.</p>
+      </div>
+      <ol class="hd-land-steps">
+        <li class="hd-land-step">
+          <span class="hd-land-step-num" aria-hidden="true">01</span>
+          <h3>Создайте опрос</h3>
+          <p>Соберите вопросы в конструкторе или возьмите шаблон. Добавьте переходы по ответу и проверьте всё в предпросмотре.</p>
+        </li>
+        <li class="hd-land-step">
+          <span class="hd-land-step-num" aria-hidden="true">02</span>
+          <h3>Назначьте пациентам</h3>
+          <p>Опубликуйте опрос, выберите доступ и расписание. Пациент увидит его в приложении.</p>
+        </li>
+        <li class="hd-land-step">
+          <span class="hd-land-step-num" aria-hidden="true">03</span>
+          <h3>Пациент проходит</h3>
+          <p>Ответы можно дать с телефона в удобное время. Напоминания помогают не забыть, офлайн-ответы догружаются сами.</p>
+        </li>
+        <li class="hd-land-step">
+          <span class="hd-land-step-num" aria-hidden="true">04</span>
+          <h3>Смотрите результат</h3>
+          <p>В кабинете аналитика — ответы, динамика, журнал и календарь прохождений. «✦ ИИ-анализ» собирает общий разбор по всем опросам пациента из фактов ответов.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="hd-land-section" id="roles" aria-labelledby="landRolesTitle">
+      <div class="hd-land-section-head">
+        <span class="hd-land-kicker">Для кого</span>
+        <h2 id="landRolesTitle">Каждой роли — свой экран</h2>
+        <p>Доступ разделён по задачам: никто не видит лишнего.</p>
+      </div>
+      <div class="hd-land-roles">
+        <article class="hd-land-role">
+          <div class="hd-land-role-top">
+            <span class="hd-land-role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5-8 4.5z"></path><path d="M4 12.5l8 4.5 8-4.5"></path><path d="M4 17.5l8 4.5 8-4.5"></path></svg></span>
+            <div><b>Архитектор опросов</b><small>Создаёт опросы</small></div>
+          </div>
+          <p>Проектирует структуру и логику опроса, ведёт версии и публикацию, настраивает доступ и расписания.</p>
+        </article>
+        <article class="hd-land-role">
+          <div class="hd-land-role-top">
+            <span class="hd-land-role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19v-7M10 19V6M15 19v-5M20 19V4"></path><path d="M3 21h18"></path></svg></span>
+            <div><b>Врач</b><small>Кабинет аналитика</small></div>
+          </div>
+          <p>Ведёт своих пациентов, смотрит динамику и историю прохождений, оставляет заметки и получает рекомендации советчика.</p>
+        </article>
+        <article class="hd-land-role">
+          <div class="hd-land-role-top">
+            <span class="hd-land-role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg></span>
+            <div><b>Пациент</b><small>Мобильное приложение</small></div>
+          </div>
+          <p>Проходит опросы с телефона, получает напоминания и персональные рекомендации.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="hd-land-section hd-land-security" id="security" aria-labelledby="landSecurityTitle">
+      <div class="hd-land-section-head">
+        <span class="hd-land-kicker">Безопасность и приватность</span>
+        <h2 id="landSecurityTitle">Данные пациентов под защитой</h2>
+        <p>Платформа работает с чувствительной информацией, поэтому защита — часть базовых настроек, а не дополнительная опция.</p>
+      </div>
+      <div class="hd-land-sec-list">
+        <article class="hd-land-sec">
+          <span class="hd-land-sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg></span>
+          <h3>Шифрование</h3>
+          <p>Данные пациентов передаются и хранятся в зашифрованном виде.</p>
+        </article>
+        <article class="hd-land-sec">
+          <span class="hd-land-sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 5 6v6c0 4 3 7 7 8.5 4-1.5 7-4.5 7-8.5V6z"></path><path d="m9.2 11.6 2 2 3.6-3.8"></path></svg></span>
+          <h3>Защищённое соединение</h3>
+          <p>Сайт и приложение работают только по HTTPS.</p>
+        </article>
+        <article class="hd-land-sec">
+          <span class="hd-land-sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"></circle><path d="M3.5 20c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2"></path><path d="M16 6.2a3.2 3.2 0 0 1 0 6.2M17.5 20c-.2-1.9-.7-3.4-1.6-4.6 2.3-.6 4.3.7 4.6 4.6"></path></svg></span>
+          <h3>Разграничение ролей</h3>
+          <p>Архитектор, врач и пациент видят только то, что нужно для работы.</p>
+        </article>
+        <article class="hd-land-sec">
+          <span class="hd-land-sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-3.6 7-9V5.8L12 3 5 5.8V12c0 5.4 7 9 7 9z"></path><path d="M9 12h6M12 9v6"></path></svg></span>
+          <h3>Хранение в России</h3>
+          <p>Персональные данные хранятся на серверах в РФ в соответствии с 152-ФЗ.</p>
+        </article>
+      </div>
+      <p class="hd-land-sec-note">Ответы пациента видит его врач: врач работает со своими пациентами, а пациент — со своими опросами.</p>
+    </section>
+
+    <section class="hd-land-final" id="start" aria-labelledby="landStartTitle">
+      <div>
+        <h2 id="landStartTitle">Начните с одного опроса</h2>
+        <p>Создайте первый опрос, назначьте его пациенту — и посмотрите, как ответы складываются в понятную картину.</p>
+      </div>
+      <div class="hd-land-final-actions">
+        <button class="hd-land-cta" onclick="openRoleSelection()" type="button">Начать работу <span aria-hidden="true">→</span></button>
+        <a class="hd-land-final-link" href="roles.html">Вход и регистрация</a>
+      </div>
+    </section>
+
+    <footer class="hd-land-footer">
+      <span class="hd-land-footer-brand">HealthDiary</span>
+      <small>Платформа опросов и аналитики</small>
+      <nav class="hd-land-footer-nav" aria-label="Ссылки в подвале">
+        <a href="#examples">Возможности</a>
+        <a href="#screens">Экраны</a>
+        <a href="#security">Безопасность</a>
+        <a href="roles.html">Вход и регистрация</a>
+      </nav>
+    </footer>
+
+  </main>
+</div>
+<script src="js/storage.js" defer></script>
+<script src="js/app-state-dashboard.js" defer></script>
+<script src="js/app-builder-core.js" defer></script>
+<script src="js/app-creation-options-profile.js" defer></script>
+<script src="js/app-auth-and-roles.js" defer></script>
+<script src="js/app-analytics-and-platform.js" defer></script>
+<script src="js/app-creation-flow.js" defer></script>
+<script src="js/builder-interaction-polish.js" defer></script>
+<script src="js/builder-section-frame.js" defer></script>
+<script src="js/builder-section-connection-geometry.js" defer></script>
+<script src="js/builder-connection-routing.js" defer></script>
+<script src="js/builder-answer-routing.js" defer></script>
+<script src="js/builder-question-media-preview.js" defer></script>
+<script src="js/builder-question-settings.js" defer></script>
+<script src="js/builder-branching-scoring.js" defer></script>
+<script src="js/builder-advanced-functions.js" defer></script>
+<script src="js/builder-option-settings-dialog.js" defer></script>
+<script src="js/builder-dialog-behavior.js" defer></script>
+<script src="js/builder-medical-methodology.js" defer></script>
+<script src="js/router.js" defer></script>
+<dialog class="hd-shot-viewer" id="hdShotViewer" aria-label="Скриншот платформы HealthDiary">
+  <button class="hd-shot-viewer-close" type="button" data-hd-shot-close aria-label="Закрыть">×</button>
+  <!-- v298: у снимка просмотра нет собственного файла — src подставляется из
+       нажатого превью (см. скрипт ниже). Прозрачный 1×1 вместо прежнего
+       builder.webp: иначе один и тот же снимок был в разметке трижды. -->
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Скриншот платформы HealthDiary" decoding="async">
+  <p class="hd-shot-viewer-caption" data-hd-shot-caption></p>
+</dialog>
+<script>
+/* Просмотр снимков: один диалог на все кнопки [data-hd-shot-open] — снимок
+   берётся из нажатой картинки (src и alt), подпись — из figcaption рядом.
+   Закрытие: крестик, Esc (нативное поведение <dialog>), клик мимо снимка. */
+(function () {
+  var viewer = document.getElementById('hdShotViewer');
+  if (!viewer) return;
+  var image = viewer.querySelector('img');
+  var caption = viewer.querySelector('[data-hd-shot-caption]');
+  var closeButton = viewer.querySelector('[data-hd-shot-close]');
+  var lastFocused = null;
+
+  function captionHtml(trigger) {
+    var source = trigger.querySelector('img');
+    var text = source ? (source.alt || '') : '';
+    var figure = trigger.closest ? trigger.closest('figure') : null;
+    var copy = figure ? figure.querySelector('.hd-land-gallery-copy') : null;
+    if (copy) {
+      var title = copy.querySelector('b');
+      var note = copy.querySelector('span');
+      return '<b>' + (title ? title.textContent : '') + '</b>'
+        + (note ? '<span>' + note.textContent + '</span>' : '');
+    }
+    var plain = figure ? figure.querySelector('figcaption') : null;
+    if (plain && plain.textContent.trim()) return '<span>' + plain.textContent.trim() + '</span>';
+    return text ? '<span>' + text + '</span>' : '';
+  }
+
+  function open(trigger) {
+    var source = trigger.querySelector('img');
+    if (image && source) {
+      image.src = source.currentSrc || source.src;
+      image.alt = source.alt || 'Скриншот платформы HealthDiary';
+    }
+    if (caption) caption.innerHTML = captionHtml(trigger);
+    lastFocused = document.activeElement;
+    if (typeof viewer.showModal === 'function') viewer.showModal();
+    else viewer.setAttribute('open', '');
+    if (closeButton) closeButton.focus();
+    document.documentElement.style.overflow = 'hidden';
+  }
+
+  function close() {
+    if (typeof viewer.close === 'function') viewer.close();
+    else viewer.removeAttribute('open');
+    document.documentElement.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    lastFocused = null;
+  }
+
+  document.addEventListener('click', function (event) {
+    var trigger = event.target && event.target.closest ? event.target.closest('[data-hd-shot-open]') : null;
+    if (!trigger) return;
+    event.preventDefault();
+    open(trigger);
+  });
+  if (closeButton) closeButton.addEventListener('click', close);
+  viewer.addEventListener('click', function (event) {
+    if (event.target === viewer) close();
+  });
+  viewer.addEventListener('close', function () {
+    document.documentElement.style.overflow = '';
+  });
+})();
+</script>
+</body>
+</html>

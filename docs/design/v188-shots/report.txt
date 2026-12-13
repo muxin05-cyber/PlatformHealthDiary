@@ -1,0 +1,56 @@
+Chrome Chrome/156.0.8078.73
+OK   вход врачом :: {"ok":true}
+OK   список пациентов из API :: [""]
+screenshot: 00-analytics-1440.png
+OK   ответы прохождений загружены (9 запросов) :: 9
+OK   экран опроса открыт, без заглушки и без кнопки старой динамики :: {"view":"survey","back":"← К пациенту","title":"Демо: сон и самочувствие","meta":"Назначен врачом · заполняет пациент","status":"В процессе","statusFont":"11.5px","stats":[{"label":"Прохождений","value":"9"},{"label":"Завершено","value":"2"},{"label":"Средняя заполненность","value":"22%"},{"label":"Последняя дата","value":"01.11.2026"}],"buttons":[{"text":"Журнал прохождений","disabled":false},{"text":"Провести опрос на приёме","disabled":true},{"text":"Назначить опрос","disabled":false}],"note":"Опрос заполняет пациент. Провести его на приёме нельзя — кнопка доступна для опросов, которые заполняет врач.","noteId":"hdSurveyRunNote","describedBy":"hdSurveyRunNote","stub":false,"oldDashboard":0,"hint":"Последнее прохождение — 1 нояб., 20:00: 0 из 3 ответов. Всего 9 прохождений, завершено 2."}
+OK   заголовок, источник и статус :: {"view":"survey","back":"← К пациенту","title":"Демо: сон и самочувствие","meta":"Назначен врачом · заполняет пациент","status":"В процессе","statusFont":"11.5px","stats":[{"label":"Прохождений","value":"9"},{"label":"Завершено","value":"2"},{"label":"Средняя заполненность","value":"22%"},{"label":"Последняя дата","value":"01.11.2026"}],"buttons":[{"text":"Журнал прохождений","disabled":false},{"text":"Провести опрос на приёме","disabled":true},{"text":"Назначить опрос","disabled":false}],"note":"Опрос заполняет пациент. Провести его на приёме нельзя — кнопка доступна для опросов, которые заполняет врач.","noteId":"hdSurveyRunNote","describedBy":"hdSurveyRunNote","stub":false,"oldDashboard":0,"hint":"Последнее прохождение — 1 нояб., 20:00: 0 из 3 ответов. Всего 9 прохождений, завершено 2."}
+OK   общая статистика: 4 карточки :: [{"label":"Прохождений","value":"9"},{"label":"Завершено","value":"2"},{"label":"Средняя заполненность","value":"22%"},{"label":"Последняя дата","value":"01.11.2026"}]
+OK   кнопки экрана и disabled «Провести опрос на приёме» :: [{"text":"Журнал прохождений","disabled":false},{"text":"Провести опрос на приёме","disabled":true},{"text":"Назначить опрос","disabled":false}]
+OK   подпись вместо тоста у недоступной кнопки :: {"note":"Опрос заполняет пациент. Провести его на приёме нельзя — кнопка доступна для опросов, которые заполняет врач.","id":"hdSurveyRunNote","describedBy":"hdSurveyRunNote"}
+OK   статус в шапке — 11.5px, не 10px :: "11.5px"
+OK   динамика: 3 вопроса с текстом и типом :: {"count":3,"kinds":["Выбор варианта","Шкала","Текст"],"texts":["Как вы спали?","Оцените качество сна","Что вас беспокоило ночью?"],"last":["Последний ответПлохо26.10.2026","Последний ответ126.10.2026","Последний ответИт26.10.2026"],"bars":[{"label":"Хорошо","value":"1 · 50%"},{"label":"Плохо","value":"1 · 50%"}],"dots":2,"line":true,"axis":["24.10","26.10"],"axisFont":"12px","values":["Ит26.10.2026","Немного болела голова24.10.2026"],"hint":"История собрана по всем прохождениям этого опроса: вопросы сопоставлены по тексту, поэтому видны ответы каждого дня.","rawJson":false}
+OK   последние ответы по вопросам :: ["Последний ответПлохо26.10.2026","Последний ответ126.10.2026","Последний ответИт26.10.2026"]
+OK   варианты: распределение полосами 1/50% и 1/50% :: [{"label":"Хорошо","value":"1 · 50%"},{"label":"Плохо","value":"1 · 50%"}]
+OK   шкала: график из двух точек, подписи дат 12px :: {"dots":2,"axis":["24.10","26.10"],"font":"12px"}
+OK   текст: последние значения с датами :: ["Ит26.10.2026","Немного болела голова24.10.2026"]
+OK   нет сырого JSON в динамике :: false
+OK   вопрос без ответов показывает «Нет ответов» :: {"noAnswer":"Нет ответов","allEmpty":{"empties":3,"hint":"В этом опросе ещё нет ни одного ответа: все прохождения пустые. Заполненные ответы появятся здесь."},"restoredBars":2}
+OK   все прохождения пустые: «Нет ответов» и пояснение :: {"empties":3,"hint":"В этом опросе ещё нет ни одного ответа: все прохождения пустые. Заполненные ответы появятся здесь."}
+OK   после проверки пустых состояний динамика восстановлена :: 2
+OK   журнал: все 9 прохождений, дата/статус/answered/respondent :: {"view":"journal","back":"← К опросу","count":9,"first":{"date":"01.11.2026","time":"20:00","status":"В процессе","answered":"0 из 3","respondent":"заполняет пациент"},"completed":2,"empty":null,"overflowX":false}
+OK   «Назад» из журнала ведёт к опросу :: "← К опросу"
+OK   журнал без горизонтального скролла :: false
+screenshot: 01-journal-1440.png
+OK   ответы из журнала: 3 вопроса и значения :: {"view":"answers","back":"← К журналу","questions":3,"values":["Плохо","1","Ит"],"head":"Ответы 3 из 3"}
+OK   «Назад» из ответов ведёт к журналу :: "← К журналу"
+screenshot: 02-answers-1440.png
+OK   возвраты journal → survey не повторяют запросы ответов :: {"before":9,"after":9}
+OK   clinician-опрос: кнопка приёма доступна, patient-опрос: disabled + подпись :: {"before":{"canRun":false},"enabled":{"disabled":false,"note":false},"disabled":{"disabled":true,"note":true}}
+OK   «Назначить опрос» открывается поверх экрана опроса :: {"open":true,"screen":true,"view":"survey","title":"Демо Пациент","favorites":true}
+OK   Esc закрывает модалку, экран опроса остаётся :: {"modal":0,"screen":true,"survey":true,"view":"survey"}
+OK   повторное открытие опроса не перезапрашивает ответы :: {"before":9,"after":9,"cacheInfo":{"status":"ready","count":9,"loaded":9,"failed":0}}
+OK   ошибка API: сообщение и «Повторить» :: {"text":"Сервер недоступен","retry":true,"hint":null}
+screenshot: 03-error-retry-1440.png
+OK   «Повторить» перезагружает динамику (9 запросов) :: {"before":9,"after":18}
+OK   адаптив 390px: экран опроса без горизонтального скролла :: {"docOverflowX":false,"screenOverflowX":false,"bodyOverflowX":false,"statsCols":"165px 165px","actionWidths":[342,342,342],"axisFont":"12px","questionWidth":342,"bodyWidth":390}
+OK   адаптив 390px: подписи дат 12px :: "12px"
+OK   390px: кнопки опроса на всю ширину :: [342,342,342]
+screenshot: 04-survey-390.png
+screenshot: 06-survey-390-full.png
+OK   390px: журнал без горизонтального скролла :: {"docOverflowX":false,"screenOverflowX":false,"bodyOverflowX":false,"rowWidth":342,"bodyWidth":390,"cols":"232.281px 73.7188px"}
+screenshot: 05-journal-390.png
+OK   адаптив 768px: экран опроса без горизонтального скролла :: {"docOverflowX":false,"screenOverflowX":false,"bodyOverflowX":false,"statsCols":"164.5px 164.5px 164.5px 164.5px","actionWidths":[166,197,134],"axisFont":"12px","questionWidth":694,"bodyWidth":768}
+OK   адаптив 768px: подписи дат 12px :: "12px"
+screenshot: 04-survey-768.png
+OK   768px: журнал без горизонтального скролла :: {"docOverflowX":false,"screenOverflowX":false,"bodyOverflowX":false,"rowWidth":694,"bodyWidth":768,"cols":"96px 92px 436px 14px"}
+screenshot: 05-journal-768.png
+OK   адаптив 1440px: экран опроса без горизонтального скролла :: {"docOverflowX":false,"screenOverflowX":false,"bodyOverflowX":false,"statsCols":"275.5px 275.5px 275.5px 275.5px 0px 0px 0px","actionWidths":[166,197,134],"axisFont":"12px","questionWidth":1138,"bodyWidth":1440}
+OK   адаптив 1440px: подписи дат 12px :: "12px"
+screenshot: 04-survey-1440.png
+screenshot: 06-survey-1440-full.png
+OK   Tab зациклен, Esc из опроса ведёт к пациенту :: {"wrapped":true,"view":"overview","overview":true}
+OK   Esc закрывает карточку, фокус возвращается на строку пациента :: {"closed":true,"row":true}
+OK   нет ошибок JS в коде экрана опроса :: []
+консоль: всего ошибок 3, по экрану опроса 0
+фоновые: ["exception: Uncaught TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31","exception: Uncaught TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31","exception: Uncaught TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31"]

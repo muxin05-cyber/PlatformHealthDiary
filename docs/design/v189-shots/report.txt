@@ -1,0 +1,69 @@
+Chrome Chrome/156.0.8078.73
+OK   вход врачом :: {"ok":true}
+OK   фон кабинета — sage/green градиент, не кремовый :: {"shell":"radial-gradient(1100px 620px at 92% -12%, rgba(197, 220, 203, 0.55) 0%, rgba(197, 220, 203, 0) 62%), radial-gradient(900px 560px at -8% 104%, rgba(203, 224, 209, 0.5) 0%, rgba(203,","sidebar":"linear-gradient(rgba(226, 239, 227, 0.96) 0%, rgba(232, 243, 232, 0.94) 58%, rgba(220, 235, 222, 0.96) 100%)"}
+OK   карточки белые с тонкой sage-рамкой и радиусом :: {"shellBg":"radial-gradient(1100px 620px at 92% -12%, rgba(197, 220, 203, 0.55) 0%, rgba(197, 220, 203, 0) 62%), radial-gradient(900px 560px at -8% 104%, rgba(203, 224, 209, 0.5) 0%, rgba(203, 224, 209, 0) 60%), linear-gradient(158deg, rgb(220, 235, 224) 0%, rgb(230, 241, 231) 44%, rgb(244, 248, 243) 100%)","shellColor":"rgb(244, 248, 243)","sidebarBg":"linear-gradient(rgba(226, 239, 227, 0.96) 0%, rgba(232, 243, 232, 0.94) 58%, rgba(220, 235, 222, 0.96) 100%)","headerBg":"linear-gradient(rgba(240, 247, 240, 0.96) 58%, rgba(240, 247, 240, 0.78))","cardBg":"rgb(255, 255, 255)","cardBorder":"rgb(220, 231, 220)","cardRadius":"18px","statBg":"rgb(255, 255, 255)","h1Font":"\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif","h1Weight":"600","panelFont":"\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif","statFont":"\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif","softFont":"\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif"}
+OK   шрифты — переменные конструктора (display/soft) :: {"h1":"\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif","panel":"\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif","stat":"\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif"}
+OK   по умолчанию открыта рабочая таблица «Пациенты», не главная :: {"homeHidden":true,"patientsHidden":false,"title":"Пациенты и прохождения","nav":true}
+screenshot: 02-patients-1440.png
+OK   «Главная» показывает отдельную секцию, «Пациенты» скрыта :: {"homeHidden":false,"patientsHidden":true,"title":"Главная","navHome":true,"hello":"Здравствуйте, Демо-врач","status":"В кабинете 1 пациент, 9 прохождений; завершено 2.","actions":["Найти пациента","Мои опросы","Настройки"],"counters":["1","9","2","1"],"countersLabels":["Всего пациентов","Пройдено опросов","Завершено","Активные сейчас"],"rows":[{"name":"Демо Пациент","survey":"Демо: сон и самочувствие","status":"В процессе"}],"attention":[{"name":"Демо Пациент","status":"В процессе"}],"patientsGreeting":false}
+OK   приветствие врача и короткий статус :: {"hello":"Здравствуйте, Демо-врач","status":"В кабинете 1 пациент, 9 прохождений; завершено 2."}
+OK   4 сводных счётчика — навигационная сводка :: {"counters":["1","9","2","1"],"labels":["Всего пациентов","Пройдено опросов","Завершено","Активные сейчас"]}
+OK   быстрые действия: Найти пациента / Мои опросы / Настройки :: ["Найти пациента","Мои опросы","Настройки"]
+OK   последние пациенты: 1 строка из API :: [{"name":"Демо Пациент","survey":"Демо: сон и самочувствие","status":"В процессе"}]
+OK   «Требуют внимания» — незавершённое последнее прохождение :: [{"name":"Демо Пациент","status":"В процессе"}]
+OK   на «Пациентах» нет дубля приветствия :: false
+screenshot: 01-home-1440.png
+OK   «Найти пациента» открывает «Пациентов» и фокусирует поиск :: {"homeHidden":true,"patientsHidden":false,"focused":"clientSearch","title":"Пациенты и прохождения"}
+OK   пункт сайдбара и заголовок — «Мои опросы» :: {"title":"Мои опросы","kicker":"МОИ ОПРОСЫ","navLabel":"Мои опросы","className":"hd-cab-view hd-cab-library-only","tabsDisplay":"none","profileDisplay":"none","settingsDisplay":"none","libPanelDisplay":"flex","libHidden":false,"libText":"МОИ ОПРОСЫ\nИзбранное и доступные опросы\n★ Избранное\n⌕ Глобальный поиск\n🔑 Ввести код\n\nОпросы, которые вы добавили в избранное. Они показываются первыми при назначении пациенту.\n\nВ избранном пока пусто. Нажмите «☆ В избранное» у опроса в «Глобальном поиске» — он появится здесь и будет первым при назначении пациенту.","listText":"В избранном пока пусто. Нажмите «☆ В избранное» у опроса в «Глобальном поиске» — он появится здесь и будет первым при назначении пациенту.","doctorVisible":false,"firstName":""}
+OK   вкладки профиля/библиотеки/настроек скрыты, профиль врача не показан :: {"title":"Мои опросы","kicker":"МОИ ОПРОСЫ","navLabel":"Мои опросы","className":"hd-cab-view hd-cab-library-only","tabsDisplay":"none","profileDisplay":"none","settingsDisplay":"none","libPanelDisplay":"flex","libHidden":false,"libText":"МОИ ОПРОСЫ\nИзбранное и доступные опросы\n★ Избранное\n⌕ Глобальный поиск\n🔑 Ввести код\n\nОпросы, которые вы добавили в избранное. Они показываются первыми при назначении пациенту.\n\nВ избранном пока пусто. Нажмите «☆ В избранное» у опроса в «Глобальном поиске» — он появится здесь и будет первым при назначении пациенту.","listText":"В избранном пока пусто. Нажмите «☆ В избранное» у опроса в «Глобальном поиске» — он появится здесь и будет первым при назначении пациенту.","doctorVisible":false,"firstName":""}
+OK   библиотека открыта и инициализирована :: {"list":"В избранном пока пусто. Нажмите «☆ В избранное» у опроса в «Глобальном поиске» — он появится здесь и будет первым при назначении пациенту.","panel":"flex"}
+OK   документ врача не дублируется в «Моих опросах» :: ""
+OK   «Глобальный поиск» открывает строку поиска и не теряет фокус :: {"opened":true,"searchVisible":true,"focused":true,"hint":"Публичные опросы видны всем врачам, закрытые чужие открываются вводом кода доступа. Поиск по названию, автору или точному ID.","rows":1,"list":"Демо: сон и самочувствие\nID 111111 · Демо-врач · Публичный · 3 вопроса · Опубликован\n☆ В избранное"}
+OK   возврат в «Избранное» работает :: {"searchHidden":true,"active":["★ Избранное"],"list":"В избранном пока пусто. Нажмите «☆ В избранное» у опроса в «Глобальном поиске» —"}
+screenshot: 03-library-1440.png
+OK   «Настройки» открывают профиль врача с вкладками :: {"title":"Настройки кабинета","className":"hd-cab-view","tabsDisplay":"inline-flex","profileDisplay":"none","settingsDisplay":"flex","headings":["Оповещения кабинета","Тема и язык","Сессия и роль"]}
+screenshot: 04-settings-1440.png
+OK   профиль врача открывается из меню и остаётся в «Настройках»/вкладках :: {"title":"Профиль врача","tabsDisplay":"inline-flex","profileDisplay":"flex","heading":"Данные врача","name":"Имя не указано"}
+OK   yesno — отдельный вид «Да / Нет», не «Текст» :: {"kind":"yesno","type":"Да / Нет","sides":[{"label":"Да","percent":"33%","count":"1 ответ"},{"label":"Нет","percent":"33%","count":"1 ответ"}],"stack":["is-yes:33%","is-other:34%","is-no:33%"],"legend":["Да — 1","Нет — 1","Другое — 1"],"foot":"3 ответа · последний ответ 26.10.2026","unknown":"Не вошли в «Да/Нет»: «Иногда» — 1","rawText":false,"hasLast":false,"choiceKind":"yesno","choiceType":"Да / Нет","choiceSides":["100%","0%"],"emptyKind":"yesno","emptyType":"Да / Нет","emptyText":"Нет ответов","blocks":6}
+OK   большие проценты и количество ответов: Да 33 % / Нет 33 % :: [{"label":"Да","percent":"33%","count":"1 ответ"},{"label":"Нет","percent":"33%","count":"1 ответ"}]
+OK   stacked-полоса: Да + Другое + Нет :: ["is-yes:33%","is-other:34%","is-no:33%"]
+OK   подпись «3 ответа», дата последнего и неизвестное значение сохранено :: {"kind":"yesno","type":"Да / Нет","sides":[{"label":"Да","percent":"33%","count":"1 ответ"},{"label":"Нет","percent":"33%","count":"1 ответ"}],"stack":["is-yes:33%","is-other:34%","is-no:33%"],"legend":["Да — 1","Нет — 1","Другое — 1"],"foot":"3 ответа · последний ответ 26.10.2026","unknown":"Не вошли в «Да/Нет»: «Иногда» — 1","rawText":false,"hasLast":false,"choiceKind":"yesno","choiceType":"Да / Нет","choiceSides":["100%","0%"],"emptyKind":"yesno","emptyType":"Да / Нет","emptyText":"Нет ответов","blocks":6}
+OK   choice с вариантами Да/Нет распознан как «Да / Нет» :: {"kind":"yesno","type":"Да / Нет","sides":["100%","0%"]}
+OK   yesno без ответов — «Нет ответов» и подпись типа :: {"kind":"yesno","type":"Да / Нет","text":"Нет ответов"}
+screenshot: 05-survey-yesno-1440.png
+screenshot: 06-survey-yesno-1440-full.png
+OK   адаптив 390px: главная без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"actions":[336,336,336],"heroWidth":366,"mainWidth":390,"gridCols":"366px"}
+screenshot: 07-home-390.png
+OK   адаптив 390px: пациенты без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"rowWidth":336,"tableWidth":336,"toolbarWidth":366,"mainWidth":390}
+screenshot: 08-patients-390.png
+OK   адаптив 390px: «Мои опросы» без скролла и без вкладок :: {"docOverflowX":false,"shellOverflowX":false,"libWidth":366,"mainWidth":390,"tabsDisplay":"none","rowWidths":[]}
+screenshot: 09-library-390.png
+OK   адаптив 390px: настройки без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"panelWidth":366,"panelHeight":337,"toggles":3}
+screenshot: 10-settings-390.png
+OK   390px: статистика «Да / Нет» без горизонтального скролла :: {"docOverflowX":false,"screenOverflowX":false,"blockWidth":342,"bodyWidth":390,"sidesCols":"153px 153px"}
+screenshot: 11-survey-yesno-390.png
+OK   адаптив 768px: главная без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"actions":[153,129,120],"heroWidth":736,"mainWidth":768,"gridCols":"736px"}
+screenshot: 07-home-768.png
+OK   адаптив 768px: пациенты без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"rowWidth":706,"tableWidth":706,"toolbarWidth":736,"mainWidth":768}
+screenshot: 08-patients-768.png
+OK   адаптив 768px: «Мои опросы» без скролла и без вкладок :: {"docOverflowX":false,"shellOverflowX":false,"libWidth":736,"mainWidth":768,"tabsDisplay":"none","rowWidths":[]}
+screenshot: 09-library-768.png
+OK   адаптив 1024px: главная без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"actions":[153,129,120],"heroWidth":722,"mainWidth":788,"gridCols":"722.469px"}
+screenshot: 07-home-1024.png
+OK   адаптив 1024px: пациенты без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"rowWidth":686,"tableWidth":686,"toolbarWidth":722,"mainWidth":788}
+screenshot: 08-patients-1024.png
+OK   адаптив 1024px: «Мои опросы» без скролла и без вкладок :: {"docOverflowX":false,"shellOverflowX":false,"libWidth":722,"mainWidth":788,"tabsDisplay":"none","rowWidths":[]}
+screenshot: 09-library-1024.png
+OK   адаптив 1024px: настройки без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"panelWidth":722,"panelHeight":309,"toggles":3}
+screenshot: 10-settings-1024.png
+OK   адаптив 1440px: главная без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"actions":[153,129,120],"heroWidth":1124,"mainWidth":1204,"gridCols":"646.328px 461.656px"}
+screenshot: 07-home-1440.png
+OK   адаптив 1440px: пациенты без горизонтального скролла :: {"docOverflowX":false,"shellOverflowX":false,"rowWidth":736,"tableWidth":736,"toolbarWidth":1124,"mainWidth":1204}
+screenshot: 08-patients-1440.png
+OK   адаптив 1440px: «Мои опросы» без скролла и без вкладок :: {"docOverflowX":false,"shellOverflowX":false,"libWidth":1124,"mainWidth":1204,"tabsDisplay":"none","rowWidths":[]}
+screenshot: 09-library-1440.png
+OK   «Ввести код» открывается и закрывается Esc, библиотека и фокус остаются :: {"modal":{"open":true,"input":true,"title":"Закрытый опрос"},"modalClosed":{"open":0,"library":true,"focusInside":true}}
+OK   без серверной сессии главная показывает честные пустые состояния :: {"status":"Демонстрационный режим: данные пациентов появятся после входа через сервер.","recent":"Нет данных с сервера\nПодключитесь к серверу, чтобы увидеть последних пациентов.","attention":"Нет данных с сервера\nНезавершённые прохождения появятся после входа под аккаунтом врача.","rows":0}
+OK   нет ошибок JS в коде кабинета :: []
+консоль: всего ошибок 4, по кабинету 0
+фоновые: ["exception: Uncaught TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31","exception: Uncaught TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31","exception: Uncaught TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31"]

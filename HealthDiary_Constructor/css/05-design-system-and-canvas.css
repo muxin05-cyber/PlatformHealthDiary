@@ -1,0 +1,625 @@
+/* HealthDiary stylesheet part: Unified design palette, builder geometry and canvas-related visual rules.
+ * Imported in cascade order by style.css.
+ */
+/* ================= v56 — unified HealthDiary design system ================= */
+:root{
+  --soft-font:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --display-font:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --ui-body:15.5px;
+  --ui-small:12.5px;
+  --ui-label:13px;
+  --ui-button:15px;
+  --ui-title:34px;
+  --ui-section:27px;
+  --ui-card-title:19px;
+  --ui-control-h:48px;
+}
+
+html,body{
+  font-family:var(--soft-font)!important;
+  font-size:16px!important;
+  line-height:1.45;
+  color:var(--graphite);
+}
+body *, body *::before, body *::after{
+  font-family:var(--soft-font)!important;
+}
+.brand-name,
+.mini-brand,
+.about-v30-brand b,
+.login-brand .brand-name,
+.about-v30-section-head h2,
+.about-v30-role-copy h2,
+.about-mobile-wide h2,
+.about-v30-hero h1,
+#loginScreen .login-heading h1,
+#roleScreen .role-intro h1,
+.analytics-topline h1,
+.analytics-placeholder h2,
+.card-heading h1{
+  font-family:var(--display-font)!important;
+  font-weight:600!important;
+}
+
+/* Shared text rhythm */
+p{font-size:var(--ui-body)}
+.eyebrow,.about-v30-eyebrow{font-size:12px!important;letter-spacing:.12em!important;line-height:1.25}
+.small,.brand-caption,.about-v30-brand small,.about-v30-footer small{font-size:12px!important}
+button,input,textarea,select{font-family:var(--soft-font)!important}
+
+/* Shared controls */
+.btn-primary{
+  min-height:48px!important;
+  padding:12px 18px!important;
+  border-radius:14px!important;
+  font-size:var(--ui-button)!important;
+  line-height:1.15!important;
+}
+.btn-primary.compact{min-height:44px!important;padding:10px 16px!important}
+.icon-button{width:40px!important;height:40px!important;border-radius:12px!important;font-size:19px!important}
+
+/* Dashboard */
+.dashboard-header{height:80px!important;padding:0 38px!important}
+.admin-avatar{width:40px!important;height:40px!important}
+.admin-copy b{font-size:13px!important}
+.admin-copy span{font-size:11.5px!important}
+.dashboard-content{padding:40px 0 56px!important}
+.dashboard-topline h1{font-size:var(--ui-title)!important;line-height:1.12!important;font-weight:600!important}
+.dashboard-topline p{font-size:15px!important;line-height:1.55!important}
+.stats-grid{gap:15px!important;margin:30px 0 36px!important}
+.stat-card{border-radius:18px!important;padding:19px!important}
+.stat-card span:not(.stat-icon){font-size:12.5px!important}
+.stat-card strong{font-size:25px!important}
+.section-toolbar{margin-bottom:18px!important}
+.section-toolbar h2{font-size:22px!important;font-weight:600!important}
+.section-toolbar>div:first-child>span{font-size:12.5px!important}
+.filter-chip{font-size:12.5px!important;padding:9px 13px!important}
+.survey-grid{gap:16px!important}
+.survey-card{border-radius:19px!important;padding:19px!important}
+.survey-category{font-size:11px!important;padding:6px 9px!important}
+.status-pill{font-size:10px!important;padding:6px 9px!important}
+.survey-card h3{font-size:18px!important;line-height:1.3!important}
+.survey-card p{font-size:13px!important;line-height:1.5!important;height:38px!important}
+.survey-meta{font-size:12px!important}
+.survey-meta span{padding:6px 8px!important}
+.card-action{font-size:12px!important}
+.dashboard-empty h3{font-size:19px!important}
+.dashboard-empty p{font-size:13px!important}
+
+/* Create survey */
+.start-nav{height:38px!important}
+.text-back{font-size:13px!important}
+.start-brand-row .brand-name{font-size:24px!important}
+.start-brand-row .brand-caption{font-size:11px!important}
+.start-card{border-radius:22px!important;padding:24px 26px 21px!important}
+.card-heading{margin-bottom:19px!important;padding-bottom:16px!important}
+.card-heading h1{font-size:28px!important;line-height:1.16!important}
+.card-heading p{font-size:14px!important;line-height:1.55!important}
+.form-grid{gap:14px 16px!important}
+.start-card .field{padding:12px 13px!important;border-radius:15px!important}
+.start-card .field label{font-size:13px!important;margin-bottom:7px!important}
+.start-card .field input,.start-card .field textarea{
+  min-height:48px!important;
+  padding:11px 13px!important;
+  border-radius:12px!important;
+  font-size:15px!important;
+}
+.start-card .field textarea{min-height:88px!important;height:88px!important}
+.start-card .chip{font-size:12.5px!important;padding:8px 10px!important;border-radius:10px!important}
+.start-card .survey-creation-options{padding:12px 13px!important}
+.creation-options-title span{font-size:12px!important}
+.creation-option-card{padding:11px 12px!important;border-radius:12px!important}
+.start-section-input{font-size:15px!important}
+.start-actions .btn-secondary,.start-actions .btn-primary{font-size:15px!important;min-height:46px!important}
+.start-back-btn{font-size:13.5px!important;min-width:120px!important}
+
+/* Builder header + left structure + right properties */
+.app-header{height:78px!important;padding:0 20px!important}
+.back-button{width:42px!important;height:42px!important;font-size:21px!important}
+.header-kicker{font-size:11px!important;letter-spacing:.11em!important}
+.header-title{font-size:19px!important;line-height:1.2!important;font-weight:650!important}
+.header-subtitle{font-size:13px!important}
+.header-action{font-size:14.5px!important}
+.header-grid-button,.header-zoom-button{font-size:13.5px!important}
+.panel-heading h2{font-size:23px!important;font-weight:600!important}
+.panel-heading .eyebrow{font-size:12px!important}
+.question-count{font-size:13.5px!important}
+.structure-actions button{font-size:13.5px!important}
+.section-title-wrap input{font-size:15px!important}
+.section-index{font-size:12px!important}
+.question-item{min-height:60px!important}
+.q-number{font-size:13px!important}
+.q-text{font-size:15.5px!important;line-height:1.35!important}
+.type-badge{font-size:10.5px!important}
+.section-add-question{font-size:13px!important;padding:9px!important}
+.canvas-topbar strong{font-size:16px!important}
+.canvas-description{font-size:13px!important}
+.canvas-tool{font-size:13px!important;padding:9px 12px!important}
+.canvas-help{font-size:12px!important}
+.node-label{font-size:14px!important}
+.node-sublabel{font-size:15px!important}
+.port-row{font-size:13px!important}
+.section-canvas-label b{font-size:14px!important}
+.right h3{font-size:23px!important;font-weight:600!important}
+.hint-box{font-size:13.5px!important;line-height:1.55!important}
+.right .field label{font-size:13px!important}
+.right input,.right textarea,.right select{
+  font-size:15px!important;
+  min-height:48px!important;
+  padding:11px 13px!important;
+  border-radius:12px!important;
+}
+.right textarea{min-height:88px!important}
+.type-selector button{font-size:13px!important;padding:10px 9px!important}
+.add-option-btn{font-size:13px!important;padding:10px 12px!important}
+.logic-title{font-size:16px!important}
+.logic-subtitle{font-size:13px!important}
+.logic-answer{font-size:13px!important}
+.logic-select{font-size:14px!important}
+.connection-item{font-size:13px!important}
+.empty-state{font-size:13px!important}
+.panel-collapse-btn,.right-collapse{width:34px!important;height:34px!important;font-size:20px!important}
+
+/* Profile */
+.profile-section-caption span{font-size:15px!important}
+.profile-section-caption small{font-size:12px!important}
+.profile-form-grid .field label{font-size:13px!important}
+.profile-form-grid .field input,.profile-form-grid .field textarea{font-size:15px!important;min-height:48px!important}
+.profile-grid-bio .field textarea{min-height:118px!important}
+.profile-actions .btn-primary,.profile-cancel{font-size:14px!important;min-height:46px!important}
+
+/* Role selection */
+#roleScreen .role-intro h1{font-size:40px!important;line-height:1.1!important}
+#roleScreen .role-intro p{font-size:16px!important;line-height:1.6!important}
+#roleScreen .role-option{min-height:200px!important;padding:24px!important;border-radius:22px!important}
+#roleScreen .role-option-icon{width:48px!important;height:48px!important;flex-basis:48px!important;font-size:24px!important}
+#roleScreen .role-option-copy strong{font-size:19px!important}
+#roleScreen .role-option-copy small{font-size:13px!important;line-height:1.6!important}
+.role-footer{font-size:12px!important}
+.role-privacy{font-size:11px!important}
+
+/* Login / registration */
+#loginScreen .login-card{border-radius:26px!important;padding:30px 32px 26px!important}
+#loginScreen .login-heading h1{font-size:32px!important;line-height:1.1!important}
+#loginScreen .login-heading p{font-size:15px!important;line-height:1.55!important}
+#loginScreen .auth-tab{font-size:13px!important;padding:11px 10px!important}
+#loginScreen .login-field label{font-size:13px!important}
+#loginScreen .login-input-wrap{min-height:54px!important;border-radius:14px!important}
+#loginScreen .login-input-wrap input{font-size:15.5px!important;padding:14px 10px 14px 0!important}
+#loginScreen .password-toggle{font-size:12px!important}
+#loginScreen .remember-me,#loginScreen .forgot-password{font-size:12px!important}
+#loginScreen .login-submit{min-height:54px!important;font-size:15.5px!important;border-radius:15px!important}
+#loginScreen .login-switch-note{font-size:12px!important}
+
+/* Analytics */
+.analytics-header{height:80px!important;padding:0 32px!important}
+.analytics-topline h1{font-size:34px!important;line-height:1.12!important}
+.analytics-topline p{font-size:15px!important;line-height:1.55!important}
+.analytics-profile-btn,.analytics-filter-btn{font-size:12.5px!important;padding:10px 14px!important}
+.client-search-card{padding:25px 27px!important;border-radius:24px!important}
+.client-search-copy h2{font-size:20px!important}
+.client-search-copy p{font-size:13px!important}
+.client-search-wrap input{font-size:15px!important}
+.analytics-client-row{padding:14px 10px!important}
+.client-main b{font-size:13px!important}
+.client-main small{font-size:10.5px!important}
+.client-last{font-size:10.5px!important}
+.client-status{font-size:9px!important}
+.client-score{font-size:12px!important}
+
+/* About / platform */
+.about-v30-brand b{font-size:26px!important}
+.about-v30-brand small{font-size:11.5px!important}
+.about-v30-role{font-size:13px!important;padding:12px 16px!important;border-radius:14px!important}
+.about-specialist-copy h1{font-size:43px!important;line-height:1.08!important;letter-spacing:-.6px!important}
+.about-specialist-copy p{font-size:15.5px!important;line-height:1.7!important}
+.about-v30-primary,.about-v30-secondary{font-size:14.5px!important;padding:13px 17px!important;border-radius:14px!important}
+.about-builder-preview{border-radius:25px!important}
+.about-v30-section{margin-top:52px!important}
+.about-v30-section-head h2,.about-v30-role-copy h2{font-size:30px!important;line-height:1.12!important}
+.about-v30-section-head>p{font-size:13.5px!important;line-height:1.65!important}
+.about-v30-feature{border-radius:21px!important;padding:23px!important}
+.about-v30-feature h3{font-size:18px!important}
+.about-v30-feature p{font-size:13.5px!important;line-height:1.65!important}
+.feature-number{font-size:11px!important}
+.about-v30-example-grid article{border-radius:20px!important;padding:22px!important}
+.about-v30-example-grid h3{font-size:17px!important}
+.about-v30-example-grid p{font-size:13.5px!important;line-height:1.65!important}
+.example-tag{font-size:10.5px!important}
+.about-v30-roles{border-radius:25px!important;padding:31px!important}
+.about-v30-role-copy p{font-size:13.5px!important;line-height:1.65!important}
+.about-v30-role-cards b{font-size:14px!important}
+.about-v30-role-cards p{font-size:12px!important;line-height:1.6!important}
+.about-v30-footer{font-size:12px!important}
+.about-v30-footer>span{font-size:18px!important}
+.about-mobile-wide{border-radius:26px!important;padding:28px 32px!important}
+.about-mobile-wide h2{font-size:30px!important;line-height:1.13!important}
+.about-mobile-wide p{font-size:13.5px!important;line-height:1.65!important}
+.about-mobile-points span{font-size:11px!important}
+.mobile-qr-caption b{font-size:13px!important}
+.mobile-qr-caption span{font-size:10px!important;line-height:1.5!important}
+
+/* Keep the illustrated builder preview intentionally smaller internally: it is a visual reference, not a live workspace. */
+.builder-preview-title small,.builder-preview-tools,.preview-panel-heading,.preview-section b,.preview-section small,.preview-question b,.preview-question small,
+.preview-question span,.preview-node span,.preview-node b,.preview-node small,.preview-field,.preview-select,.preview-green-note,.preview-section-label small,.preview-section-label b{
+  font-family:var(--soft-font)!important;
+}
+
+/* Responsive balancing: preserve the same rhythm on smaller screens. */
+@media(max-width:900px){
+  .dashboard-header{height:72px!important;padding:0 22px!important}
+  .dashboard-topline h1{font-size:30px!important}
+  #roleScreen .role-intro h1{font-size:35px!important}
+  .about-specialist-copy h1{font-size:38px!important}
+  .about-mobile-wide{grid-template-columns:minmax(0,1fr) 170px 210px!important}
+}
+@media(max-width:700px){
+  html,body{font-size:15.5px!important}
+  .dashboard-header{padding:0 16px!important}
+  .dashboard-content{width:calc(100% - 28px)!important}
+  .dashboard-topline h1{font-size:28px!important}
+  .survey-grid{grid-template-columns:1fr!important}
+  .start-card{padding:21px 18px 19px!important}
+  .card-heading h1{font-size:25px!important}
+  .card-heading p{font-size:13.5px!important}
+  .start-card .field input,.start-card .field textarea{font-size:14.5px!important}
+  .app-header{padding:0 12px!important}
+  .header-title{font-size:17px!important}
+  .panel-heading h2,.right h3{font-size:21px!important}
+  #loginScreen .login-card{padding:25px 21px 22px!important}
+  #loginScreen .login-heading h1{font-size:29px!important}
+  #roleScreen .role-intro h1{font-size:32px!important}
+  .about-specialist-copy h1{font-size:34px!important}
+  .about-v30-section-head h2,.about-v30-role-copy h2,.about-mobile-wide h2{font-size:26px!important}
+  .about-v30-section-head>p{font-size:13px!important}
+  .about-mobile-wide{grid-template-columns:1fr!important;padding:23px 20px!important}
+}
+
+
+/* ================= v57 — global polish + cabinet + builder precision ================= */
+:root{
+  --ui-button:15px;
+  --ui-control-h:50px;
+}
+
+/* Keep textual controls on one shared, readable scale. */
+.header-action,
+.fullscreen-tool,
+.create-survey-btn,
+.role-switch-btn,
+.about-v30-primary,
+.about-v30-secondary,
+.start-actions .btn-primary,
+.start-actions .btn-secondary,
+.profile-edit-soft,
+.profile-save,
+.profile-cancel,
+.analytics-profile-btn,
+.analytics-filter-btn,
+.access-cancel,
+.access-publish,
+.filter-chip,
+.card-action,
+.btn-secondary,
+.structure-actions button,
+.canvas-tool{
+  font-family:var(--soft-font)!important;
+  font-size:15px!important;
+  line-height:1.2!important;
+}
+
+/* Tiny utility/action labels stay compact, but no longer look disproportionately small. */
+.section-add-question,
+.type-badge,
+.status-pill,
+.survey-category,
+.example-tag{
+  font-family:var(--soft-font)!important;
+}
+
+/* Builder header: slightly tighter horizontally so the toolbar breathes without becoming cramped. */
+#builderScreen:not(.builder-fullscreen) .app-header{
+  padding-left:16px!important;
+  padding-right:16px!important;
+}
+#builderScreen:not(.builder-fullscreen) .app-header .actions{gap:4px!important}
+#builderScreen:not(.builder-fullscreen) .app-header .header-builder-tools{margin-left:6px!important}
+#builderScreen:not(.builder-fullscreen) .builder-heading{max-width:215px!important}
+
+/* Fullscreen modals live outside #builderScreen in the DOM, so they must be raised from the body stack. */
+body.builder-fullscreen-body > .modal-backdrop.open{
+  position:fixed!important;
+  inset:0!important;
+  display:flex!important;
+  z-index:100000!important;
+}
+body.builder-fullscreen-body > .modal-backdrop.open .preview-modal,
+body.builder-fullscreen-body > .modal-backdrop.open .access-settings-modal{
+  position:relative!important;
+  z-index:100001!important;
+}
+body.builder-fullscreen-body > .modal-backdrop.open .modal-close{z-index:100002!important}
+
+/* Fullscreen 100% / Масштаб: give the percentage its own stable column. */
+.fullscreen-tools .fullscreen-tool>span{
+  width:auto!important;
+  min-width:42px!important;
+  flex:0 0 42px!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+}
+.fullscreen-tools .fullscreen-tool.undo-tool{
+  background:#8f4038!important;
+  border-color:#8f4038!important;
+  color:#fff!important;
+  box-shadow:0 6px 14px rgba(143,64,56,.15)!important;
+}
+.fullscreen-tools .fullscreen-tool.undo-tool>span{color:#fff!important}
+.fullscreen-tools .fullscreen-tool.undo-tool:hover{
+  background:#733029!important;
+  border-color:#733029!important;
+  color:#fff!important;
+}
+
+/* Questions: halve the visible placement gap when adding new cards. */
+/* The geometry script now uses 320px columns and 225px rows for 285x205 cards. */
+
+/* Personal cabinet — calmer, more premium composition. */
+.profile-backdrop{
+  padding:22px!important;
+  background:
+    radial-gradient(circle at 8% 10%,rgba(219,235,222,.34),transparent 28%),
+    radial-gradient(circle at 90% 86%,rgba(241,218,175,.22),transparent 25%),
+    #eef2ec url('../profile-bg.webp') center/cover no-repeat!important;
+}
+.profile-modal{
+  width:min(1040px,calc(100vw - 52px))!important;
+  height:min(720px,calc(100vh - 42px))!important;
+  grid-template-columns:31% 69%!important;
+  border-radius:30px!important;
+  border:1px solid rgba(255,255,255,.84)!important;
+  background:linear-gradient(145deg,#f0f6f1 0%,#fbfaf5 100%)!important;
+  box-shadow:0 34px 100px rgba(54,72,59,.24)!important;
+}
+.profile-sidebar{
+  padding:38px 28px 26px!important;
+  background:
+    radial-gradient(circle at 80% 8%,rgba(255,255,255,.76),transparent 30%),
+    linear-gradient(160deg,#dfede2 0%,#eef4eb 56%,#e6eee4 100%)!important;
+  border-right:1px solid #ccdbcf!important;
+}
+.profile-side-brand{font-size:20px!important;gap:10px!important}
+.profile-side-mark{width:36px!important;height:36px!important;border-radius:12px!important;background:rgba(255,255,255,.72)!important;font-size:18px!important}
+.profile-side-copy{margin-top:72px!important;max-width:275px!important}
+.profile-side-copy .eyebrow{font-size:11px!important}
+.profile-side-copy h2{font-size:42px!important;line-height:1!important;margin:10px 0 14px!important}
+.profile-side-copy p{font-size:14px!important;line-height:1.6!important;max-width:255px!important}
+.profile-menu{gap:8px!important;margin-top:42px!important}
+.profile-menu-item{
+  grid-template-columns:34px 1fr 20px!important;
+  gap:9px!important;
+  padding:11px 10px!important;
+  border:1px solid transparent!important;
+  border-radius:14px!important;
+  font-size:14px!important;
+}
+.profile-menu-item.active{background:rgba(255,255,255,.76)!important;border-color:#d5e2d7!important;box-shadow:0 8px 20px rgba(70,105,87,.07)!important}
+.profile-menu-icon{width:28px!important;height:28px!important;font-size:15px!important;background:rgba(255,255,255,.66)!important}
+.profile-menu-arrow{font-size:19px!important}
+.profile-side-note{font-size:11px!important}
+.profile-main{background:linear-gradient(180deg,rgba(250,253,250,.98),rgba(255,253,248,.94))!important}
+.profile-main-top{padding:30px 40px 14px!important}
+.profile-main-top .eyebrow{font-size:11px!important}
+.profile-main-top h3{font-size:28px!important;margin-top:6px!important}
+.profile-status{font-size:11px!important;padding:8px 11px!important;border-radius:999px!important;background:#edf5ef!important;border:1px solid #d4e4d7!important;color:#64806d!important}
+.profile-identity-card{
+  margin:0 40px 8px!important;
+  padding:16px 18px!important;
+  gap:16px!important;
+  border-radius:20px!important;
+  background:linear-gradient(135deg,#e8f2e9 0%,#faf8ef 100%)!important;
+  border-color:#cadccd!important;
+  box-shadow:0 10px 26px rgba(70,105,87,.08)!important;
+}
+.profile-avatar-large{width:64px!important;height:64px!important;border-radius:18px!important}
+.avatar-upload{width:24px!important;height:24px!important;border-radius:8px!important;font-size:16px!important}
+.profile-role-label{font-size:9px!important;letter-spacing:1.2px!important}
+.profile-identity-copy h4{font-size:22px!important;margin:5px 0 4px!important}
+.profile-identity-copy p{font-size:12px!important;white-space:normal!important;line-height:1.4!important}
+.profile-edit-soft{font-size:13px!important;padding:10px 15px!important}
+.profile-scroll-area{padding:0 40px 8px!important}
+.profile-section-caption{margin:17px 0 11px!important;padding-bottom:8px!important}
+.profile-section-caption span{font-size:16px!important}
+.profile-section-caption small{font-size:11px!important}
+.profile-form-grid{gap:12px 14px!important}
+.profile-form-grid .field{
+  min-height:68px!important;
+  padding:12px 13px!important;
+  border-radius:15px!important;
+  background:rgba(255,255,255,.9)!important;
+  border-color:#d6e2d8!important;
+  box-shadow:0 5px 18px rgba(51,71,57,.035)!important;
+}
+.profile-form-grid .field label{font-size:11px!important;margin-bottom:6px!important}
+.profile-form-grid .field input,.profile-form-grid .field textarea{font-size:15px!important;min-height:40px!important;padding:8px 10px!important;border-radius:10px!important}
+.profile-grid-bio .field textarea{min-height:110px!important;height:110px!important}
+.profile-actions{padding:13px 40px 18px!important;background:rgba(248,252,249,.98)!important;border-top-color:#d7e3d9!important}
+.profile-save{font-size:14px!important;min-height:46px!important;min-width:185px!important}
+.profile-cancel{font-size:14px!important;min-height:46px!important}
+.profile-close{width:34px!important;height:34px!important;top:10px!important;right:12px!important;font-size:20px!important}
+
+@media(max-width:900px){
+  .profile-modal{width:calc(100vw - 28px)!important;height:min(860px,calc(100vh - 20px))!important;grid-template-columns:1fr!important}
+  .profile-sidebar{padding:28px 24px 22px!important}
+  .profile-side-copy{margin-top:38px!important}
+  .profile-menu{margin-top:24px!important}
+  .profile-main-top{padding:25px 26px 13px!important}
+  .profile-identity-card{margin-left:26px!important;margin-right:26px!important}
+  .profile-scroll-area{padding-left:26px!important;padding-right:26px!important}
+  .profile-actions{padding-left:26px!important;padding-right:26px!important}
+}
+@media(max-width:700px){
+  .header-action,.fullscreen-tool,.create-survey-btn,.role-switch-btn,.about-v30-primary,.about-v30-secondary,.start-actions .btn-primary,.start-actions .btn-secondary,.profile-edit-soft,.profile-save,.profile-cancel,.analytics-profile-btn,.analytics-filter-btn,.access-cancel,.access-publish,.filter-chip,.card-action,.btn-secondary,.structure-actions button,.canvas-tool{font-size:14px!important}
+}
+
+/* ================= v58 — final constructor consistency ================= */
+/* Buttons use one readable weight/size across the interface. */
+.header-action,.header-action.primary,.header-action.publish-action,.fullscreen-tool,.access-publish,.access-cancel{
+  font-size:14px!important;
+  font-weight:600!important;
+}
+.header-action.publish-action,.fullscreen-tool.publish-tool{font-weight:600!important}
+
+/* Slightly narrower builder header. */
+#builderScreen:not(.builder-fullscreen) .app-header{
+  padding-left:10px!important;
+  padding-right:10px!important;
+}
+#builderScreen:not(.builder-fullscreen) .app-header .actions{gap:3px!important}
+#builderScreen:not(.builder-fullscreen) .app-header .header-builder-tools{margin-left:4px!important}
+#builderScreen:not(.builder-fullscreen) .builder-heading{max-width:205px!important}
+
+/* Question placement: increase spacing by 1.5x from the previous 225px row step. */
+
+/* Section bottom gap: keep horizontal/top spacing and double the current v57 gap. */
+
+/* Fullscreen tool rail starts icon-only; labels appear after expanding. */
+.fullscreen-tools{
+  width:58px!important;
+  padding:9px!important;
+  gap:6px!important;
+  right:16px!important;
+  top:16px!important;
+}
+.fullscreen-tools-head{
+  justify-content:space-between!important;
+  padding:0 0 5px!important;
+}
+.fullscreen-tools-head .eyebrow{display:none!important}
+.fullscreen-tools-toggle,.fullscreen-exit{
+  width:32px!important;height:32px!important;display:grid!important;place-items:center!important;
+  border:1px solid #d8e0d9!important;border-radius:9px!important;background:#f3f6f2!important;color:#466957!important;
+}
+.fullscreen-tools-toggle:hover,.fullscreen-exit:hover{background:#e7f0e9!important}
+.fullscreen-tool{
+  min-height:40px!important;
+  width:40px!important;
+  padding:0!important;
+  justify-content:center!important;
+  gap:0!important;
+  font-size:14px!important;
+  border-radius:11px!important;
+}
+.fullscreen-tool .tool-icon{
+  width:auto!important;min-width:0!important;flex:0 0 auto!important;
+  display:grid!important;place-items:center!important;color:#5c7a67!important;font-size:16px!important;
+}
+.fullscreen-tool .tool-label{display:none!important}
+.fullscreen-tool.save-tool .tool-icon{color:#466957!important}
+.fullscreen-tool.publish-tool .tool-icon{color:#fff!important}
+.fullscreen-tools.expanded{width:184px!important}
+.fullscreen-tools.expanded .fullscreen-tool{
+  width:100%!important;padding:0 11px!important;justify-content:flex-start!important;gap:9px!important;
+}
+.fullscreen-tools.expanded .fullscreen-tool .tool-icon{width:24px!important;min-width:24px!important;flex:0 0 24px!important}
+.fullscreen-tools.expanded .fullscreen-tool .tool-label{display:inline!important;white-space:nowrap!important}
+.fullscreen-tools.expanded .fullscreen-tools-head .fullscreen-tools-toggle .toggle-icon{font-size:15px!important}
+.fullscreen-tools .undo-tool{
+  background:#8f4038!important;border-color:#8f4038!important;color:#fff!important;box-shadow:0 6px 14px rgba(143,64,56,.15)!important;
+}
+.fullscreen-tools .undo-tool .tool-icon{color:#fff!important}
+
+/* Toast must sit above the fullscreen builder. */
+body.builder-fullscreen-body > .toast,
+#builderScreen.builder-fullscreen ~ .toast{
+  z-index:100002!important;
+  right:22px!important;
+  bottom:22px!important;
+  font-size:14px!important;
+  padding:12px 16px!important;
+  border-radius:13px!important;
+}
+
+@media(max-width:900px){
+  .fullscreen-tools{right:10px!important;top:10px!important}
+  .fullscreen-tools.expanded{width:170px!important}
+}
+
+/* ================= v59 — visual scale, profile contrast, compact header ================= */
+/* Slightly smaller default canvas scale so question cards breathe without changing their geometry. */
+
+/* Make the expanded fullscreen tool rail comfortably wide for readable labels. */
+.fullscreen-tools.expanded{width:228px!important}
+@media(max-width:900px){.fullscreen-tools.expanded{width:215px!important}}
+
+/* Stronger, richer personal cabinet while keeping the HealthDiary sage/beige language. */
+.profile-backdrop{
+  background:
+    radial-gradient(circle at 8% 8%,rgba(125,164,139,.28),transparent 27%),
+    radial-gradient(circle at 92% 88%,rgba(219,178,112,.24),transparent 24%),
+    rgba(37,50,41,.16) url('../profile-bg.webp') center/cover no-repeat!important;
+}
+.profile-modal{
+  background:linear-gradient(145deg,#edf5ef 0%,#fffaf0 100%)!important;
+  border-color:rgba(255,255,255,.92)!important;
+  box-shadow:0 36px 110px rgba(38,56,44,.30)!important;
+}
+.profile-sidebar{
+  background:
+    radial-gradient(circle at 82% 7%,rgba(255,255,255,.28),transparent 28%),
+    linear-gradient(160deg,#b9d0bf 0%,#7f9f8a 52%,#617f6d 100%)!important;
+  border-right:1px solid #6d8d78!important;
+}
+.profile-side-brand{color:#244c38!important}
+.profile-side-mark{background:rgba(255,255,255,.82)!important;color:#3f6a50!important}
+.profile-side-copy .eyebrow{color:#436a51!important}
+.profile-side-copy h2{color:#173f2c!important}
+.profile-side-copy p{color:#315744!important}
+.profile-menu-item{color:#315843!important}
+.profile-menu-item.active{
+  background:#f9fcf8!important;
+  border-color:#d2e2d5!important;
+  color:#284f39!important;
+  box-shadow:0 10px 26px rgba(33,75,50,.17)!important;
+}
+.profile-menu-item:hover{background:rgba(255,255,255,.78)!important;border-color:rgba(213,228,216,.95)!important}
+.profile-menu-icon{background:rgba(255,255,255,.66)!important;color:#3f6b50!important}
+.profile-side-note{color:#315744!important}
+.profile-main{
+  background:linear-gradient(180deg,rgba(247,252,248,.985),rgba(255,249,239,.97))!important;
+}
+.profile-main-top h3{color:#234f39!important}
+.profile-status{background:#dcecdf!important;border-color:#b9d1bf!important;color:#376149!important}
+.profile-identity-card{
+  background:linear-gradient(135deg,#d8e9dc 0%,#f9ebce 100%)!important;
+  border-color:#b9d0bd!important;
+  box-shadow:0 12px 30px rgba(56,88,64,.14)!important;
+}
+.profile-avatar-large{box-shadow:0 8px 20px rgba(49,81,57,.12)!important}
+.profile-role-label{color:#4a755a!important}
+.profile-identity-copy h4{color:#234e38!important}
+.profile-identity-copy p{color:#5c6f62!important}
+.profile-edit-soft{
+  background:#c6dec9!important;
+  border-color:#9fbea6!important;
+  color:#244f39!important;
+  font-weight:650!important;
+}
+.profile-form-grid .field{
+  background:rgba(250,253,250,.96)!important;
+  border-color:#c6d9ca!important;
+  box-shadow:0 7px 20px rgba(52,79,60,.06)!important;
+}
+.profile-form-grid .field:focus-within{
+  border-color:#7fa38a!important;
+  box-shadow:0 0 0 3px rgba(111,148,127,.14),0 8px 22px rgba(52,79,60,.08)!important;
+}
+.profile-field-icon{background:#e3efe5!important;color:#477157!important}
+.profile-form-grid .field label{color:#66806e!important}
+.profile-form-grid .field input,.profile-form-grid .field textarea{color:#294f3a!important}
+.profile-actions{background:rgba(244,250,246,.98)!important;border-top-color:#cbdccf!important}
+.profile-save{background:#5f876f!important;border-color:#5f876f!important;box-shadow:0 8px 18px rgba(76,113,88,.18)!important}
+.profile-save:hover{background:#4f765f!important;border-color:#4f765f!important}
+.profile-cancel{background:#f8f5eb!important;border-color:#cfdace!important;color:#53675a!important}
+.profile-close{background:#e1eee4!important;border-color:#aecaaf!important;color:#355e47!important}
+

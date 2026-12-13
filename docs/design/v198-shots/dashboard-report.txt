@@ -1,0 +1,187 @@
+desktop: {
+  "label": "desktop",
+  "viewport": {
+    "w": 1440,
+    "h": 1100
+  },
+  "horizontalOverflow": 0,
+  "screen": {
+    "display": "grid",
+    "columns": "248px 1192px",
+    "background": "radial-gradient(circle at 18% 12%, rgba(126, 166, 138, 0.2), rgba(0, 0, 0, 0) 38%), radial-gradient(circle at 88% 78%, rgba(88, 130, 102, 0.24), rgba(0, 0, 0, 0) 42%), linear-gradient(158deg, rgb(30, 53, 41) 0%, rgb(39, 68, 52) 46%, rgb(49, 81, 61) 100%)",
+    "height": 1100
+  },
+  "sidebar": {
+    "x": 0,
+    "width": 248,
+    "height": 1100,
+    "background": "linear-gradient(rgba(24, 43, 32, 0.92) 0%, rgba(29, 51, 38, 0.86) 100%)"
+  },
+  "header": {
+    "width": 1192
+  },
+  "body": {
+    "width": 1192,
+    "padding": "0px 32px 40px"
+  },
+  "createButton": {
+    "w": 164.515625,
+    "h": 42.125,
+    "font": "12.5px",
+    "color": "rgb(39, 67, 47)",
+    "bg": "linear-gradient(135deg, rgb(237, 246, 234) 0%, rgb(217, 233, 218) 100%)"
+  },
+  "roleButton": {
+    "font": "11.5px"
+  },
+  "panel": {
+    "x": 280,
+    "width": 1128,
+    "bottom": 793.953125,
+    "paddingBottom": "26px",
+    "bg": "rgba(247, 251, 246, 0.97)"
+  },
+  "grid": {
+    "columns": "348.656px 348.672px 348.672px",
+    "marginBottom": "0px",
+    "cards": 1,
+    "cardHeight": 252
+  },
+  "gapCardToPanel": 27,
+  "kickerColor": "rgb(169, 201, 176)",
+  "h1": {
+    "font": "32px",
+    "color": "rgb(243, 248, 240)"
+  },
+  "summaryFont": "11.5px",
+  "statsColumns": "349.328px 349.328px 349.344px"
+}
+OK   desktop: сетка 248px + контент :: "248px 1192px"
+OK   desktop: тёмно-зелёный фон :: "radial-gradient(circle at 18% 12%, rgba(126, 166, 138, 0.2), rgba(0, 0, 0, 0) 38"
+OK   desktop: сайдбар 248px :: 248
+OK   desktop: нет горизонтального скролла :: 0
+OK   desktop: зазор карточки до границы панели ≥ 18px :: 27
+OK   desktop: карточки 3 колонки :: "348.656px 348.672px 348.672px"
+1024: {
+  "label": "1024",
+  "viewport": {
+    "w": 1024,
+    "h": 900
+  },
+  "horizontalOverflow": 0,
+  "screen": {
+    "display": "grid",
+    "columns": "224px 800px",
+    "background": "radial-gradient(circle at 18% 12%, rgba(126, 166, 138, 0.2), rgba(0, 0, 0, 0) 38%), radial-gradient(circle at 88% 78%, rgba(88, 130, 102, 0.24), rgba(0, 0, 0, 0) 42%), linear-gradient(158deg, rgb(30, 53, 41) 0%, rgb(39, 68, 52) 46%, rgb(49, 81, 61) 100%)",
+    "height": 900
+  },
+  "sidebar": {
+    "x": 0,
+    "width": 224,
+    "height": 900,
+    "background": "linear-gradient(rgba(24, 43, 32, 0.92) 0%, rgba(29, 51, 38, 0.86) 100%)"
+  },
+  "header": {
+    "width": 800
+  },
+  "body": {
+    "width": 800,
+    "padding": "0px 24px 40px"
+  },
+  "createButton": {
+    "w": 164.515625,
+    "h": 42.125,
+    "font": "12.5px",
+    "color": "rgb(39, 67, 47)",
+    "bg": "linear-gradient(135deg, rgb(237, 246, 234) 0%, rgb(217, 233, 218) 100%)"
+  },
+  "roleButton": {
+    "font": "11.5px"
+  },
+  "panel": {
+    "x": 248,
+    "width": 752,
+    "bottom": 869.953125,
+    "paddingBottom": "26px",
+    "bg": "rgba(247, 251, 246, 0.97)"
+  },
+  "grid": {
+    "columns": "343px 343px",
+    "marginBottom": "0px",
+    "cards": 1,
+    "cardHeight": 252
+  },
+  "gapCardToPanel": 27,
+  "kickerColor": "rgb(169, 201, 176)",
+  "h1": {
+    "font": "32px",
+    "color": "rgb(243, 248, 240)"
+  },
+  "summaryFont": "11.5px",
+  "statsColumns": "224px 224px 224px"
+}
+OK   1024: нет горизонтального скролла :: 0
+OK   1024: карточки 2 колонки :: "343px 343px"
+OK   1024: зазор карточки до границы панели ≥ 18px :: 27
+390: {
+  "label": "390",
+  "viewport": {
+    "w": 390,
+    "h": 900
+  },
+  "horizontalOverflow": 0,
+  "screen": {
+    "display": "grid",
+    "columns": "390px",
+    "background": "radial-gradient(circle at 18% 12%, rgba(126, 166, 138, 0.2), rgba(0, 0, 0, 0) 38%), radial-gradient(circle at 88% 78%, rgba(88, 130, 102, 0.24), rgba(0, 0, 0, 0) 42%), linear-gradient(158deg, rgb(30, 53, 41) 0%, rgb(39, 68, 52) 46%, rgb(49, 81, 61) 100%)",
+    "height": 900
+  },
+  "sidebar": {
+    "x": 0,
+    "width": 390,
+    "height": 61,
+    "background": "none"
+  },
+  "header": {
+    "width": 390
+  },
+  "body": {
+    "width": 390,
+    "padding": "0px 18px 30px"
+  },
+  "createButton": {
+    "w": 189.375,
+    "h": 42.125,
+    "font": "12.5px",
+    "color": "rgb(39, 67, 47)",
+    "bg": "linear-gradient(135deg, rgb(237, 246, 234) 0%, rgb(217, 233, 218) 100%)"
+  },
+  "roleButton": {
+    "font": "10.5px"
+  },
+  "panel": {
+    "x": 18,
+    "width": 354,
+    "bottom": 1160.859375,
+    "paddingBottom": "22px",
+    "bg": "rgba(247, 251, 246, 0.97)"
+  },
+  "grid": {
+    "columns": "320px",
+    "marginBottom": "0px",
+    "cards": 1,
+    "cardHeight": 252
+  },
+  "gapCardToPanel": 23,
+  "kickerColor": "rgb(169, 201, 176)",
+  "h1": {
+    "font": "27px",
+    "color": "rgb(243, 248, 240)"
+  },
+  "summaryFont": "11.5px",
+  "statsColumns": "320px"
+}
+OK   390: одна колонка :: "390px"
+OK   390: нет горизонтального скролла :: 0
+OK   390: сайдбар стал верхней панелью :: 390
+OK   390: карточки в одну колонку :: "320px"

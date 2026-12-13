@@ -1,0 +1,167 @@
+# =====================================================================
+# R8: keep-правила release-сборки «Дневника здоровья» (v254)
+# =====================================================================
+#
+# AGP 9 сам подключает все файлы из `app/src/main/keepRules/`, а этот
+# же файл дополнительно указан в `optimization { keepRules { … } }`
+# (`app/build.gradle.kts`), чтобы связь «release ⇄ правила» была видна
+# в сборке, а не только в структуре каталогов.
+#
+# Принцип: правила консервативные — лучше оставить лишний класс, чем
+# получить молчаливый `JsonSyntaxException` или пустой экран на
+# телефоне. Каждое правило закрывает конкретную точку рефлексии в коде
+# приложения, а не «на всякий случай»: Gson, Retrofit, JSON-кодеки
+# кэшей, enum-константы, BuildConfig. Отдельных правил для Compose и
+# WorkManager не нужно: их AAR-библиотеки поставляются со своими
+# consumer-правилами (рабочие классы и конструкторы сохраняются).
+
+# ---------------------------------------------------------------------
+# 1. Атрибуты: без них ломается разбор аннотаций и generic-типов
+# ---------------------------------------------------------------------
+# Generic-подписи нужны Gson (List<SurveyQuestionDto> внутри DTO,
+# List<AnswerDto> в @Body) и Retrofit (типы suspend-функций).
+-keepattributes Signature
+
+# Аннотации Gson (@SerializedName) и Retrofit (@GET/@POST/@Query)
+# читаются рефлексией уже в рантайме: если R8 вычистит их из dex,
+# сервер начнёт «не понимать» ответы.
+-keepattributes *Annotation*
+-keepattributes RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,AnnotationDefault,InnerClasses,EnclosingMethod
+-keepattributes RuntimeInvisibleAnnotations,RuntimeInvisibleParameterAnnotations,RuntimeInvisibleTypeAnnotations
+-keepattributes Exceptions
+-keepattributes MethodParameters
+
+# Без SourceFile/LineNumberTable в стектрейсе остаётся только имя
+# класса: crash-отчёт нельзя «расшифровать» даже приложенным
+# mapping.txt.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+
+# ---------------------------------------------------------------------
+# 2. Gson: DTO сервера
+# ---------------------------------------------------------------------
+# `data.remote.dto.**` — все DTO. Gson кладёт и читает поля по именам
+# Kotlin-свойств (`id`, `questionsTotal`, `startedAt`, `repeatCycleDays`…),
+# а не по @SerializedName (аннотация есть только у четырёх полей).
+# Переименование поля превращает ответ сервера в набор null без
+# исключения — самый неприятный сценарий: экран пустой, ошибки нет.
+# Поэтому DTO держим целиком: классы, поля, конструкторы и имена.
+-keep class com.example.healthdiary.data.remote.dto.** { *; }
+
+# Поля с @SerializedName: имя в JSON задано аннотацией, поэтому само
+# поле можно переименовать — но нельзя выкинуть.
+-keepclassmembers,allowobfuscation class * {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
+
+# «Официальный» набор правил Gson. В 2.10.1 файла
+# META-INF/proguard/gson.pro нет (он появился в 2.11), поэтому ключевые
+# правила повторены здесь.
+-keep,allowobfuscation class com.google.gson.reflect.TypeToken
+-keep,allowobfuscation class * extends com.google.gson.reflect.TypeToken
+-keep,allowobfuscation @com.google.gson.annotations.JsonAdapter class *
+-keepclassmembers,allowobfuscation class * {
+    @com.google.gson.annotations.Expose <fields>;
+    @com.google.gson.annotations.JsonAdapter <fields>;
+    @com.google.gson.annotations.Since <fields>;
+    @com.google.gson.annotations.Until <fields>;
+}
+-keepclassmembers class * extends com.google.gson.TypeAdapter { <init>(); }
+-keepclassmembers class * implements com.google.gson.TypeAdapterFactory { <init>(); }
+-keepclassmembers class * implements com.google.gson.JsonSerializer { <init>(); }
+-keepclassmembers class * implements com.google.gson.JsonDeserializer { <init>(); }
+
+# ---------------------------------------------------------------------
+# 3. Gson: JSON-кодеки локальных кэшей
+# ---------------------------------------------------------------------
+# Эти классы живут рядом с кодом, но разбираются тем же рефлексивным
+# Gson по именам полей (`version`, `entries`, `clearedAt`, `messages`,
+# `templateId`, `completedAt`, …). Они приватные/внутренние и выглядят
+# «неиспользуемыми» для R8 — без правил поля переименуются, и кэш
+# (статистика, история, очередь ответов) перестанет читаться после
+# обновления приложения.
+-keep class com.example.healthdiary.data.remote.ServerError { <fields>; }
+-keep class com.example.healthdiary.feature.statistics.domain.StatisticsHistoryCodec$CacheJson { <fields>; }
+-keep class com.example.healthdiary.feature.statistics.domain.StatisticsHistoryCodec$EntryJson { <fields>; }
+-keep class com.example.healthdiary.feature.statistics.domain.StatisticsSnapshotCodec$Envelope { <fields>; }
+-keep class com.example.healthdiary.feature.helper.domain.HelperHistoryCacheCodec$CacheJson { <fields>; }
+-keep class com.example.healthdiary.feature.helper.domain.HelperHistoryCacheCodec$MessageJson { <fields>; }
+
+# Очередь авто-отправки ошибок: тела лежат на диске JSON-файлами
+# (`filesDir/telemetry/pending`) и читаются тем же Gson. Переименование
+# полей превратило бы отчёт в пустой с `clientId = null` — очередь
+# молча удалила бы его как битый (см. `ErrorReportQueue.read`).
+-keep class com.example.healthdiary.core.telemetry.ErrorReportPayload { <fields>; }
+-keep class com.example.healthdiary.core.telemetry.BreadcrumbPayload { <fields>; }
+
+# ---------------------------------------------------------------------
+# 4. Enum-константы, имена которых уходят в JSON и в строки
+# ---------------------------------------------------------------------
+# `SurveyType` (daily/weekly/monthly) Gson пишет и читает по `name()`,
+# а `MessageSender` (USER/ASSISTANT) сохраняется в кэш Советчика и в
+# БД строкой и восстанавливается через `MessageSender.valueOf(...)`.
+# Если R8 переименует константы, `valueOf` начнёт бросать
+# IllegalArgumentException, а опросы — терять тип. Держим состав enum,
+# но не трогаем код остального приложения.
+-keepclassmembers enum com.example.healthdiary.** { *; }
+
+# ---------------------------------------------------------------------
+# 5. Retrofit: интерфейсы API
+# ---------------------------------------------------------------------
+# Retrofit создаёт реализации интерфейсов через Proxy, а пути, query и
+# тела запросов читает из аннотаций методов. Список интерфейсов
+# маленький и стабильный, поэтому сохраняем их целиком.
+-keep interface com.example.healthdiary.data.remote.api.** { *; }
+
+# Стандартные правила Retrofit (2.9.0 кладёт свои в META-INF/proguard,
+# здесь ключевые продублированы — консервативно и явно).
+-keepattributes Signature, InnerClasses, EnclosingMethod
+-keepattributes RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations
+-keepclassmembers,allowshrinking,allowobfuscation interface * {
+    @retrofit2.http.* <methods>;
+}
+-if interface * { @retrofit2.http.* <methods>; }
+-keep,allowobfuscation interface <1>
+
+# RxJava в проекте не используется (только suspend-функции Retrofit),
+# поэтому её правил здесь нет. Если появится — добавить
+# `-keepclassmembers class * { @io.reactivex.rxjava3.annotations.* *; }`
+# и стандартный набор rxjava3.
+
+# ---------------------------------------------------------------------
+# 6. OkHttp
+# ---------------------------------------------------------------------
+# OkHttp подключает Conscrypt/BouncyCastle/OpenJSSE опционально, и без
+# этих -dontwarn R8 падает на отсутствующих классах (Exception при
+# сборке, не в рантайме).
+-dontwarn okhttp3.internal.platform.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
+-dontwarn javax.annotation.**
+-dontwarn org.codehaus.mojo.animal_sniffer.*
+
+# Публичный суффикс OkHttp грузится из ресурса по имени класса —
+# имя пакета должно сохраниться.
+-keepnames class okhttp3.internal.publicsuffix.PublicSuffixDatabase
+
+# ---------------------------------------------------------------------
+# 7. BuildConfig
+# ---------------------------------------------------------------------
+# AppIntegrity читает EXPECTED_SIGNING_CERT_SHA256, экраны — VERSION_NAME
+# и TEST_BUILD. R8 умеет инлайнить константы и выбрасывать сам класс;
+# здесь он держится целиком: на размер это влияет на считанные байты,
+# зато значения гарантированно есть в APK и их можно проверить
+# `dexdump`/`apkanalyzer` (см. README, «R8 в release»).
+-keep class com.example.healthdiary.BuildConfig { *; }
+
+# ---------------------------------------------------------------------
+# 8. Compose, WorkManager, AndroidX
+# ---------------------------------------------------------------------
+# Своих правил не требуется: consumer-правила поставляются вместе с
+# AAR (Compose runtime/ui, WorkManager — keeping Worker/CoroutineWorker
+# и их конструкторов, androidx.startup — initializer'ы из манифеста,
+# lifecycle — конструкторы ViewModel). Если R8 начнёт ругаться на
+# missing classes из `androidx.compose.ui.test.*` — это просочилась
+# тестовая зависимость, а не повод заглушать ошибку через -dontwarn.
+

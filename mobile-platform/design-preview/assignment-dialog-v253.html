@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!--
+  Превью диалога «Вам назначен опрос» (v253).
+  Статичная копия Compose-вёрстки NewAssignmentDialog: те же цвета
+  тёмной темы (Color.kt / Theme.kt), те же размеры в dp = px при ширине
+  экрана 390 px. Это макет для глазной проверки, а не работающее
+  приложение.
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вам назначен опрос — v253</title>
+<style>
+  :root {
+    --bg: #17231D;
+    --surface: #203028;
+    --surface-soft: #293A30;
+    --primary: #86AB96;
+    --on-primary: #17231D;
+    --primary-container: #314A3C;
+    --text: #F1F3EE;
+    --text-secondary: #B9C5BC;
+    --border: #3B4C42;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    margin: 0;
+    background: #0F1713;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+    font-family: "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .phone {
+    position: relative;
+    width: 390px; height: 844px;
+    overflow: hidden;
+    border-radius: 22px;
+    box-shadow: 0 0 0 1px #2B3A32;
+    background: var(--bg);
+  }
+  /* Фон приложения под затемнением: вкладка «Мои опросы». */
+  .app-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(41,58,48,.55), transparent 200px),
+      var(--bg);
+  }
+  .scrim {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,.42);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .dialog {
+    width: 358px;
+    background: var(--surface);
+    border-radius: 28px;
+    padding: 22px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .icon-circle {
+    width: 58px; height: 58px; border-radius: 50%;
+    background: var(--primary-container);
+    display: grid; place-items: center;
+  }
+  .icon-circle svg { width: 28px; height: 28px; color: var(--primary); }
+  .dialog-title {
+    margin-top: 14px;
+    font-size: 22px; line-height: 28px; font-weight: 600;
+    color: var(--text); text-align: center;
+  }
+  .content {
+    margin-top: 18px; width: 100%;
+    max-height: 300px; overflow: hidden;
+  }
+
+  /* hero-плашка */
+  .hero {
+    background: var(--primary-container);
+    border-radius: 20px;
+    padding: 14px 16px;
+  }
+  .doctor { display: flex; align-items: center; }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--primary); color: var(--on-primary);
+    display: grid; place-items: center;
+    font-size: 15px; font-weight: 600; letter-spacing: .3px;
+  }
+  .doctor-text { margin-left: 11px; }
+  .doctor-label {
+    font-size: 12px; line-height: 16px;
+    color: rgba(241,243,238,.72);
+  }
+  .doctor-name {
+    font-size: 16px; line-height: 22px; font-weight: 600;
+    color: var(--text);
+  }
+  .hero-title {
+    margin-top: 12px;
+    font-size: 21px; line-height: 27px; font-weight: 500;
+    color: var(--text);
+  }
+  .hero-meta {
+    margin-top: 5px; font-size: 12px; line-height: 16px;
+    color: rgba(241,243,238,.78);
+  }
+  .badges { margin-top: 11px; display: flex; gap: 8px; }
+  .badge {
+    border-radius: 11px; padding: 4px 9px;
+    font-size: 12px; line-height: 16px; font-weight: 500;
+  }
+  .badge.filled { background: var(--primary); color: var(--on-primary); }
+  .badge.outline {
+    background: var(--primary-container); color: var(--primary);
+    border: 1px solid rgba(134,171,150,.45);
+  }
+
+  /* карточка «когда назначен» */
+  .card {
+    margin-top: 12px;
+    background: var(--surface);
+    border: 1px solid rgba(59,76,66,.75);
+    border-radius: 18px;
+    padding: 4px 14px;
+  }
+  .info-row { display: flex; align-items: center; padding: 9px 0; }
+  .info-icon {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--primary-container);
+    display: grid; place-items: center; flex: none;
+  }
+  .info-icon svg { width: 17px; height: 17px; color: var(--primary); }
+  .info-text { margin-left: 10px; }
+  .info-label { font-size: 12px; line-height: 16px; color: var(--text); }
+  .info-value { font-size: 16px; line-height: 22px; font-weight: 500; color: var(--text); margin-top: 1px; }
+
+  /* кнопки */
+  .buttons { margin-top: 20px; width: 100%; display: flex; gap: 10px; }
+  .btn {
+    flex: 1; height: 50px; border-radius: 15px;
+    font-size: 14px; font-weight: 600;
+    display: grid; place-items: center;
+  }
+  .btn.primary { background: var(--primary); color: var(--on-primary); }
+  .btn.outline {
+    background: transparent; color: var(--primary);
+    border: 1px solid var(--border);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="app-bg"></div>
+    <div class="scrim">
+      <div class="dialog">
+
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="4" width="14" height="17" rx="2.5"/>
+            <path d="M9 4V2.8h6V4"/>
+            <path d="M9 10h6M9 14h6M9 18h3"/>
+          </svg>
+        </div>
+
+        <div class="dialog-title">Вам назначен опрос</div>
+
+        <div class="content">
+
+          <div class="hero">
+            <div class="doctor">
+              <div class="avatar">ПА</div>
+              <div class="doctor-text">
+                <div class="doctor-label">Назначил</div>
+                <div class="doctor-name">Петрова А.</div>
+              </div>
+            </div>
+
+            <div class="hero-title">Опросник тревожности</div>
+            <div class="hero-meta">Неврология · Закрытый</div>
+
+            <div class="badges">
+              <div class="badge filled">Новый</div>
+              <div class="badge outline">5 вопросов</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="info-row">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>
+                  <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/>
+                </svg>
+              </div>
+              <div class="info-text">
+                <div class="info-label">Когда назначен</div>
+                <div class="info-value">21.11.2026</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="buttons">
+          <div class="btn outline">Позже</div>
+          <div class="btn primary">Пройти</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>HealthDiary — «Пастель» со стрелкой: 7 вариаций</title>
+<style>
+  @font-face { font-family: 'Gelasio'; src: url('../app/src/main/res/font/gelasio_bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Gelasio'; src: url('../app/src/main/res/font/gelasio_semibold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_semibold.ttf'); font-weight: 600; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #EBE8E1; font-family: 'Fira', 'Segoe UI', sans-serif; color: #292B28; padding: 20px 22px 28px; }
+
+  h1 { font-family: 'Gelasio', Georgia, serif; font-size: 21px; margin: 0 0 4px; }
+  .sub { font-size: 12px; color: #6B6E66; margin: 0 0 16px; max-width: 1150px; line-height: 1.45; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 393px); gap: 20px 22px; align-items: start; }
+  .cell { width: 393px; }
+  .cap { display: flex; align-items: baseline; gap: 8px; margin: 0 2px 7px; }
+  .cap b { font-size: 13px; font-weight: 600; }
+  .cap i { font-style: normal; font-size: 11px; color: #7A7D74; }
+
+  .slice { position: relative; width: 393px; min-height: 432px; border-radius: 22px; overflow: hidden;
+           box-shadow: 0 10px 26px rgba(50,55,45,.14); padding: 15px 20px 18px; }
+  .slice canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .slice > * { position: relative; }
+
+  .sec { font-family: 'Gelasio', Georgia, serif; font-size: 17px; font-weight: 700; margin: 2px 0 9px; }
+  .sec.today { color: #466957; }
+  .sec.over { color: #9C5D4E; }
+  .sec.done { color: #6F947F; }
+
+  .title { font-size: 17.5px; line-height: 23px; font-weight: 500; color: #292B28; }
+  .meta { font-size: 12px; color: #646660; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta b { color: #466957; font-weight: 500; }
+  .chev { color: #A9AC9F; font-size: 18px; line-height: 1; }
+  .status { font-size: 11.5px; }
+
+  .gap { height: 13px; }
+</style>
+</head>
+<body>
+
+<h1>«Пастель» со стрелкой — 7 вариаций</h1>
+<p class="sub">
+  Взят вариант 7 («без рамки, иконка в круге»), но действие — стрелка «›», как в варианте 5.
+  Данные те же: опрос «голова», «Неврология», 3 вопроса; три состояния — «сегодня», «просрочен», «пройден».
+</p>
+
+<div class="grid" id="grid"></div>
+
+<script src="variants-data.js"></script>
+<script>
+const BG = {
+  stops: ['#FCFAF5', '#F8F2E6', '#F2E8D4'],
+  orbs: [
+    { x: .12, y: .03, r: .62, c: '255,253,246', a: .28 },
+    { x: .94, y: .08, r: .60, c: '205,198,164', a: .08 },
+    { x: .97, y: 1.02, r: .95, c: '166,178,132', a: .11 }
+  ],
+  leafColor: '#578759', veins: 'line', shape: 'broad', blur: 0,
+  strokeWidth: 1.6, strokeAlpha: 0.62, fillAlpha: 0.10, stems: [],
+  leaves: [
+    L(0.02, 0.98, 0.42, 0.18, -34, 1.00),
+    L(0.94, 0.10, 0.40, 0.17, 148, 0.95),
+    L(0.92, 0.95, 0.30, 0.13, -146, 0.90),
+    L(0.02, 0.30, 0.22, 0.09, -26, 0.75),
+    L(0.04, 0.66, 0.28, 0.12, -62, 0.85)
+  ]
+};
+
+const TODAY = { title: 'голова', cat: 'Неврология', date: '20.11.2026 · 09:00', q: '3 вопроса' };
+const OVER = { title: 'голова', cat: 'Неврология', date: '19.11.2026 · 09:00', q: '3 вопроса' };
+const DONE = { title: 'голова', cat: 'Неврология', date: '18.11.2026 · 09:00', q: '3 вопроса', status: 'Пройден' };
+
+const GREEN_DEEP = '#466957';
+const TERRA = '#9C5D4E';
+const SAGE = '#6F947F';
+
+const TINT = { today: '#F0F5EF', over: '#FAEFE9', done: '#F3F5F1' };
+const ACCENT = { today: GREEN_DEEP, over: TERRA, done: SAGE };
+
+const I = {
+  doc: c => `<svg width="20" height="20" viewBox="0 0 22 22"><rect x="4" y="3" width="14" height="16" rx="3" fill="none" stroke="${c}" stroke-width="1.6"/><path d="M7.4 8h7.2M7.4 11.4h7.2M7.4 14.8h4.4" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  clock: c => `<svg width="20" height="20" viewBox="0 0 22 22"><circle cx="11" cy="11" r="7.4" fill="none" stroke="${c}" stroke-width="1.6"/><path d="M11 6.4V11l3.2 2.2" stroke="${c}" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>`,
+  check: c => `<svg width="20" height="20" viewBox="0 0 22 22"><circle cx="11" cy="11" r="7.6" fill="none" stroke="${c}" stroke-width="1.6"/><path d="m7.4 11.2 2.4 2.4 4.8-4.8" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  chev: c => `<svg width="16" height="16" viewBox="0 0 20 20"><path d="m7.5 4.5 5.5 5.5-5.5 5.5" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+
+const iconFor = (s, c) => s.status ? I.check(c) : (c === TERRA ? I.clock(c) : I.doc(c));
+
+const sec = (t, cls) => `<div class="sec ${cls}">${t}</div>`;
+const gap = () => '<div class="gap"></div>';
+
+/* 1. База: белый круг с иконкой, статус текстом, голая стрелка */
+function v1() {
+  const card = (s, tint, accent) => `
+    <div style="background:${tint};border-radius:20px;padding:13px 15px;display:flex;align-items:center;gap:12px;margin-bottom:12px;min-height:76px">
+      <div style="width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#FFFDF8;display:grid;place-items:center;box-shadow:0 2px 6px rgba(90,80,60,.08)">${iconFor(s, accent)}</div>
+      <div style="min-width:0;flex:1">
+        <div class="title">${s.title}</div>
+        <div class="meta">${s.cat} · ${s.date}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:9px">
+        <span class="status" style="color:${accent}">${s.status || s.q}</span>
+        <span class="chev">›</span>
+      </div>
+    </div>`;
+  return sec('Сегодня', 'today') + card(TODAY, TINT.today, ACCENT.today) + gap() +
+         sec('Просроченные', 'over') + card(OVER, TINT.over, ACCENT.over) + gap() +
+         sec('Пройденные', 'done') + card(DONE, TINT.done, ACCENT.done);
+}
+
+/* 2. Без круга: иконка прямо на пастели */
+function v2() {
+  const card = (s, tint, accent) => `
+    <div style="background:${tint};border-radius:18px;padding:13px 15px;display:flex;align-items:center;gap:12px;margin-bottom:12px;min-height:72px">
+      ${iconFor(s, accent)}
+      <div style="min-width:0;flex:1">
+        <div class="title">${s.title}</div>
+        <div class="meta">${s.cat} · ${s.date}</div>
+      </div>
+      <span class="chev">›</span>
+    </div>`;
+  return sec('Сегодня', 'today') + card(TODAY, TINT.today, ACCENT.today) + gap() +
+         sec('Просроченные', 'over') + card(OVER, TINT.over, ACCENT.over) + gap() +
+         sec('Пройденные', 'done') + card(DONE, TINT.done, ACCENT.done);
+}
+
+/* 3. Круг в тон, статус уходит в строку меты */
+function v3() {
+  const card = (s, tint, accent) => `
+    <div style="background:${tint};border-radius:20px;padding:13px 15px;display:flex;align-items:center;gap:12px;margin-bottom:12px;min-height:76px">
+      <div style="width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:${accent}1F;display:grid;place-items:center">${iconFor(s, accent)}</div>
+      <div style="min-width:0;flex:1">
+        <div class="title">${s.title}</div>
+        <div class="meta">${s.cat} · ${s.date} · <span style="color:${accent}">${s.status || s.q}</span></div>
+      </div>
+      <span class="chev">›</span>
+    </div>`;
+  return sec('Сегодня', 'today') + card(TODAY, TINT.today, ACCENT.today) + gap() +
+         sec('Просроченные', 'over') + card(OVER, TINT.over, ACCENT.over) + gap() +
+         sec('Пройденные', 'done') + card(DONE, TINT.done, ACCENT.done);
+}
+
+/* 4. Статус — чип рядом с заголовком */
+function v4() {
+  const card = (s, tint, accent) => `
+    <div style="background:${tint};border-radius:20px;padding:13px 14px;display:flex;align-items:center;gap:12px;margin-bottom:12px;min-height:76px">
+      <div style="width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#FFFDF8;display:grid;place-items:center;box-shadow:0 2px 6px rgba(90,80,60,.08)">${iconFor(s, accent)}</div>
+      <div style="min-width:0;flex:1">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="title" style="flex:0 1 auto">${s.title}</div>
+          <span style="font-size:10.5px;padding:2px 8px;border-radius:999px;background:#FFFDF8;color:${accent};white-space:nowrap">${s.status || s.q}</span>
+        </div>
+        <div class="meta">${s.cat} · ${s.date}</div>
+      </div>
+      <span class="chev">›</span>
+    </div>`;
+  return sec('Сегодня', 'today') + card(TODAY, TINT.today, ACCENT.today) + gap() +
+         sec('Просроченные', 'over') + card(OVER, TINT.over, ACCENT.over) + gap() +
+         sec('Пройденные', 'done') + card(DONE, TINT.done, ACCENT.done);
+}
+
+/* 5. Стрелка в круге: явная кнопка-цель */
+function v5() {
+  const card = (s, tint, accent) => `
+    <div style="background:${tint};border-radius:20px;padding:13px 13px 13px 15px;display:flex;align-items:center;gap:12px;margin-bottom:12px;min-height:76px">
+      <div style="width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#FFFDF8;display:grid;place-items:center;box-shadow:0 2px 6px rgba(90,80,60,.08)">${iconFor(s, accent)}</div>
+      <div style="min-width:0;flex:1">
+        <div class="title">${s.title}</div>
+        <div class="meta">${s.cat} · ${s.date}</div>
+      </div>
+      <div style="width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#FFFDF8;display:grid;place-items:center;box-shadow:0 2px 6px rgba(90,80,60,.08)">
+        ${I.chev(accent)}
+      </div>
+    </div>`;
+  return sec('Сегодня', 'today') + card(TODAY, TINT.today, ACCENT.today) + gap() +
+         sec('Просроченные', 'over') + card(OVER, TINT.over, ACCENT.over) + gap() +
+         sec('Пройденные', 'done') + card(DONE, TINT.done, ACCENT.done);
+}
+
+/* 6. Крупный заголовок засечками, статус и стрелка внизу */
+function v6() {
+  const card = (s, tint, accent) => `
+    <div style="background:${tint};border-radius:20px;padding:14px 16px 12px;margin-bottom:12px">
+      <div style="font-family:Gelasio,serif;font-size:19px;line-height:24px;font-weight:700;color:#292B28">${s.title}</div>
+      <div class="meta" style="margin-top:3px">${s.cat} · ${s.date}</div>
+      <div style="display:flex;align-items:center;margin-top:10px">
+        <span class="status" style="color:${accent}">${s.status || s.q}</span>
+        <span style="flex:1"></span>
+        <span class="chev">›</span>
+      </div>
+    </div>`;
+  return sec('Сегодня', 'today') + card(TODAY, TINT.today, ACCENT.today) +
+         sec('Просроченные', 'over') + card(OVER, TINT.over, ACCENT.over) +
+         sec('Пройденные', 'done') + card(DONE, TINT.done, ACCENT.done);
+}
+
+/* 7. Компактная пастельная строка: ниже, мельче, без статуса */
+function v7() {
+  const card = (s, tint, accent) => `
+    <div style="background:${tint};border-radius:16px;padding:10px 13px;display:flex;align-items:center;gap:11px;margin-bottom:10px;min-height:62px">
+      <div style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:#FFFDF8;display:grid;place-items:center">${iconFor(s, accent)}</div>
+      <div style="min-width:0;flex:1">
+        <div style="font-size:16px;line-height:21px;font-weight:500;color:#292B28">${s.title}</div>
+        <div style="font-size:11.5px;color:#6B6E66;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.cat} · ${s.date}</div>
+      </div>
+      <span class="chev" style="font-size:16px">›</span>
+    </div>`;
+  return sec('Сегодня', 'today') + card(TODAY, TINT.today, ACCENT.today) +
+         sec('Просроченные', 'over') + card(OVER, TINT.over, ACCENT.over) +
+         sec('Пройденные', 'done') + card(DONE, TINT.done, ACCENT.done);
+}
+
+const CARD7 = [
+  ['1. Пастель + стрелка', 'база: круг, статус, «›»', v1],
+  ['2. Без круга', 'иконка прямо на пастели', v2],
+  ['3. Круг в тон', 'статус уходит в мету', v3],
+  ['4. Чип статуса', 'статус плашкой у названия', v4],
+  ['5. Стрелка в круге', 'явная кнопка-цель', v5],
+  ['6. Крупный заголовок', 'засечки, статус внизу', v6],
+  ['7. Компактная строка', 'ниже, мельче, без статуса', v7]
+];
+
+const grid = document.getElementById('grid');
+
+CARD7.forEach(([name, note, build]) => {
+  const cell = document.createElement('div');
+  cell.className = 'cell';
+  cell.innerHTML = `<div class="cap"><b>${name}</b><i>${note}</i></div>
+    <div class="slice"><canvas></canvas><div class="body">${build()}</div></div>`;
+  grid.appendChild(cell);
+
+  const canvas = cell.querySelector('canvas');
+  requestAnimationFrame(() => drawBackground(canvas, BG));
+});
+</script>
+</body>
+</html>

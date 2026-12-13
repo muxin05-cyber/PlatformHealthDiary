@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Шкала ответа (Likert / scale) — v262</title>
+<!--
+  Макет для проверки глазами: шкала ответа после правки v262.
+
+  Четыре кадра, ширина 390 px (телефон), размеры в px = dp. Светлая и
+  тёмная тема приложения (Color.kt / Theme.kt).
+
+  1. «Было» — плоская дорожка surfaceVariant, точки 9 dp, выбранная
+     20 dp, число 12–13 sp.
+  2. «Стало», светлая тема — дорожка 8 dp с градиентом, крупные деления
+     (14 dp у крайних, 9 dp у внутренних), кольцо 12.5 dp вокруг выбранной
+     точки с ореолом 17 dp, число в мягкой плашке 14 sp.
+  3. «Стало», тёмная тема — те же размеры, цвета из схемы.
+  4. Словесная шкала «Совсем нет» … «Совсем да»: крайние подписи под
+     центрами точек, выбранное значение в строке над шкалой.
+
+  Доступность: высота дорожки 56 dp (тап-зона), семантика ползунка
+  (1…7, «4 из 7») остаётся; контраст текста ≥ 4.5:1 в обеих темах.
+-->
+<style>
+  :root {
+    --bg: #F8F5ED;
+    --surface: #FFFDF8;
+    --outline: #E7E1D4;
+    --primary: #6F947F;
+    --secondary: #466957;
+    --text: #292B28;
+    --text-2: #646660;
+    --track: rgba(41, 43, 40, .10);
+    --track-end: rgba(41, 43, 40, .16);
+    --tick: rgba(41, 43, 40, .38);
+    --dot: rgba(41, 43, 40, .42);
+    --chip: rgba(111, 148, 127, .12);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 28px 26px 40px;
+    background: #EDE8DC;
+    color: var(--text);
+    font-family: "Fira Sans", "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .col { width: 390px; flex: none; }
+
+  .frame-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    color: #4A544C;
+    margin: 0 0 8px 4px;
+  }
+
+  .frame-title small {
+    display: block;
+    font-family: "Fira Sans", sans-serif;
+    font-size: 11.5px;
+    color: #7A8078;
+    margin-top: 2px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 22px;
+    padding: 16px 18px 20px;
+  }
+
+  .question {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    line-height: 27px;
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+
+  .hint {
+    font-size: 12.5px;
+    color: var(--text-2);
+    margin: 0 0 8px;
+  }
+
+  .value-row {
+    min-height: 26px;
+    font-size: 16px;
+    line-height: 22px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .value-row .empty {
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+
+  /* ── Шкала ─────────────────────────────────────────────────── */
+  .track-area {
+    position: relative;
+    height: 56px;
+    margin: 6px 0 4px;
+  }
+
+  .track {
+    position: absolute;
+    left: 3.5%;        /* центр первой ячейки при 7 точках */
+    right: 3.5%;
+    top: 24px;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--track), var(--track-end));
+  }
+
+  .fill {
+    position: absolute;
+    left: 3.5%;
+    top: 24px;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+  }
+
+  .points {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+
+  .cell {
+    flex: 1;
+    position: relative;
+  }
+
+  .tick {
+    position: absolute;
+    left: 50%;
+    top: 21px;
+    width: 2px;
+    height: 14px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: var(--tick);
+  }
+
+  .tick.inner { top: 24px; height: 9px; }
+
+  .dot {
+    position: absolute;
+    left: 50%;
+    top: 28px;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+
+  .dot.sel {
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    background: var(--primary);
+    box-shadow: 0 0 0 5.5px rgba(111, 148, 127, .14);
+  }
+
+  .ring {
+    position: absolute;
+    left: 50%;
+    top: 28px;
+    width: 25px;
+    height: 25px;
+    margin: -12.5px 0 0 -12.5px;
+    border-radius: 50%;
+    border: 2.5px solid var(--primary);
+  }
+
+  .halo {
+    position: absolute;
+    left: 50%;
+    top: 28px;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border-radius: 50%;
+    background: rgba(111, 148, 127, .14);
+  }
+
+  .numbers {
+    display: flex;
+    margin-top: 2px;
+  }
+
+  .numbers .n {
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    line-height: 18px;
+    color: var(--text-2);
+  }
+
+  .numbers .n.sel {
+    color: var(--secondary);
+    font-weight: 600;
+    background: var(--chip);
+    border-radius: 9px;
+    padding: 2px 0;
+    margin: -2px 6px;
+  }
+
+  .edge-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding: 0 10px;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+
+  /* ── Тёмная тема ───────────────────────────────────────────── */
+  .dark {
+    --bg: #17231D;
+    --surface: #203028;
+    --outline: #3B4C42;
+    --primary: #86AB96;
+    --secondary: #A8C4B2;
+    --text: #F1F3EE;
+    --text-2: #B9C5BC;
+    --track: rgba(241, 243, 238, .10);
+    --track-end: rgba(241, 243, 238, .16);
+    --tick: rgba(241, 243, 238, .38);
+    --dot: rgba(241, 243, 238, .42);
+    --chip: rgba(134, 171, 150, .16);
+    background: #17231D;
+    border-color: #3B4C42;
+  }
+
+  .dark .dot.sel { box-shadow: 0 0 0 5.5px rgba(134, 171, 150, .16); }
+  .dark .halo { background: rgba(134, 171, 150, .16); }
+
+  /* ── «Было» ────────────────────────────────────────────────── */
+  .old .track {
+    top: 26px;
+    height: 6px;
+    background: #F3EFE6;
+    border-radius: 3px;
+  }
+
+  .old .fill {
+    top: 26px;
+    height: 6px;
+    background: #6F947F;
+  }
+
+  .old .dot { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
+  .old .dot.sel {
+    width: 20px; height: 20px; margin: -10px 0 0 -10px;
+    background: #6F947F;
+    box-shadow: 0 0 0 15px rgba(111, 148, 127, .16);
+  }
+  .old .dot.sel::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: #FFFFFF;
+  }
+  .old .numbers .n { font-size: 12.5px; }
+  .old .numbers .n.sel {
+    background: none;
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .legend {
+    width: 100%;
+    max-width: 830px;
+    font-size: 12.5px;
+    color: #55605A;
+    line-height: 19px;
+    background: #FBF9F2;
+    border: 1px solid #E4DECF;
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  .legend b { color: #2F3A33; }
+</style>
+</head>
+<body>
+
+  <!-- 1. Было -->
+  <div class="col">
+    <p class="frame-title">1 · Было (до v262)
+      <small>плоская дорожка 6 dp, выбранная точка 20 dp с белой серединой</small>
+    </p>
+    <div class="card old">
+      <p class="question">Как вы оцениваете своё состояние?</p>
+      <p class="hint">Выберите значение на шкале</p>
+      <div class="value-row">4 из 7</div>
+
+      <div class="track-area">
+        <div class="track"></div>
+        <div class="fill" style="width: 50%;"></div>
+        <div class="points">
+          <div class="cell"><div class="dot"></div></div>
+          <div class="cell"><div class="dot"></div></div>
+          <div class="cell"><div class="dot"></div></div>
+          <div class="cell"><div class="dot sel"></div></div>
+          <div class="cell"><div class="dot"></div></div>
+          <div class="cell"><div class="dot"></div></div>
+          <div class="cell"><div class="dot"></div></div>
+        </div>
+      </div>
+
+      <div class="numbers">
+        <div class="n">1</div>
+        <div class="n">2</div>
+        <div class="n">3</div>
+        <div class="n sel">4</div>
+        <div class="n">5</div>
+        <div class="n">6</div>
+        <div class="n">7</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Стало, светлая тема -->
+  <div class="col">
+    <p class="frame-title">2 · Стало — светлая тема
+      <small>дорожка 8 dp с градиентом, деления, кольцо + ореол, число в плашке</small>
+    </p>
+    <div class="card">
+      <p class="question">Как вы оцениваете своё состояние?</p>
+      <p class="hint">Выберите значение на шкале</p>
+      <div class="value-row">4 из 7</div>
+
+      <div class="track-area">
+        <div class="track"></div>
+        <div class="fill" style="width: 50%;"></div>
+        <div class="points">
+          <div class="cell"><div class="tick"></div><div class="dot"></div></div>
+          <div class="cell"><div class="tick inner"></div><div class="dot"></div></div>
+          <div class="cell"><div class="tick inner"></div><div class="dot"></div></div>
+          <div class="cell">
+            <div class="tick inner"></div>
+            <div class="halo"></div>
+            <div class="ring"></div>
+            <div class="dot sel"></div>
+          </div>
+          <div class="cell"><div class="tick inner"></div><div class="dot"></div></div>
+          <div class="cell"><div class="tick inner"></div><div class="dot"></div></div>
+          <div class="cell"><div class="tick"></div><div class="dot"></div></div>
+        </div>
+      </div>
+
+      <div class="numbers">
+        <div class="n">1</div>
+        <div class="n">2</div>
+        <div class="n">3</div>
+        <div class="n sel">4</div>
+        <div class="n">5</div>
+        <div class="n">6</div>
+        <div class="n">7</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Стало, тёмная тема -->
+  <div class="col">
+    <p class="frame-title">3 · Стало — тёмная тема
+      <small>те же размеры, цвета из схемы: дорожка onSurface 10–16 %</small>
+    </p>
+    <div class="card dark">
+      <p class="question">Как вы оцениваете своё состояние?</p>
+      <p class="hint">Выберите значение на шкале</p>
+      <div class="value-row">5 из 7</div>
+
+      <div class="track-area">
+        <div class="track"></div>
+        <div class="fill" style="width: 66.6%;"></div>
+        <div class="points">
+          <div class="cell"><div class="tick"></div><div class="dot"></div></div>
+          <div class="cell"><div class="tick inner"></div><div class="dot"></div></div>
+          <div class="cell"><div class="tick inner"></div><div class="dot"></div></div>
+          <div class="cell"><div class="tick inner"></div><div class="dot"></div></div>
+          <div class="cell">
+            <div class="tick inner"></div>
+            <div class="halo"></div>
+            <div class="ring"></div>
+            <div class="dot sel"></div>
+          </div>
+          <div class="cell"><div class="tick inner"></div><div class="dot"></div></div>
+          <div class="cell"><div class="tick"></div><div class="dot"></div></div>
+        </div>
+      </div>
+
+      <div class="numbers">
+        <div class="n">1</div>
+        <div class="n">2</div>
+        <div class="n">3</div>
+        <div class="n">4</div>
+        <div class="n sel">5</div>
+        <div class="n">6</div>
+        <div class="n">7</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Словесная шкала -->
+  <div class="col">
+    <p class="frame-title">4 · Словесная шкала Лайкерта
+      <small>слова под всеми точками не помещаются — подписи у краёв, значение сверху</small>
+    </p>
+    <div class="card">
+      <p class="question">Насколько вы были активны вчера?</p>
+      <p class="hint">Выберите значение на шкале</p>
+      <div class="value-row">«Скорее да» · 4 из 5</div>
+
+      <div class="track-area">
+        <div class="track"></div>
+        <div class="fill" style="width: 75%;"></div>
+        <div class="points">
+          <div class="cell"><div class="tick"></div><div class="dot"></div></div>
+          <div class="cell"><div class="tick inner"></div><div class="dot"></div></div>
+          <div class="cell"><div class="tick inner"></div><div class="dot"></div></div>
+          <div class="cell">
+            <div class="tick inner"></div>
+            <div class="halo"></div>
+            <div class="ring"></div>
+            <div class="dot sel"></div>
+          </div>
+          <div class="cell"><div class="tick"></div><div class="dot"></div></div>
+        </div>
+      </div>
+
+      <div class="edge-labels">
+        <span>Совсем нет</span>
+        <span>Совсем да</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <b>Что изменилось.</b> Дорожка стала толще (8 dp) и залита мягким
+    градиентом: видно направление шкалы, а не просто серую полоску.
+    Появились деления: у крайних точек крупнее (14 dp), у внутренних
+    помельче (9 dp) — шкала читается как измерительная. Выбранная точка
+    получила <b>кольцо 12.5 dp</b>, ореол 17 dp и «раскрывается» пружиной
+    (130 мс); заливка дорожки «доезжает» до точки за 260 мс. Числа — 14 sp
+    (было 12–13), выбранное — в мягкой плашке цветом <b>secondary</b>
+    (#466957 в светлой, #A8C4B2 в тёмной: контраст 6:1 и 7:1, WCAG AA).
+    Тап-зона прежняя — 56 dp по высоте, на 390 px семь точек делят ширину
+    карточки, на восьми и больше включается горизонтальная прокрутка с
+    шагом 44 dp. Ответ сохраняется строкой (подпись варианта), поэтому
+    черновики, очередь отправки и подсчёт баллов не менялись; семантика
+    ползунка для TalkBack («Шкала от 1 до 7, 4 из 7») тоже на месте.
+  </div>
+
+</body>
+</html>

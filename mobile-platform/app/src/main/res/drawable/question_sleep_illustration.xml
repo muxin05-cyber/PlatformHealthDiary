@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Иллюстрация к вопросу о сне (демо-опросы).
+    Намеренно схематичная: тёмное небо, месяц и звёзды в палитре приложения.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="180dp"
+    android:viewportWidth="360"
+    android:viewportHeight="180">
+
+    <!-- Фон: ночное небо в мягком зелёном оттенке -->
+    <path
+        android:fillColor="#DFE9DE"
+        android:pathData="M0,0h360v180h-360z" />
+
+    <!-- Нижняя «земля» с плавной волной -->
+    <path
+        android:fillColor="#CFDFCE"
+        android:pathData="M0,138C58,120 96,152 158,146C222,140 286,112 360,130V180H0Z" />
+
+    <!-- Месяц -->
+    <path
+        android:fillColor="#F4E8C9"
+        android:pathData="M252,62m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" />
+
+    <path
+        android:fillColor="#DFE9DE"
+        android:pathData="M270,50m-28,0a28,28 0,1 1,56 0a28,28 0,1 1,-56 0" />
+
+    <!-- Звёзды -->
+    <path
+        android:fillColor="#C69D4C"
+        android:pathData="M92,50l3,7l7,3l-7,3l-3,7l-3,-7l-7,-3l7,-3z" />
+
+    <path
+        android:fillColor="#C69D4C"
+        android:pathData="M150,32l2,5l5,2l-5,2l-2,5l-2,-5l-5,-2l5,-2z" />
+
+    <path
+        android:fillColor="#C69D4C"
+        android:pathData="M196,78l2,4l4,2l-4,2l-2,4l-2,-4l-4,-2l4,-2z" />
+
+    <path
+        android:fillColor="#C69D4C"
+        android:pathData="M56,96l2,4l4,2l-4,2l-2,4l-2,-4l-4,-2l4,-2z" />
+
+    <!-- Листья слева: отсылка к растительному фону экранов -->
+    <path
+        android:fillColor="#B9CDB8"
+        android:pathData="M18,150C40,120 44,92 34,64C58,86 62,124 40,152Z" />
+
+    <path
+        android:fillColor="#C6D8C5"
+        android:pathData="M46,158C64,134 68,110 60,88C80,108 84,138 66,160Z" />
+</vector>

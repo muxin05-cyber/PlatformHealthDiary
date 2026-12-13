@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Шкала ответа — 5 и 7 баллов (тёмная тема, 390 px)</title>
+<!--
+  Макет для проверки глазами: как вопрос likert/scale будет выглядеть
+  после перехода на горизонтальную шкалу (ScaleAnswer.kt).
+
+  Один кадр = 390 px (ширина телефона), тёмная тема приложения:
+  background #17231D, surface #203028, primary #86AB96 (см. Color.kt /
+  Theme.kt). Размеры в px = dp: дорожка 52, точки 9/20, числа 13 sp,
+  заголовок вопроса 20 sp.
+-->
+<style>
+  :root {
+    --bg: #17231D;
+    --surface: #203028;
+    --surface-variant: #293A30;
+    --outline: #3B4C42;
+    --primary: #86AB96;
+    --secondary: #A8C4B2;
+    --on-primary: #17231D;
+    --text: #F1F3EE;
+    --text-2: #B9C5BC;
+    --halo: rgba(134, 171, 150, .16);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 30px 28px 40px;
+    background: #0F1713;
+    color: var(--text);
+    font-family: "Fira Sans", "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    gap: 26px;
+    align-items: flex-start;
+  }
+
+  .frame {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 390px;
+    flex: none;
+  }
+
+  .frame-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    color: #CFE0D4;
+    letter-spacing: .1px;
+  }
+
+  .frame-title small {
+    display: block;
+    margin-top: 3px;
+    font-family: "Fira Sans", "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #7E9587;
+  }
+
+  .phone {
+    width: 390px;
+    min-height: 540px;
+    background: var(--bg);
+    border: 1px solid #26382E;
+    border-radius: 30px;
+    padding: 18px 8px 18px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, .45);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ── Верхняя строка экрана прохождения ─────────────────────── */
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 6px;
+  }
+
+  .back {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 20px;
+  }
+
+  .survey-meta strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .survey-meta span {
+    display: block;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 6px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--surface-variant);
+    overflow: hidden;
+  }
+
+  .progress-track div {
+    height: 100%;
+    background: var(--primary);
+  }
+
+  .progress-value {
+    width: 42px;
+    text-align: right;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+
+  /* ── Карточка вопроса ─────────────────────────────────────── */
+
+  .card {
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 10px;
+    flex: 1;
+  }
+
+  .question {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    line-height: 27px;
+    font-weight: 500;
+    color: var(--text);
+    margin: 6px 2px 0;
+  }
+
+  .hint {
+    margin: 12px 2px 0;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+
+  .chosen {
+    margin: 8px 2px 0;
+    min-height: 26px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* ── Шкала ────────────────────────────────────────────────── */
+
+  .scale {
+    position: relative;
+    height: 52px;
+    margin-top: 6px;
+  }
+
+  .rail {
+    position: absolute;
+    top: 50%;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 3px;
+    background: var(--surface-variant);
+  }
+
+  .rails-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--primary);
+  }
+
+  .points {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .point {
+    flex: 1;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(241, 243, 238, .45);
+  }
+
+  .point.selected .dot {
+    width: 20px;
+    height: 20px;
+    background: var(--primary);
+    box-shadow: 0 0 0 5px var(--halo);
+  }
+
+  .point.selected .dot::after {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: 6px;
+    border-radius: 50%;
+    background: var(--on-primary);
+  }
+
+  .ticks {
+    display: flex;
+    margin-top: 6px;
+  }
+
+  .tick {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--text-2);
+  }
+
+  .tick.selected {
+    color: var(--secondary);
+    font-weight: 600;
+  }
+
+  .edges {
+    display: flex;
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-2);
+  }
+
+  .edges span {
+    flex: 1;
+  }
+
+  .edges span:last-child {
+    text-align: right;
+  }
+
+  /* ── Футер экрана ─────────────────────────────────────────── */
+
+  .footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 6px;
+  }
+
+  .btn {
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--on-primary);
+    background: var(--primary);
+  }
+
+  .note {
+    font-size: 12px;
+    line-height: 17px;
+    color: #7E9587;
+    padding: 0 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Пять баллов, числовая шкала -->
+<div class="frame">
+  <div class="frame-title">5 баллов
+    <small>likert 1…5 · выбрано значение 3</small>
+  </div>
+
+  <div class="phone">
+    <div class="topbar">
+      <div class="back">←</div>
+      <div class="survey-meta">
+        <strong>Дневник самочувствия</strong>
+        <span>Самочувствие</span>
+      </div>
+    </div>
+
+    <div class="progress">
+      <div class="progress-track"><div style="width: 33%;"></div></div>
+      <div class="progress-value">33%</div>
+    </div>
+
+    <div class="card">
+      <div class="question">Насколько сильную усталость вы чувствуете сегодня?</div>
+      <div class="hint">Выберите значение на шкале</div>
+      <div class="chosen">3 из 5</div>
+
+      <div class="scale">
+        <div class="rail" style="left: 10%; right: 10%;">
+          <div class="rails-fill" style="width: 50%;"></div>
+        </div>
+        <div class="points">
+          <div class="point"><div class="dot"></div></div>
+          <div class="point"><div class="dot"></div></div>
+          <div class="point selected"><div class="dot"></div></div>
+          <div class="point"><div class="dot"></div></div>
+          <div class="point"><div class="dot"></div></div>
+        </div>
+      </div>
+
+      <div class="ticks">
+        <div class="tick">1</div>
+        <div class="tick">2</div>
+        <div class="tick selected">3</div>
+        <div class="tick">4</div>
+        <div class="tick">5</div>
+      </div>
+    </div>
+
+    <div class="footer"><div class="btn">Далее →</div></div>
+
+    <div class="note">Тап по точке или по дорожке (берётся ближайшая точка). Выбранная точка крупнее и подсвечена.</div>
+  </div>
+</div>
+
+<!-- 2. Семь баллов, числовая шкала -->
+<div class="frame">
+  <div class="frame-title">7 баллов
+    <small>likert 1…7 · выбрано значение 5</small>
+  </div>
+
+  <div class="phone">
+    <div class="topbar">
+      <div class="back">←</div>
+      <div class="survey-meta">
+        <strong>Дневник сна</strong>
+        <span>Сон</span>
+      </div>
+    </div>
+
+    <div class="progress">
+      <div class="progress-track"><div style="width: 50%;"></div></div>
+      <div class="progress-value">50%</div>
+    </div>
+
+    <div class="card">
+      <div class="question">Оцените качество сна за последнюю неделю</div>
+      <div class="hint">Выберите значение на шкале</div>
+      <div class="chosen">5 из 7</div>
+
+      <div class="scale">
+        <div class="rail" style="left: 7.1428%; right: 7.1428%;">
+          <div class="rails-fill" style="width: 66.6666%;"></div>
+        </div>
+        <div class="points">
+          <div class="point"><div class="dot"></div></div>
+          <div class="point"><div class="dot"></div></div>
+          <div class="point"><div class="dot"></div></div>
+          <div class="point"><div class="dot"></div></div>
+          <div class="point selected"><div class="dot"></div></div>
+          <div class="point"><div class="dot"></div></div>
+          <div class="point"><div class="dot"></div></div>
+        </div>
+      </div>
+
+      <div class="ticks">
+        <div class="tick">1</div>
+        <div class="tick">2</div>
+        <div class="tick">3</div>
+        <div class="tick">4</div>
+        <div class="tick selected">5</div>
+        <div class="tick">6</div>
+        <div class="tick">7</div>
+      </div>
+    </div>
+
+    <div class="footer"><div class="btn">Далее →</div></div>
+
+    <div class="note">Семь точек — граница раскладки без прокрутки: на 390 px каждая ячейка ≈ 48 dp.</div>
+  </div>
+</div>
+
+<!-- 3. Пять баллов, словесные подписи -->
+<div class="frame">
+  <div class="frame-title">5 баллов, подписи словами
+    <small>likert без чисел · выбрано «Скорее да»</small>
+  </div>
+
+  <div class="phone">
+    <div class="topbar">
+      <div class="back">←</div>
+      <div class="survey-meta">
+        <strong>Дневник самочувствия</strong>
+        <span>Активность</span>
+      </div>
+    </div>
+
+    <div class="progress">
+      <div class="progress-track"><div style="width: 66%;"></div></div>
+      <div class="progress-value">66%</div>
+    </div>
+
+    <div class="card">
+      <div class="question">Мне хватает сил на обычные дела</div>
+      <div class="hint">Выберите значение на шкале</div>
+      <div class="chosen">«Скорее да» · 4 из 5</div>
+
+      <div class="scale">
+        <div class="rail" style="left: 10%; right: 10%;">
+          <div class="rails-fill" style="width: 75%;"></div>
+        </div>
+        <div class="points">
+          <div class="point"><div class="dot"></div></div>
+          <div class="point"><div class="dot"></div></div>
+          <div class="point"><div class="dot"></div></div>
+          <div class="point selected"><div class="dot"></div></div>
+          <div class="point"><div class="dot"></div></div>
+        </div>
+      </div>
+
+      <div class="edges">
+        <span>Совсем нет</span>
+        <span>Совсем да</span>
+      </div>
+    </div>
+
+    <div class="footer"><div class="btn">Далее →</div></div>
+
+    <div class="note">Слова под всеми точками не помещаются: крайние — под краями шкалы, выбранное значение — над шкалой.</div>
+  </div>
+</div>
+
+</body>
+</html>

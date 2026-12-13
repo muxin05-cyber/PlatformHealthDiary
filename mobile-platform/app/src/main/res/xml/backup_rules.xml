@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    Правила резервного копирования для Android 11 и ниже
+    (android:fullBackupContent).
+
+    В приложении хранятся медицинские данные: диагнозы, препараты,
+    фото профиля, ответы на опросы, история Советчика. Копировать их
+    в облако или на другое устройство нельзя, поэтому исключены все
+    домены целиком. `android:allowBackup="false"` уже запрещает
+    облачную копию; здесь то же правило продублировано явно — так
+    оно переживёт случайную правку манифеста, а `adb backup` не
+    вытащит файлы приватной папки.
+
+    Домены `device_*` в этом файле недопустимы: они относятся только
+    к `data_extraction_rules.xml` (см. его комментарий).
+
+    См. https://developer.android.com/guide/topics/data/autobackup
+-->
+<full-backup-content>
+    <exclude domain="root" path="." />
+    <exclude domain="file" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="external" path="." />
+</full-backup-content>

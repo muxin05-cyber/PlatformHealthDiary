@@ -1,0 +1,73 @@
+Chrome Chrome/156.0.8078.73
+OK   вход врачом :: {"ok":true}
+OK   шрифт: «Обычный» — ступень 1.0 и запись в healthdiary_doctor_settings_v1 :: {"attr":"normal","scale":"1","body":15.5,"h1":40,"saved":"normal"}
+OK   основной и заголовочный текст вернулись к прежнему кеглю (h1 40, навигация 15, текст 15) :: [{"selector":".hd-cab-nav-item span","size":15,"text":"Главная"},{"selector":"#hdCabinetTitle","size":40,"text":"Пациенты и прохождения"},{"selector":".hd-cab-panel-head h2","size":21,"text":"Требуют внимания"},{"selector":".hd-cab-cell-patient b","size":15,"text":"Демо Пациент"},{"selector":".hd-cab-search input","size":15,"text":""},{"selector":".hd-cab-lead","size":15,"text":"Смотрите список пациентов, их "}]
+OK   мелкие подписи кабинета крупнее, чем в v196 (≥ 13 px и ровно 13.5 px) :: {"min":13.5,"max":13.5,"sizes":[{"selector":".hd-cab-kicker","size":13.5,"text":"КАБИНЕТ ВРАЧА"},{"selector":".hd-cab-panel-kicker","size":13.5,"text":"РАБОЧИЙ ДЕНЬ"},{"selector":".hd-cab-table-head","size":13.5,"text":"ПациентПочтаПоследнее прохожде"},{"selector":".hd-cab-filter>span","size":13.5,"text":"Статус"},{"selector":".hd-cab-stat small","size":13.5,"text":"Всего пациентов"},{"selector":".hd-cab-stat em","size":13.5,"text":"активных в системе"},{"selector":".hd-cab-pill","size":13.5,"text":"В процессе"},{"selector":".hd-cab-cell-survey small","size":13.5,"text":"Демо: сон и самочувствие"},{"selector":".hd-cab-active-meta","size":13.5,"text":"Завершено 0 из 1 последних про"},{"selector":".hd-cab-row-email","size":13.5,"text":"patient@healthdiary.ru"}]}
+OK   мелкие подписи остаются меньше основного текста (13.5 < 15) :: {"caption":13.5,"main":15}
+OK   фон темнее прежнего: градиент #CFE2D4 → #DDEDDD → #E9F3E9 :: "radial-gradient(980px 560px at 90% -10%, rgba(176, 206, 184, 0.55) 0%, rgba(176, 206, 184, 0) 62%), radial-gradient(820px 520px at -6% 102%, rgba(183, 211, 191, 0.48) 0%, rgba(183, 211, 191, 0) 60%), linear-gradient(158d"
+OK   светлая тема: контраст подписей на фоне ≥ 4.5:1 :: {"lead":{"selector":".hd-cab-lead","ratio":5.22,"color":"rgb(86, 101, 90)","bg":"rgb(228,239,229)"},"kicker":{"selector":".hd-cab-kicker","ratio":5.03,"color":"rgb(78, 106, 90)","bg":"rgb(228,239,229)"},"table":{"selector":".hd-cab-table-head","ratio":5.2,"color":"rgb(95, 113, 102)","bg":"rgb(255,255,255)"}}
+OK   карточки остались белыми :: "rgb(255, 255, 255)"
+screenshot: 01-patients-light-ru-1440.png
+OK   настройки: блок «Размер текста» с тремя ступенями :: ["Обычный","Крупный","Очень крупный"]
+OK   настройки: подписей «Локально в браузере» больше нет :: "\n\n\nУВЕДОМЛЕНИЯОповещения кабинета\n\n\nНовые прохожденияПодсказка, когда пациент завершил опрос.Новые прохождения\nНезавершё"
+screenshot: 02-settings-light-ru-1440.png
+OK   «Крупный» = 1.08, «Очень крупный» = 1.16, настройка сохраняется :: {"large":1.08,"xlarge":1.16}
+OK   ступени масштабируют и подписи, и текст (Очень крупный > Обычный) :: {"normal":14,"xlarge":16.24,"cap":15.66}
+screenshot: 03-settings-light-ru-xlarge-1440.png
+OK   крупный размер переживает reload :: {"attr":"xlarge","scale":1.16,"h1":46.4}
+screenshot: 04-patients-light-xlarge-reload-1440.png
+OK   профиль: подпись «Сервер · локальный кэш» убрана :: 0
+OK   профиль: «По ним с вами свяжется клиника.» убрана, раздел «Контакты» на месте :: {"head":"Контакты","paras":3,"empty":0}
+OK   профиль: пустых строк и схлопнутых секций нет :: [143,238,128,219]
+screenshot: 05-profile-light-ru-1440.png
+OK   карточка: отдельного блока/чипа «Следующий приём» нет :: {"visitCard":0,"visitChip":0,"hasNextPhrase":false,"assignButton":0,"openDialog":"undefined","saveVisit":"undefined","visitSync":"undefined","visitRead":"undefined","observation":1,"profileCard":1,"headerText":"ID 75a80ee3… · patient@healthdiary.ru"}
+OK   карточка: функций диалога и сохранения даты приёма нет :: {"open":"undefined","save":"undefined"}
+OK   обзор: «Данные пациента» и «Наблюдение» на месте :: {"observation":1,"profile":1}
+screenshot: 06-patient-overview-light-ru-1440.png
+OK   вкладка «Заметки»: одна карточка заметок без блока приёма :: {"cards":1,"visitCard":0,"addButton":true}
+screenshot: 07-patient-notes-empty-light-ru-1440.png
+предочистка: 3 старых тестовых заметок удалено
+OK   API заметок отвечает, пациент известен :: {"status":200,"notes":1,"patientId":"75a80ee3-39c5-4423-839b-8dc86dbb2f43"}
+OK   диалог заметки: необязательное поле «Ориентировочная дата следующего приёма» :: {"title":"Новая заметка","labels":["Текст заметки","Ориентировочная дата следующего приёма"],"fieldType":"date","fieldHint":"Необязательно: можно оставить пустым.","describedBy":"hdNoteNextVisitHint","focusInside":true,"buttons":["×","Добавить заметку","Отмена"]}
+OK   диалог заметки: фокус в тексте, «Добавить заметку»/«Отмена» на месте :: ["×","Добавить заметку","Отмена"]
+screenshot: 08-note-dialog-light-ru-1440.png
+OK   заметка с датой: «Следующий приём: 12.11.2026» рядом с датой заметки :: {"next":"Следующий приём: 12.11.2026","date":"30.10.2026, 20:13","pending":false,"text":"Проверка v197: контроль через месяц"}
+OK   API: дата приёма сохранена в заметке на сервере :: {"id":"31e75355-1889-4dfb-b617-9a6e339b99e7","nextVisitDate":"2026-11-12"}
+OK   API: текст заметки возвращается владельцу как есть :: "Проверка v197: контроль через месяц"
+screenshot: 09-note-with-date-light-ru-1440.png
+OK   заметка без даты: подписи «Следующий приём» нет :: {"next":false,"text":"Проверка v197: без даты приёма"}
+OK   удаление заметки: появилась кнопка «Вернуть», записи в списке нет :: {"undo":"Заметка удалена.Вернуть","stillThere":false}
+screenshot: 10-note-deleted-undo-light-ru-1440.png
+OK   undo: заметка вернулась вместе с датой следующего приёма :: {"next":"Следующий приём: 12.11.2026"}
+screenshot: 11-note-restored-light-ru-1440.png
+OK   офлайн: заметка помечена «ждёт отправки», дата в локальной очереди :: {"pending":true,"next":"Следующий приём: 01.12.2026","queued":["2026-12-01"]}
+OK   синхронизация: офлайн-заметка ушла на сервер вместе с датой :: {"id":"f1992e9f-6cdb-496b-9f02-58c45e98360d","nextVisitDate":"2026-12-01"}
+screenshot: 12-note-offline-synced-light-ru-1440.png
+OK   UI не вызывает PUT .../visit :: []
+OK   UI вызывает только заметки кабинета :: []
+OK   EN: «Next appointment: 12.11.2026» в списке заметок :: {"next":"Next appointment: 12.11.2026","add":"Add note"}
+OK   EN: подписи поля даты переведены :: {"labels":["Note text","Estimated date of the next appointment"],"hint":"Optional: you can leave it empty.","title":"New note"}
+screenshot: 13-note-dialog-en-1440.png
+OK   EN: удалённых подписей нет :: {"hasCache":false,"hasContacts":false,"hasBrowser":false}
+scan notes EN: 0 строк(и) с кириллицей
+screenshot: 14-patient-notes-en-1440.png
+OK   тёмная тема: фон #16211B, заметки читаемы :: {"attr":"dark","bg":"rgb(22, 33, 27)","noteBg":"rgb(31, 47, 38)","contrast":{"selector":".hd-note-date","ratio":5.52,"color":"rgb(147, 167, 154)","bg":"rgb(31,47,38)"}}
+screenshot: 15-patient-notes-dark-ru-1440.png
+OK   1024 px светлая: подписи 13.5 px, основной текст 15 px, без горизонтального скролла :: {"overflow":{"doc":0,"screen":0,"body":0,"max":0},"captions":[{"selector":".hd-cab-table-head","size":13.5,"text":"ПациентПочтаПоследнее прохожде"},{"selector":".hd-cab-filter>span","size":13.5,"text":"Статус"},{"selector":".hd-cab-kicker","size":13.5,"text":"КАБИНЕТ ВРАЧА"},{"selector":".hd-cab-stat small","size":13.5,"text":"Всего пациентов"}],"main":15}
+screenshot: 16-patients-light-ru-1024.png
+OK   390 px светлая: подписи 12.5 px, основной текст 15 px, без горизонтального скролла :: {"overflow":{"doc":0,"screen":0,"body":0,"max":0},"captions":[{"selector":".hd-cab-table-head","size":12.5,"text":"ПациентПочтаПоследнее прохожде"},{"selector":".hd-cab-filter>span","size":12.5,"text":"Статус"},{"selector":".hd-cab-kicker","size":12.5,"text":"КАБИНЕТ ВРАЧА"},{"selector":".hd-cab-stat small","size":12.5,"text":"Всего пациентов"}],"main":15}
+screenshot: 16-patients-light-ru-390.png
+OK   390 px: карточка пациента и заметки без горизонтального скролла, подписи не мельче 12.5 :: {"overflow":{"doc":0,"screen":0,"body":0,"max":0},"cardHead":12.5,"noteDate":12.5,"noteNext":12.5,"nextWrap":23}
+screenshot: 17-note-card-light-ru-390.png
+OK   390 px тёмная: фон #16211B, без скролла, дата приёма читаема :: {"theme":"dark","bg":"rgb(22, 33, 27)","overflow":{"doc":0,"screen":0,"body":0,"max":0},"noteNext":12.5,"contrast":{"selector":".hd-note-next","ratio":7.75,"color":"rgb(183, 220, 195)","bg":"rgb(42,61,49)"}}
+screenshot: 18-note-card-dark-ru-390.png
+OK   1024 px тёмная: подписи 13.5 px, без горизонтального скролла :: {"overflow":{"doc":0,"screen":0,"body":0,"max":0},"kicker":13.5,"main":15}
+screenshot: 19-patients-dark-ru-1024.png
+screenshot: 20-patients-dark-ru-1440.png
+OK   демо-данные: тестовые заметки удалены, количество совпадает :: {"before":1,"after":1,"removed":3}
+OK   итог: light/RU/Обычный после reload, без блоков приёма и скролла :: {"theme":"light","lang":"ru","font":"normal","scale":1,"body":15.5,"overflow":{"doc":0,"screen":0,"body":0,"max":0},"hasVisit":false}
+screenshot: 21-patients-final-light-ru-1440.png
+OK   в консоли нет новых ошибок кабинета :: []
+консольные ошибки (всего, включая известные builder-модули): 7
+
+Итог: 45 OK, 0 FAIL

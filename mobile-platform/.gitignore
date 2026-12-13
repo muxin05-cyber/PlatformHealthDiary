@@ -1,0 +1,21 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Ключ подписи release-сборки и пароли к нему живут только вне репозитория
+# (см. README, раздел «Подпись release-сборки»).
+keystore.properties
+*.jks
+*.keystore

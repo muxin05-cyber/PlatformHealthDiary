@@ -1,0 +1,958 @@
+/* HealthDiary stylesheet part: Role selection, authentication, create form and analytics presentation.
+ * Imported in cascade order by style.css.
+ */
+/* ================= v12 ROLE SELECTION / ANALYTICS ================= */
+#roleScreen{overflow:hidden;min-height:100vh}
+.role-bg,.analytics-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 18%,#fffdf8 0,#f7f3ea 48%,#eee9df 100%)}
+.role-bg .orb-one,.analytics-bg .orb-one{position:absolute;width:420px;height:420px;right:-150px;top:-120px;opacity:.55}
+.role-bg .orb-two,.analytics-bg .orb-two{position:absolute;width:320px;height:320px;left:-130px;bottom:-130px;opacity:.5}
+.role-leaf{position:absolute;fill:none;stroke:#a7bda9;stroke-width:1.5;opacity:.22}
+.role-leaf-left{width:250px;height:340px;left:-45px;top:18%}
+.role-leaf-right{width:230px;height:310px;right:-35px;bottom:8%;transform:scaleX(-1);opacity:.17}
+.role-shell{position:relative;z-index:1;width:min(850px,calc(100% - 32px));min-height:100vh;margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:34px 0}
+.role-brand{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.role-mark{width:52px;height:52px}
+.role-card{width:min(760px,100%);padding:38px 40px 28px;border:1px solid rgba(213,207,197,.85);border-radius:30px;background:rgba(255,253,249,.9);box-shadow:0 24px 70px rgba(92,88,82,.12),0 4px 16px rgba(92,88,82,.06);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.role-intro{text-align:center;margin-bottom:25px}.role-intro .eyebrow{font-size:12px}.role-intro h1{margin:7px 0 8px;font-family:"Aptos Display","Trebuchet MS",serif;font-size:30px;line-height:1.12;color:var(--graphite)}.role-intro p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.role-options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.role-option{position:relative;display:flex;align-items:flex-start;gap:15px;text-align:left;border:1px solid #ded9d0;background:#fffdfa;border-radius:20px;padding:20px 18px;cursor:pointer;min-height:166px;transition:.2s ease;box-shadow:0 6px 20px rgba(92,88,82,.05)}
+.role-option:hover{transform:translateY(-2px);border-color:#b8cdbd;box-shadow:0 14px 30px rgba(92,88,82,.1)}
+.role-option-primary{background:linear-gradient(145deg,#f3f8f4,#fffdfa);border-color:#c9d9cd}
+.role-option-icon{width:45px;height:45px;flex:0 0 45px;border-radius:14px;display:grid;place-items:center;background:#e8f0eb;color:#5c7a67;font-size:23px;font-weight:700}.analytics-icon{background:#f0ece3;color:#7c756a}
+.role-option-copy{display:flex;flex-direction:column;gap:8px;padding-right:20px}.role-option-copy strong{font-size:16px;line-height:1.3;color:#393631}.role-option-copy small{font-size:12px;line-height:1.55;color:#8b857d}.role-option-arrow{position:absolute;right:16px;bottom:16px;color:#6f947f;font-size:20px}
+.role-footer{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:21px;color:#9a948b;font-size:11px}.role-dot{width:6px;height:6px;border-radius:50%;background:#9ab39f}
+.role-privacy{margin-top:15px;color:#a39d94;font-size:10px}
+.role-switch-btn{border:1px solid #d8d3ca;background:#f8f5ef;color:#6c665f;border-radius:11px;padding:8px 11px;font-size:11px;font-weight:700;cursor:pointer;transition:.18s}.role-switch-btn:hover{background:#edf3ee;border-color:#c8d9cc;color:#587261}.analytics-switch{position:absolute;right:30px;top:25px}
+#analyticsScreen{position:relative;overflow:auto}.analytics-header{position:relative;z-index:1;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid rgba(221,215,206,.8);background:rgba(250,248,245,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.analytics-content{position:relative;z-index:1;width:min(1120px,calc(100% - 50px));margin:0 auto;padding:48px 0}.analytics-topline h1{font-family:"Aptos Display","Trebuchet MS",serif;font-size:31px;margin:7px 0 8px}.analytics-topline p{font-size:15px;color:var(--muted);margin:0}.analytics-placeholder{margin-top:30px;background:rgba(255,253,249,.88);border:1px solid #ded9d0;border-radius:26px;padding:48px;text-align:center;box-shadow:0 18px 45px rgba(92,88,82,.08)}.analytics-hero-icon{width:74px;height:74px;border-radius:22px;margin:0 auto 18px;display:grid;place-items:center;background:#e8f0eb;color:#5c7a67;font-size:34px}.analytics-placeholder h2{font-family:"Aptos Display","Trebuchet MS",serif;font-size:25px;margin:8px 0}.analytics-placeholder p{max-width:650px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.65}.analytics-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}.analytics-mini-grid div{padding:17px;border-radius:16px;background:#f5f2ed;border:1px solid #e2ddd5}.analytics-mini-grid strong{display:block;font-size:25px;color:#4f6e5b}.analytics-mini-grid span{font-size:11px;color:#8b857d}
+@media(max-width:760px){.role-options{grid-template-columns:1fr}.role-card{padding:28px 20px}.role-intro h1{font-size:25px}.role-option{min-height:auto}.analytics-header{padding:0 16px}.analytics-content{width:calc(100% - 28px);padding:32px 0}.analytics-placeholder{padding:32px 18px}.analytics-mini-grid{grid-template-columns:1fr}.analytics-switch{position:static}}
+
+/* ================= v13 login + upgraded analytics ================= */
+.role-footer{display:none!important}
+.analytics-icon svg,.login-role-badge svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.login-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 16%,#fffefa 0,#f7f3ea 48%,#eee9df 100%)}
+.login-bg .orb-one{position:absolute;width:460px;height:460px;right:-150px;top:-140px;opacity:.5}.login-bg .orb-two{position:absolute;width:350px;height:350px;left:-130px;bottom:-140px;opacity:.45}
+.login-shell{position:relative;z-index:1;width:min(620px,calc(100% - 30px));min-height:100vh;margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px 0}.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}.login-card{width:100%;background:rgba(255,253,249,.94);border:1px solid #ded8cf;border-radius:28px;box-shadow:0 26px 80px rgba(92,88,82,.13),0 5px 20px rgba(92,88,82,.06);padding:28px 34px 26px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.login-back{border:0;background:transparent;color:#7b756c;font-size:13px;font-weight:700;padding:0;cursor:pointer;margin-bottom:18px}.login-back:hover{color:var(--sage-dark)}
+.login-role-badge{display:inline-flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid #d5e0d8;background:#f1f6f2;border-radius:12px;color:#5d7866;font-size:12px;font-weight:800}.login-role-badge>span:first-child{width:25px;height:25px;display:grid;place-items:center}.login-heading{margin:18px 0 21px}.login-heading .eyebrow{font-size:11px}.login-heading h1{font-family:"Aptos Display","Trebuchet MS",serif;font-size:29px;line-height:1.12;margin:7px 0 9px;color:#302e2a}.login-heading p{font-size:14px;line-height:1.55;color:#888178;margin:0;max-width:520px}
+.login-field{margin-bottom:15px}.login-field label{display:block;font-size:12px;font-weight:800;color:#5d625e;margin:0 0 7px 2px}.login-input-wrap{position:relative;display:flex;align-items:center;background:#fafbf9;border:1px solid #dce4de;border-radius:14px;min-height:51px;transition:.18s}.login-input-wrap:focus-within{background:#fff;border-color:#9fbaa7;box-shadow:0 0 0 4px rgba(123,158,137,.1)}.login-input-wrap>span{width:44px;text-align:center;color:#789080;font-size:18px}.login-input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:#35332f;padding:14px 10px 14px 0}.login-input-wrap input::placeholder{color:#aaa49c}.password-toggle{border:0;background:transparent;color:#6f8d7a;font-size:11px;font-weight:800;padding:8px 13px;cursor:pointer}.login-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 1px 13px}.remember-me{display:flex;align-items:center;gap:7px;font-size:11px;color:#77716a}.remember-me input{accent-color:#6f947f}.forgot-password{border:0;background:transparent;color:#6f947f;font-size:11px;font-weight:700;cursor:pointer}.login-error{min-height:0;color:#a55d5d;font-size:11px;line-height:1.4;margin:0 0 10px}.login-submit{width:100%;display:flex;align-items:center;justify-content:space-between;border:0;border-radius:15px;background:linear-gradient(135deg,#6f947f,#587663);color:#fff;padding:14px 17px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(70,105,87,.18);transition:.18s}.login-submit:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(70,105,87,.22)}.login-submit b{font-size:19px;font-weight:500}.login-security{display:flex;align-items:center;gap:10px;margin-top:18px;padding:12px 13px;border-radius:13px;background:#f7f4ef;border:1px solid #e7e1d9}.security-icon{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#e0ece3;color:#5e806b;font-weight:900}.login-security strong,.login-security small{display:block}.login-security strong{font-size:11px;color:#5e625e}.login-security small{font-size:10px;color:#969088;margin-top:2px}.login-foot{margin-top:14px;color:#aaa49b;font-size:10px}
+.analytics-topline{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}.analytics-user-actions{display:flex;align-items:center;gap:8px}.analytics-profile-btn,.analytics-filter-btn{border:1px solid #d9d5ce;background:#fffaf4;color:#6e685f;border-radius:11px;padding:9px 13px;font-size:11px;font-weight:800;cursor:pointer}.analytics-profile-btn:hover,.analytics-filter-btn:hover{background:#eef4ef;color:#587261}.client-search-card{margin-top:27px;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:24px 26px;border:1px solid #dce4de;border-radius:23px;background:linear-gradient(135deg,rgba(243,248,244,.96),rgba(255,253,249,.96));box-shadow:0 12px 34px rgba(92,88,82,.06)}.client-search-copy{min-width:260px}.search-kicker{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:900;color:#71877a}.client-search-copy h2{font-size:19px;margin:6px 0 4px;color:#3d3a35}.client-search-copy p{margin:0;color:#8d877e;font-size:11px}.client-search-wrap{flex:1;position:relative;display:flex;align-items:center;min-width:300px}.client-search-wrap input{width:100%;height:48px;border:1px solid #d8e1da;border-radius:14px;background:#fff;padding:0 55px 0 43px;font-size:13px;color:#383631;outline:0;box-shadow:0 5px 16px rgba(70,105,87,.04)}.client-search-wrap input:focus{border-color:#9fbaa7;box-shadow:0 0 0 4px rgba(123,158,137,.09)}.client-search-icon{position:absolute;left:15px;color:#6f8d7a;font-size:23px;z-index:1}.client-search-wrap kbd{position:absolute;right:10px;border:1px solid #ddd8d0;background:#f6f2eb;border-radius:7px;padding:4px 7px;font-size:9px;color:#989188}
+.analytics-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.analytics-kpi{display:flex;align-items:center;gap:12px;padding:17px;border:1px solid #e1ddd6;border-radius:17px;background:rgba(255,253,249,.9);box-shadow:0 8px 22px rgba(92,88,82,.045)}.kpi-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:#e9f1eb;color:#5d7b67;font-size:20px}.kpi-icon.green{background:#e1eee4}.kpi-icon.beige{background:#f0ece3;color:#857b6e}.kpi-icon.lavender{background:#eeeaf3;color:#77708c}.analytics-kpi span:not(.kpi-icon){display:block;font-size:10px;color:#918a81}.analytics-kpi strong{display:block;font-size:22px;color:#4d6857;margin:2px 0}.analytics-kpi small{font-size:9px;color:#aaa39a}.analytics-work-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.9fr);gap:14px;margin-top:14px}.analytics-panel{border:1px solid #e0dbd4;border-radius:21px;background:rgba(255,253,249,.92);box-shadow:0 12px 32px rgba(92,88,82,.055);overflow:hidden}.analytics-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:21px 22px 15px;border-bottom:1px solid #ece7df}.analytics-panel-head .eyebrow{font-size:9px}.analytics-panel-head h2{font-size:18px;margin:4px 0 0;color:#3d3a35}.analytics-client-list{padding:4px 8px 8px}.analytics-client-row{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) 115px 90px 50px 22px;align-items:center;gap:11px;border:0;border-bottom:1px solid #eeeae4;background:transparent;padding:13px 9px;text-align:left;cursor:pointer}.analytics-client-row:last-child{border-bottom:0}.analytics-client-row:hover{background:#f7faf7}.client-avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#e6eee8;color:#5e7b68;font-size:11px;font-weight:900}.client-main{min-width:0}.client-main b,.client-main small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.client-main b{font-size:12px;color:#4a4741}.client-main small{font-size:9px;color:#99928a;margin-top:3px}.client-last{font-size:9px;color:#989189}.client-status{justify-self:start;padding:5px 7px;border-radius:8px;font-size:8px;font-weight:900}.client-status.done{background:#e6f0e8;color:#5b7965}.client-status.progress{background:#f1ece2;color:#8a7860}.client-score{font-size:11px;color:#587461}.client-arrow{color:#9aa39c;font-size:15px}.analytics-empty-search{text-align:center;padding:38px 15px;color:#918b83}.analytics-empty-search span{font-size:28px;color:#8ca594}.analytics-empty-search strong{display:block;font-size:13px;color:#5e5a54;margin-top:6px}.analytics-empty-search p{font-size:10px}.analytics-insights{padding-bottom:18px}.insight-row{padding:17px 21px 0}.insight-row>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#77716a}.insight-row strong{color:#5c7966}.insight-bar{height:7px;margin-top:8px;background:#eeeae3;border-radius:999px;overflow:hidden}.insight-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#a9c5b0,#6f947f)}.analytics-note{display:flex;gap:9px;margin:22px 20px 0;padding:12px;border-radius:12px;background:#f5f2ed;border:1px solid #e7e1d8}.analytics-note>span{width:19px;height:19px;flex:0 0 19px;border-radius:50%;display:grid;place-items:center;background:#e0e9e2;color:#617e6a;font-size:10px;font-weight:900}.analytics-note p{margin:0;font-size:9px;line-height:1.5;color:#8d877f}.analytics-note b{color:#687c6d}
+@media(max-width:900px){.analytics-kpi-grid{grid-template-columns:repeat(2,1fr)}.analytics-work-grid{grid-template-columns:1fr}.client-search-card{flex-direction:column;align-items:stretch}.client-search-wrap{min-width:0}.analytics-topline{align-items:flex-start;flex-direction:column}.analytics-user-actions{align-self:flex-end}}
+@media(max-width:640px){.login-card{padding:23px 19px}.login-heading h1{font-size:25px}.login-shell{width:calc(100% - 20px)}.analytics-kpi-grid{grid-template-columns:1fr}.analytics-header{height:auto;min-height:70px}.analytics-content{width:calc(100% - 24px);padding:28px 0}.analytics-client-row{grid-template-columns:36px minmax(0,1fr) 65px 20px}.client-last,.client-status{display:none}.analytics-topline h1{font-size:27px}.client-search-card{padding:20px 17px}}
+
+/* ================= v14 auth + create screen polish ================= */
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#f2efe9;border:1px solid #e5e0d8;border-radius:13px;margin:0 0 20px}
+.auth-tab{border:0;background:transparent;color:#8b857d;border-radius:10px;padding:9px 10px;font-size:11px;font-weight:800;cursor:pointer;transition:.18s}
+.auth-tab.active{background:#fff;color:#5d7866;box-shadow:0 2px 8px rgba(45,42,38,.06)}
+.hidden-auth-form{display:none}
+.register-name-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.login-switch-note{display:flex;justify-content:center;align-items:center;gap:5px;margin-top:16px;font-size:11px;color:#969088}
+.login-switch-note button{border:0;background:transparent;color:#64816e;font-size:11px;font-weight:800;cursor:pointer;padding:2px}
+.login-card{width:min(560px,100%);padding:25px 30px 22px;border-radius:25px}
+.login-heading{margin:15px 0 17px}
+.login-heading h1{font-size:27px}
+.login-heading p{font-size:13px}
+.login-security{display:none!important}
+
+/* Narrow, calmer survey creation workspace */
+#startScreen{padding:18px 14px}
+.start-shell{width:min(690px,calc(100% - 24px));max-height:calc(100vh - 36px)}
+.start-nav{margin-bottom:8px}
+.start-brand-row{margin-bottom:12px}
+.start-brand-row .large-mark{width:40px;height:40px}
+.start-brand-row .brand-name{font-size:21px}
+.start-brand-row .brand-caption{font-size:10px}
+.start-card{padding:20px 23px 18px;border-radius:21px;box-shadow:0 18px 50px rgba(45,42,38,.08);border:1px solid #e7e1d8;background:rgba(255,253,249,.96)}
+.card-heading{margin-bottom:16px;text-align:left;padding-bottom:14px;border-bottom:1px solid #eee9e2}
+.card-heading h1{font-size:22px;color:#3d4e43;margin:5px 0 5px}
+.card-heading p{font-size:10.5px;max-width:none;margin:0}
+.form-grid{gap:11px 13px}
+.start-card .field{padding:10px 11px;border:1px solid #ebe5dd;border-radius:14px;background:#fffdfa}
+.start-card .field-wide{grid-column:1/-1}
+.start-card .field label{font-size:10px;margin-bottom:6px;color:#6d6861}
+.start-card .field input,.start-card .field textarea{font-size:12px;padding:9px 10px;border-radius:10px;background:#fff;border-color:#ded8cf}
+.start-card .field textarea{height:53px}
+.start-card .chips{margin-bottom:6px}
+.start-card .chip{font-size:10px;padding:6px 8px;border-radius:9px}
+.start-card .schedule-picker{min-height:38px;border-radius:10px}
+.start-card .start-sections-field{padding-bottom:9px}
+.start-card .survey-creation-options{padding:10px 11px}
+.creation-options-title{margin-bottom:8px!important}
+.creation-options-title span{font-size:9px!important}
+.creation-option-grid{gap:9px!important}
+.creation-option-card{padding:9px 10px!important;border-radius:11px!important}
+.start-actions{margin-top:13px;padding-top:12px;border-top:1px solid #eee9e2}
+.start-card .btn-primary,.start-card .btn-secondary{padding:10px 13px;font-size:11px;border-radius:11px}
+.start-footnote{display:none}
+@media(max-width:820px){.start-shell{width:min(690px,calc(100% - 8px));max-height:none}.start-card{padding:18px}.start-card .field-wide{grid-column:auto}.form-grid{grid-template-columns:1fr}.register-name-grid{grid-template-columns:1fr;gap:0}}
+@media(max-height:760px) and (min-width:821px){#startScreen{padding:10px}.start-shell{width:min(670px,calc(100% - 20px));max-height:calc(100vh - 20px)}.start-card{padding:16px 20px}.card-heading{margin-bottom:10px;padding-bottom:10px}.card-heading h1{font-size:20px}.start-card .field{padding:7px 9px}.start-card .field input,.start-card .field textarea{padding:7px 9px}.start-card .field textarea{height:44px}.start-card .start-sections-field{display:none}.start-actions{margin-top:9px;padding-top:9px}}
+
+/* ================= v15 compact auth redesign ================= */
+.login-shell{width:min(440px,calc(100% - 28px));padding:22px 0 18px}
+.login-brand{gap:11px;margin-bottom:14px}
+.login-brand .role-mark{width:42px;height:42px}
+.login-brand .brand-name{font-size:24px;line-height:1}
+.login-brand .brand-caption{font-size:10px;margin-top:4px}
+.login-card{width:100%;padding:25px 28px 22px;border-radius:24px;box-shadow:0 24px 65px rgba(92,88,82,.12),0 4px 16px rgba(92,88,82,.05)}
+.login-back{font-size:11px;margin-bottom:14px}
+.login-role-badge{padding:7px 10px;border-radius:11px;font-size:13px}
+.login-role-badge>span:first-child{width:22px;height:22px}
+.login-role-badge svg{width:21px;height:21px}
+.login-heading{margin:17px 0 18px}
+.login-heading .eyebrow{font-size:11px}
+.login-heading h1{font-size:31px;line-height:1.08;letter-spacing:-.4px;margin:7px 0 8px}
+.login-heading p{font-size:13px;line-height:1.45;color:#918a82}
+.auth-tabs{margin-bottom:18px;border-radius:12px}
+.auth-tab{font-size:12px;padding:10px 9px}
+.login-field{margin-bottom:13px}
+.login-field label{font-size:12px;margin-bottom:6px}
+.login-input-wrap{min-height:52px;border-radius:13px}
+.login-input-wrap>span{width:42px;font-size:18px}
+.login-input-wrap input{font-size:15px;padding:14px 9px 14px 0}
+.login-input-wrap input::placeholder{font-size:14px}
+.password-toggle{font-size:11px;padding:8px 11px}
+.login-row{margin:2px 1px 12px}
+.remember-me,.forgot-password{font-size:11px}
+.login-submit{min-height:52px;border-radius:14px;padding:13px 16px;font-size:15px}
+.login-submit b{font-size:20px}
+.login-switch-note{font-size:11px;margin-top:14px}
+.login-switch-note button{font-size:11px}
+.login-foot{font-size:9px;margin-top:10px}
+@media(max-width:640px){
+  .login-shell{width:min(410px,calc(100% - 20px));padding:14px 0}
+  .login-card{padding:22px 20px 19px;border-radius:22px}
+  .login-heading h1{font-size:29px}
+}
+
+
+/* ================= v16 interface alignment ================= */
+/* Registration gets a little more horizontal room so the two-name fields never feel cramped. */
+.login-card.register-mode{width:min(520px,100%)}
+.login-card.register-mode .register-name-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.login-card.register-mode .login-input-wrap{min-width:0}
+.login-card.register-mode .login-input-wrap input{min-width:0;width:100%}
+
+/* The analytics role is intentionally more prominent on the role selector. */
+.analytics-role-title{font-size:19px!important}
+
+/* Both workspaces use the same light, airy header treatment. */
+.dashboard-header{background:rgba(250,248,245,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(221,215,206,.8)}
+.analytics-header{background:rgba(250,248,245,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(221,215,206,.8)}
+.analytics-switch{position:static;flex:0 0 auto}
+
+@media(max-width:640px){
+  .login-card.register-mode{width:100%}
+  .login-card.register-mode .register-name-grid{grid-template-columns:1fr;gap:0}
+}
+
+/* ================= v17 About page ================= */
+.about-screen{position:relative;min-height:100vh;overflow:auto;background:linear-gradient(135deg,#f7f3eb 0%,#eef3ee 52%,#f8f5ef 100%)}
+.about-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}.about-bg .soft-orb{position:absolute;border-radius:50%;filter:blur(1px);opacity:.6}.about-shell{position:relative;z-index:1;width:min(1120px,calc(100% - 40px));margin:0 auto;padding:30px 0 54px}.about-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.about-brand{display:flex;align-items:center;gap:12px}.about-brand .brand-name{font-size:24px}.about-brand .brand-caption{font-size:12px}.about-back{border:1px solid #ddd7ce;background:rgba(255,253,249,.8);color:var(--charcoal);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.about-hero{display:grid;grid-template-columns:minmax(0,1.4fr) 320px;gap:28px;align-items:stretch}.about-hero-copy,.about-qr{background:rgba(255,253,249,.88);border:1px solid #ded8cf;border-radius:26px;box-shadow:0 18px 50px rgba(92,88,82,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.about-hero-copy{padding:42px}.about-kicker{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--sage-dark);font-weight:800}.about-hero h1{font-family:"Aptos Display","Trebuchet MS",serif;font-size:42px;line-height:1.08;margin:12px 0 16px;color:var(--graphite)}.about-hero p{font-size:17px;line-height:1.7;color:var(--muted);max-width:700px;margin:0}.about-qr{padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.about-qr img{width:190px;height:190px;border-radius:14px;background:#fff;padding:10px}.about-qr h3{font-size:19px;margin:16px 0 6px}.about-qr p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}.about-section{margin-top:24px}.about-section-title{margin:0 0 13px;font-family:"Aptos Display","Trebuchet MS",serif;font-size:24px}.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.about-card{background:rgba(255,253,249,.82);border:1px solid #e0dbd2;border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(92,88,82,.05)}.about-card-icon{width:40px;height:40px;border-radius:13px;background:var(--sage-bg);color:var(--sage-dark);display:grid;place-items:center;font-size:19px;margin-bottom:14px}.about-card h3{margin:0 0 7px;font-size:17px}.about-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.about-role-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.about-role{display:flex;gap:15px;align-items:flex-start;background:rgba(255,253,249,.82);border:1px solid #e0dbd2;border-radius:18px;padding:22px}.about-role .role-option-icon{flex:0 0 auto}.about-role strong{font-size:17px}.about-role p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.55}.about-audience{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.about-audience div{background:#f0ece5;border-radius:15px;padding:15px;font-size:13px;font-weight:700;color:var(--charcoal)}.about-footer{text-align:center;color:#9a948b;font-size:11px;margin-top:30px}
+@media(max-width:800px){.about-shell{width:calc(100% - 24px);padding-top:18px}.about-hero{grid-template-columns:1fr}.about-hero h1{font-size:34px}.about-hero-copy{padding:28px}.about-grid,.about-role-grid{grid-template-columns:1fr}.about-audience{grid-template-columns:1fr 1fr}.about-header{margin-bottom:20px}}
+.about-link-btn{margin-top:12px;border:0;background:transparent;color:var(--sage-dark);font-size:13px;font-weight:750;cursor:pointer;padding:8px 12px}.about-link-btn:hover{text-decoration:underline}
+
+/* ================= v19 full-screen botanical authentication ================= */
+#loginScreen,
+#roleScreen{
+  position:relative;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+/* Full-screen background: calm botanical photo-like composition made without external assets. */
+#loginScreen .login-bg,
+#roleScreen .role-bg{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 14% 18%, rgba(218,231,219,.95) 0 13%, transparent 38%),
+    radial-gradient(ellipse at 92% 12%, rgba(201,218,202,.9) 0 12%, transparent 34%),
+    radial-gradient(ellipse at 82% 88%, rgba(228,221,201,.88) 0 14%, transparent 38%),
+    linear-gradient(125deg,#dce7dc 0%,#eef1e8 38%,#e9e3d6 68%,#cddbcf 100%);
+}
+
+#loginScreen .login-bg::before,
+#roleScreen .role-bg::before{
+  content:"";
+  position:absolute;
+  inset:-8%;
+  opacity:.58;
+  background:
+    radial-gradient(ellipse 220px 520px at 7% 64%, rgba(82,117,92,.28), transparent 68%),
+    radial-gradient(ellipse 170px 420px at 17% 78%, rgba(91,126,100,.23), transparent 68%),
+    radial-gradient(ellipse 230px 500px at 91% 38%, rgba(75,111,84,.25), transparent 68%),
+    radial-gradient(ellipse 150px 380px at 79% 12%, rgba(108,137,105,.22), transparent 68%);
+  filter:blur(18px);
+  transform:rotate(-4deg);
+}
+
+#loginScreen .login-bg::after,
+#roleScreen .role-bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(30,55,38,.20),transparent 30%,transparent 70%,rgba(30,55,38,.12)),
+    linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%,rgba(39,64,46,.13));
+}
+
+#loginScreen .login-bg .orb-one,
+#loginScreen .login-bg .orb-two,
+#roleScreen .role-bg .orb-one,
+#roleScreen .role-bg .orb-two{display:none}
+
+/* Decorative leaf silhouettes create the botanical depth visible behind the glass card. */
+#loginScreen .login-bg::before{
+  box-shadow:
+    0 0 90px 30px rgba(255,255,255,.18);
+}
+
+#loginScreen .login-shell{
+  position:relative;
+  z-index:2;
+  width:100%;
+  min-height:100vh;
+  margin:0;
+  padding:34px 7vw;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+}
+
+#loginScreen .login-brand{
+  position:absolute;
+  left:7vw;
+  top:34px;
+  margin:0;
+  color:#fff;
+  text-shadow:0 2px 16px rgba(31,53,37,.22);
+}
+#loginScreen .login-brand .brand-name,
+#loginScreen .login-brand .brand-caption{color:#fff}
+#loginScreen .login-brand .brand-caption{opacity:.86}
+#loginScreen .login-brand .role-mark{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);color:#fff;box-shadow:0 8px 24px rgba(37,60,43,.12)}
+
+#loginScreen .login-card{
+  width:min(500px,100%);
+  margin-right:3vw;
+  padding:30px 34px 27px;
+  border:1px solid rgba(255,255,255,.58);
+  border-radius:30px;
+  background:rgba(255,253,248,.78);
+  box-shadow:0 30px 90px rgba(35,55,41,.22),0 8px 30px rgba(35,55,41,.10);
+  backdrop-filter:blur(22px) saturate(1.05);
+  -webkit-backdrop-filter:blur(22px) saturate(1.05);
+}
+#loginScreen .login-back{color:#657168;margin-bottom:15px}
+#loginScreen .login-role-badge{background:rgba(235,243,237,.82);border-color:rgba(180,202,185,.8);color:#4e6e5a}
+#loginScreen .login-heading h1{font-family:"Aptos Display","Trebuchet MS",serif;font-size:32px;letter-spacing:-.55px;color:#2f3a33}
+#loginScreen .login-heading p{color:#707b74;font-size:14px}
+#loginScreen .auth-tabs{background:rgba(233,232,223,.72);border-color:rgba(215,212,202,.72)}
+#loginScreen .auth-tab.active{background:rgba(255,255,255,.9);color:#4f715d}
+#loginScreen .login-input-wrap{background:rgba(255,255,252,.72);border-color:rgba(189,201,191,.72);min-height:54px}
+#loginScreen .login-input-wrap:focus-within{background:#fff;border-color:#8eaa96;box-shadow:0 0 0 4px rgba(111,148,127,.12)}
+#loginScreen .login-submit{background:linear-gradient(135deg,#5f896f,#456c56);box-shadow:0 12px 28px rgba(61,98,75,.22)}
+#loginScreen .login-foot{color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(31,53,37,.28)}
+
+/* Registration keeps the same full-screen visual but gets a wider glass surface. */
+#loginScreen .login-card.register-mode{width:min(610px,100%);padding:30px 36px 27px}
+
+/* Role selection uses the same scenic background and lighter glass cards. */
+#roleScreen .role-shell{
+  position:relative;
+  z-index:2;
+  width:min(1050px,calc(100% - 80px));
+  min-height:100vh;
+  margin:0 auto;
+  padding:34px 0 28px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+#roleScreen .role-brand{
+  position:absolute;
+  top:34px;
+  left:0;
+  color:#fff;
+  text-shadow:0 2px 18px rgba(31,53,37,.24);
+}
+#roleScreen .role-brand .brand-name,
+#roleScreen .role-brand .brand-caption{color:#fff}
+#roleScreen .role-brand .brand-caption{opacity:.86}
+#roleScreen .role-brand .role-mark{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);color:#fff}
+#roleScreen .role-card{
+  width:min(900px,100%);
+  margin:72px auto 0;
+  padding:38px;
+  border:1px solid rgba(255,255,255,.58);
+  border-radius:32px;
+  background:rgba(255,253,248,.70);
+  box-shadow:0 30px 90px rgba(35,55,41,.20);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+#roleScreen .role-intro{text-align:left;margin-bottom:25px}
+#roleScreen .role-intro .eyebrow{color:#5f7868}
+#roleScreen .role-intro h1{font-family:"Aptos Display","Trebuchet MS",serif;font-size:40px;letter-spacing:-.6px;color:#2f3a33;margin:8px 0 9px}
+#roleScreen .role-intro p{font-size:15px;color:#68756d;max-width:620px;margin:0;line-height:1.55}
+#roleScreen .role-options{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#roleScreen .role-option{
+  min-height:190px;
+  border:1px solid rgba(210,218,210,.82);
+  border-radius:23px;
+  background:rgba(255,255,251,.72);
+  box-shadow:0 10px 28px rgba(61,82,67,.08);
+  padding:23px;
+  transition:.2s ease;
+}
+#roleScreen .role-option:hover{transform:translateY(-3px);background:rgba(255,255,252,.88);box-shadow:0 18px 34px rgba(61,82,67,.13);border-color:#b8ccbc}
+#roleScreen .role-option-primary{border-color:#b8cebd}
+#roleScreen .role-option-copy strong{font-size:18px;color:#314037}
+#roleScreen .role-option-copy small{font-size:12px;line-height:1.55;color:#78837c}
+#roleScreen .role-option-icon{background:#e3eee6;color:#54745f}
+#roleScreen .role-option-arrow{color:#527460}
+#roleScreen .role-privacy{color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(31,53,37,.25);text-align:center;margin-top:18px}
+#roleScreen .about-link-btn{align-self:center;margin-top:8px;color:#fff;text-shadow:0 1px 8px rgba(31,53,37,.25);background:transparent;border-color:rgba(255,255,255,.55)}
+
+@media(max-width:900px){
+  #loginScreen .login-shell{justify-content:center;padding:84px 22px 28px}
+  #loginScreen .login-brand{left:22px;top:22px}
+  #loginScreen .login-card{margin:0;width:min(520px,100%)}
+  #roleScreen .role-shell{width:calc(100% - 32px);padding-top:90px}
+  #roleScreen .role-brand{top:22px;left:0}
+  #roleScreen .role-card{margin-top:0;padding:27px}
+}
+@media(max-width:700px){
+  #roleScreen .role-options{grid-template-columns:1fr}
+  #roleScreen .role-intro h1{font-size:32px}
+  #roleScreen .role-option{min-height:0}
+  #loginScreen .login-card,
+  #loginScreen .login-card.register-mode{width:100%;padding:24px 20px 21px;border-radius:24px}
+}
+
+/* ================= v20 photo-based authentication refinement ================= */
+:root{
+  --auth-ink:#294136;
+  --auth-muted:#6f776f;
+  --auth-sage:#4d765f;
+  --auth-sage-dark:#355943;
+  --auth-glass:rgba(250,248,240,.80);
+}
+
+#loginScreen .login-bg,
+#roleScreen .role-bg{
+  background-image:
+    linear-gradient(90deg,rgba(28,53,37,.30) 0%,rgba(35,58,42,.08) 42%,rgba(244,239,222,.12) 100%),
+    linear-gradient(180deg,rgba(255,255,255,.10),rgba(25,49,34,.20)),
+    url('../auth-bg.jpg');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  filter:none;
+}
+
+#loginScreen .login-bg::before,
+#roleScreen .role-bg::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 78% 18%,rgba(255,250,228,.30),transparent 28%),
+    radial-gradient(circle at 18% 82%,rgba(20,55,35,.20),transparent 30%);
+  filter:none;
+  opacity:1;
+  transform:none;
+  box-shadow:none;
+}
+
+#loginScreen .login-bg::after,
+#roleScreen .role-bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(25,48,34,.22),transparent 32%,transparent 68%,rgba(255,248,228,.10));
+}
+
+#loginScreen .login-shell{
+  justify-content:center;
+  align-items:center;
+  padding:42px 24px 34px;
+}
+
+#loginScreen .login-brand{
+  left:42px;
+  top:34px;
+  gap:10px;
+}
+
+#loginScreen .login-brand .role-mark{
+  width:39px;
+  height:39px;
+  border-radius:13px;
+  background:rgba(255,255,250,.16);
+  border-color:rgba(255,255,255,.58);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+
+#loginScreen .login-brand .brand-name{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:24px;
+  font-weight:500;
+  letter-spacing:-.2px;
+}
+
+#loginScreen .login-brand .brand-caption{display:none}
+
+#loginScreen .login-card{
+  width:450px;
+  max-width:100%;
+  margin:26px 0 0;
+  padding:29px 32px 25px;
+  border:1px solid rgba(255,255,255,.70);
+  border-radius:25px;
+  background:rgba(250,248,240,.82);
+  box-shadow:0 26px 80px rgba(22,48,31,.24),0 8px 25px rgba(22,48,31,.13);
+  backdrop-filter:blur(18px) saturate(1.06);
+  -webkit-backdrop-filter:blur(18px) saturate(1.06);
+}
+
+#loginScreen .login-back{
+  color:#667269;
+  font-size:11px;
+  margin-bottom:13px;
+}
+
+#loginScreen .login-role-badge{
+  width:max-content;
+  min-height:31px;
+  padding:5px 10px;
+  border-radius:999px;
+  background:rgba(226,237,227,.78);
+  border:1px solid rgba(177,199,182,.72);
+  color:#456551;
+  font-size:11px;
+  margin-bottom:15px;
+}
+
+#loginScreen .login-heading{text-align:center;margin-bottom:18px}
+#loginScreen .login-heading .eyebrow{
+  color:#54745f;
+  font-size:10px;
+  letter-spacing:.13em;
+}
+#loginScreen .login-heading h1{
+  margin:6px 0 7px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:29px;
+  line-height:1.13;
+  font-weight:500;
+  letter-spacing:-.45px;
+  color:#294136;
+}
+#loginScreen .login-heading p{
+  margin:0 auto;
+  max-width:300px;
+  color:#747c74;
+  font-size:12px;
+  line-height:1.5;
+}
+
+#loginScreen .auth-tabs{
+  height:43px;
+  padding:3px;
+  gap:2px;
+  margin-bottom:17px;
+  border:1px solid rgba(211,212,201,.82);
+  border-radius:11px;
+  background:rgba(235,233,222,.72);
+}
+#loginScreen .auth-tab{
+  border-radius:9px;
+  color:#737b74;
+  font-size:12px;
+  font-weight:650;
+}
+#loginScreen .auth-tab.active{
+  background:rgba(255,255,249,.88);
+  color:#41634e;
+  box-shadow:0 2px 7px rgba(45,69,53,.08);
+}
+
+#loginScreen .login-field{margin-bottom:12px}
+#loginScreen .login-field label{
+  font-size:11px;
+  font-weight:700;
+  color:#5d675f;
+  margin:0 0 5px 2px;
+}
+#loginScreen .login-input-wrap{
+  min-height:48px;
+  border-radius:11px;
+  background:rgba(255,255,250,.60);
+  border-color:rgba(191,201,191,.78);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42);
+}
+#loginScreen .login-input-wrap>span{
+  width:39px;
+  font-size:16px;
+  color:#6c8876;
+}
+#loginScreen .login-input-wrap input{
+  font-size:13px;
+  padding:12px 8px 12px 0;
+  color:#344239;
+}
+#loginScreen .login-input-wrap input::placeholder{font-size:12px;color:#aaa99f}
+#loginScreen .password-toggle{font-size:10px;padding:7px 10px;color:#52735f}
+
+#loginScreen .login-row{margin:1px 1px 12px}
+#loginScreen .remember-me,#loginScreen .forgot-password{font-size:10.5px}
+
+#loginScreen .login-submit{
+  min-height:48px;
+  border-radius:11px;
+  padding:12px 15px;
+  background:linear-gradient(135deg,#527d63 0%,#3f634e 100%);
+  font-size:13px;
+  box-shadow:0 10px 22px rgba(50,86,62,.20);
+}
+#loginScreen .login-submit b{font-size:17px}
+
+#loginScreen .login-security{
+  margin-top:14px;
+  padding:10px 11px;
+  border-radius:11px;
+  background:rgba(242,240,231,.58);
+  border-color:rgba(220,216,204,.72);
+}
+#loginScreen .security-icon{width:23px;height:23px;border-radius:7px;font-size:11px}
+#loginScreen .login-security strong{font-size:10px}
+#loginScreen .login-security small{font-size:9px}
+#loginScreen .login-foot{margin-top:11px;font-size:9px}
+
+#loginScreen .login-card.register-mode{
+  width:560px;
+  padding:29px 34px 25px;
+}
+#loginScreen .register-name-grid{gap:10px}
+#loginScreen .register-mode .login-heading{margin-bottom:16px}
+
+/* Role selection: same photo and typography, with a compact glass panel. */
+#roleScreen .role-shell{
+  width:min(920px,calc(100% - 48px));
+  align-items:center;
+  padding:34px 0 24px;
+}
+#roleScreen .role-brand{
+  top:31px;
+  left:0;
+}
+#roleScreen .role-brand .brand-name{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:24px;
+  font-weight:500;
+}
+#roleScreen .role-brand .brand-caption{display:none}
+#roleScreen .role-card{
+  width:720px;
+  max-width:100%;
+  margin:52px auto 0;
+  padding:32px 34px 30px;
+  border-radius:25px;
+  background:rgba(250,248,240,.80);
+  border:1px solid rgba(255,255,255,.68);
+  box-shadow:0 28px 80px rgba(22,48,31,.21);
+  backdrop-filter:blur(18px) saturate(1.05);
+  -webkit-backdrop-filter:blur(18px) saturate(1.05);
+}
+#roleScreen .role-intro{text-align:center;margin-bottom:21px}
+#roleScreen .role-intro .eyebrow{font-size:10px;letter-spacing:.13em;color:#54745f}
+#roleScreen .role-intro h1{
+  margin:7px 0 7px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:30px;
+  line-height:1.12;
+  font-weight:500;
+  color:#294136;
+}
+#roleScreen .role-intro p{font-size:12px;color:#737d75;max-width:500px;margin:auto}
+#roleScreen .role-options{gap:12px}
+#roleScreen .role-option{
+  min-height:158px;
+  padding:19px;
+  border-radius:17px;
+  background:rgba(255,255,250,.64);
+  border-color:rgba(198,208,198,.78);
+  box-shadow:0 9px 24px rgba(44,68,51,.08);
+}
+#roleScreen .role-option-copy strong{font-size:15px;color:#304238}
+#roleScreen .role-option-copy small{font-size:10.5px;line-height:1.48;color:#788179}
+#roleScreen .role-option-icon{width:42px;height:42px;border-radius:13px;background:#e3eee6;color:#54745f}
+#roleScreen .role-option-arrow{font-size:18px;color:#4d705b}
+#roleScreen .role-privacy{font-size:10px;margin-top:14px}
+#roleScreen .about-link-btn{font-size:11px;margin-top:5px}
+
+@media(max-width:700px){
+  #loginScreen .login-brand{left:20px;top:20px}
+  #loginScreen .login-shell{padding:74px 14px 24px}
+  #loginScreen .login-card{margin-top:12px;padding:25px 20px 21px;border-radius:21px}
+  #loginScreen .login-card.register-mode{width:100%;padding:25px 20px 21px}
+  #loginScreen .login-heading h1{font-size:26px}
+  #roleScreen .role-shell{width:calc(100% - 28px);padding-top:78px}
+  #roleScreen .role-brand{left:0;top:20px}
+  #roleScreen .role-card{margin-top:10px;padding:25px 19px 22px;border-radius:21px}
+  #roleScreen .role-intro h1{font-size:27px}
+}
+
+/* ================= v21 typography refinement ================= */
+/* Typography follows the reference: elegant serif for the main greeting/headings,
+   clean humanist sans-serif for controls and supporting text. */
+#loginScreen .login-brand .brand-name,
+#roleScreen .role-brand .brand-name,
+#loginScreen .login-heading h1,
+#roleScreen .role-intro h1{
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.35px;
+}
+
+#loginScreen .login-heading h1{
+  font-size: 35px;
+  line-height: 1.12;
+  margin: 8px 0 9px;
+}
+
+#loginScreen .login-heading p{
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#loginScreen .login-role-badge{
+  font-size: 12px;
+  padding: 6px 11px;
+}
+
+#loginScreen .auth-tabs{
+  height: 46px;
+}
+#loginScreen .auth-tab{
+  font-size: 13px;
+}
+
+#loginScreen .login-field label{
+  font-size: 12px;
+}
+#loginScreen .login-input-wrap{
+  min-height: 53px;
+  border-radius: 12px;
+}
+#loginScreen .login-input-wrap input{
+  font-size: 15px;
+  padding: 13px 8px 13px 0;
+}
+#loginScreen .login-input-wrap input::placeholder{
+  font-size: 13px;
+}
+#loginScreen .password-toggle{
+  font-size: 11px;
+}
+#loginScreen .remember-me,
+#loginScreen .forgot-password{
+  font-size: 11.5px;
+}
+#loginScreen .login-submit{
+  min-height: 52px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+#loginScreen .login-switch-note,
+#loginScreen .login-switch-note button{
+  font-size: 12px;
+}
+
+/* Role selection: make the welcome line and main title visibly closer to the reference. */
+#roleScreen .role-intro .eyebrow{
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.15px;
+  text-transform: none;
+  font-weight: 500;
+  color: #355943;
+  margin-bottom: 5px;
+}
+#roleScreen .role-intro h1{
+  font-size: 42px;
+  line-height: 1.08;
+  margin: 4px 0 10px;
+}
+#roleScreen .role-intro p{
+  font-size: 14px;
+  line-height: 1.55;
+}
+#roleScreen .role-option-copy strong{
+  font-size: 17px;
+  line-height: 1.25;
+}
+#roleScreen .role-option-copy small{
+  font-size: 12px;
+  line-height: 1.55;
+}
+#roleScreen .role-option{
+  min-height: 168px;
+  padding: 21px;
+}
+
+@media(max-width:700px){
+  #loginScreen .login-heading h1{font-size:31px}
+  #roleScreen .role-intro .eyebrow{font-size:18px}
+  #roleScreen .role-intro h1{font-size:34px}
+  #roleScreen .role-intro p{font-size:13px}
+  #roleScreen .role-option-copy strong{font-size:16px}
+  #roleScreen .role-option-copy small{font-size:11.5px}
+}
+
+
+/* ================= v22 visual / usability upgrade ================= */
+#loginScreen .login-bg,
+#roleScreen .role-bg{
+  background-image:
+    linear-gradient(90deg,rgba(25,51,34,.34) 0%,rgba(40,66,47,.10) 44%,rgba(245,240,222,.12) 100%),
+    linear-gradient(180deg,rgba(255,255,255,.08),rgba(18,45,29,.22)),
+    url('../auth-bg.jpg');
+  background-size:cover;
+  background-position:center;
+}
+#loginScreen .login-bg::before,
+#roleScreen .role-bg::before{background:radial-gradient(circle at 78% 18%,rgba(255,250,228,.28),transparent 29%),radial-gradient(circle at 17% 82%,rgba(20,55,35,.18),transparent 31%)}
+
+.role-switch-btn{
+  border:1px solid rgba(53,89,67,.82);
+  background:#355943;
+  color:#fff;
+  box-shadow:0 8px 20px rgba(31,61,43,.16);
+  font-size:13px;
+  padding:10px 15px;
+}
+.role-switch-btn:hover{background:#294a37;color:#fff;border-color:#294a37;transform:translateY(-1px)}
+
+/* Analytics header: brand, profile and role switch no longer overlap. */
+.analytics-header{height:82px;padding:0 34px;gap:24px}
+.analytics-header .analytics-brand{min-width:0}
+.analytics-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:16px;min-width:0}
+.analytics-profile-summary{display:flex;align-items:center;gap:9px;min-width:0;padding:5px 8px 5px 5px;border-radius:13px;background:rgba(255,255,255,.54);border:1px solid rgba(218,213,204,.72)}
+.analytics-profile-summary>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.analytics-profile-summary b{font-size:12px;color:#3f4a43;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.analytics-profile-summary small{font-size:9px;color:#8b8b83;white-space:nowrap}
+.analytics-user-avatar{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#e4eee7;color:#4e705b;font-size:11px;font-weight:900;flex:0 0 34px}
+.analytics-switch{position:static!important;flex:0 0 auto}
+.analytics-content{padding-top:40px}
+.analytics-topline h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:34px;color:#2f4035}
+.analytics-topline p{font-size:14px;line-height:1.55}
+.analytics-user-actions .role-switch-btn{background:#355943}
+.analytics-profile-btn{font-size:12px;padding:10px 14px}
+
+/* Bigger navigation actions requested for auth / role screens. */
+#roleScreen .about-link-btn,
+#loginScreen .login-back{font-size:14px;font-weight:700}
+#roleScreen .about-link-btn{color:#fff;text-shadow:0 1px 6px rgba(20,44,28,.4)}
+
+/* Creation screen: larger, calmer typography with a little more sage colour. */
+#startScreen{background:linear-gradient(135deg,#f8f5ee 0%,#eef3ed 52%,#f7f0e4 100%)}
+.start-brand-row .brand-name{font-family:Georgia,"Times New Roman",serif;font-size:29px;font-weight:500;color:#355943}
+.start-brand-row .brand-caption{font-size:12px;color:#718178}
+.start-card{background:rgba(255,253,248,.94);border-color:rgba(190,207,195,.75);box-shadow:0 20px 55px rgba(65,92,74,.10)}
+.card-heading .eyebrow{font-size:11px;color:#65806d}
+.card-heading h1{font-family:Georgia,"Times New Roman",serif;font-size:31px;font-weight:500;color:#355943}
+.card-heading p{font-size:13px;line-height:1.55}
+.start-card .field{background:rgba(255,255,252,.76);border-color:#dfe7df}
+.start-card .field label{font-size:13px;color:#4e5d54}
+.start-card .field input,.start-card .field textarea{font-size:14px;padding:12px 13px;border-color:#d7e0d8}
+.start-card .field textarea{height:78px}
+.start-card .chip{font-size:12px;padding:8px 11px;border-radius:11px}
+.start-card .schedule-picker{font-size:13px}
+.start-card .inline-add{font-size:12px;color:#4d765f}
+.start-card .field-note{font-size:11px;color:#829087;line-height:1.45}
+.instruction-field textarea{min-height:82px}
+.start-actions .btn-primary,.start-actions .btn-secondary{font-size:14px;padding:12px 16px}
+
+/* Remove draft language from visible dashboard. */
+.status-pill.draft{display:inline-flex}
+
+/* Section connection handles. */
+.section-canvas-block{overflow:visible!important}
+.section-connect-port{position:absolute;right:-9px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#6f947f;border:3px solid #f7fbf8;box-shadow:0 4px 12px rgba(65,99,77,.24);cursor:crosshair;z-index:30}
+.section-connect-port::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#dce8df}
+.section-connect-port:hover{transform:scale(1.16);background:#466957}
+.section-canvas-label{padding-right:28px}
+.section-canvas-label small{display:block;margin-top:3px;font-size:8px;font-weight:600;color:#829087}
+.rule-path{cursor:pointer;pointer-events:stroke}
+.rule-path:hover{stroke:#466957;stroke-width:4}
+
+@media(max-width:900px){
+  .analytics-header{height:auto;min-height:82px;padding:12px 18px;align-items:center}
+  .analytics-header-actions{gap:8px}
+  .analytics-profile-summary small{display:none}
+  .analytics-profile-summary b{max-width:130px}
+}
+@media(max-width:640px){
+  .analytics-header{flex-wrap:wrap;gap:10px}
+  .analytics-header-actions{width:100%;justify-content:space-between}
+  .analytics-topline h1{font-size:29px}
+  .start-brand-row .brand-name{font-size:25px}
+  .card-heading h1{font-size:28px}
+}
+.section-connect-port{pointer-events:auto!important}
+.start-shell{width:min(900px,calc(100% - 28px));overflow:visible}
+.start-brand-row{max-width:100%;padding:0 10px}
+.start-brand-row .brand-name,.start-brand-row .brand-caption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){.start-shell{width:calc(100% - 18px)}.start-brand-row{padding:0}.start-brand-row .large-mark{width:42px;height:42px}.start-brand-row .brand-name{font-size:24px}}
+
+/* ================= v23 polish ================= */
+#startScreen .start-brand-row{width:100%;max-width:100%;min-width:0;display:flex;justify-content:center;align-items:center;overflow:hidden}
+#startScreen .start-brand-row>div:last-child{min-width:0;max-width:calc(100% - 56px)}
+#startScreen .start-brand-row .brand-name{font-size:31px;line-height:1.05}
+#startScreen .start-brand-row .brand-caption{font-size:13px}
+#startScreen .card-heading h1{font-size:34px;line-height:1.08}
+#startScreen .card-heading p{font-size:15px}
+#startScreen .start-card .field label{font-size:14px}
+#startScreen .start-card .field input,#startScreen .start-card .field textarea{font-size:16px;line-height:1.4}
+#startScreen .start-card .chip,#startScreen .start-card .schedule-picker{font-size:14px}
+#startScreen .start-card .field-note{font-size:12px}
+#startScreen .start-card .inline-add{font-size:14px}
+#startScreen .start-actions .btn-primary,#startScreen .start-actions .btn-secondary{font-size:15px}
+
+/* More legible builder labels */
+.type-badge,.section-add-question,.delete-btn,.logic-select,.option-row input{font-size:14px!important}
+.section-add-question{font-weight:700}
+.option-row input{min-height:42px}
+
+/* Section input/output ports: output on the right, input on the left. */
+.section-input-port{position:absolute;left:-9px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#dce8df;border:3px solid #6f947f;box-shadow:0 4px 12px rgba(65,99,77,.20);z-index:31;cursor:crosshair}
+.section-input-port::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#6f947f}
+.section-input-port:hover{transform:scale(1.16);background:#fff}
+.section-connect-port{top:50%;}
+
+/* Analytics workspace: one stable centered grid, no overlapping header controls. */
+#analyticsScreen{background:linear-gradient(135deg,#f7f4ed 0%,#eef3ee 55%,#f5eee3 100%);}
+#analyticsScreen .analytics-header{height:86px;flex:0 0 86px;width:100%;padding:0 42px;display:flex;align-items:center;justify-content:space-between;gap:30px;background:rgba(255,253,249,.82);border-bottom:1px solid rgba(210,219,212,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#analyticsScreen .analytics-brand{display:flex;align-items:center;gap:12px;min-width:0;flex:0 1 auto}
+#analyticsScreen .analytics-brand .brand-name{font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:500;color:#355943}
+#analyticsScreen .analytics-brand .brand-caption{font-size:11px;color:#7b877f}
+#analyticsScreen .analytics-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-left:auto;min-width:0;flex:0 0 auto}
+#analyticsScreen .analytics-profile-summary{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 7px;background:#f7faf7;border:1px solid #dce5dd;border-radius:14px;min-width:170px;max-width:250px}
+#analyticsScreen .analytics-profile-summary b{font-size:13px;max-width:145px}
+#analyticsScreen .analytics-profile-summary small{font-size:10px}
+#analyticsScreen .analytics-user-avatar{width:38px;height:38px;flex-basis:38px;border-radius:12px;font-size:12px}
+#analyticsScreen .analytics-switch{position:static!important;background:#a85c4d!important;border-color:#a85c4d!important;color:#fff!important;font-size:14px;padding:11px 17px;box-shadow:0 8px 18px rgba(168,92,77,.18)}
+#analyticsScreen .analytics-switch:hover{background:#8f493d!important;border-color:#8f493d!important}
+#analyticsScreen .analytics-logout-btn{border:1px solid #d9d5ce;background:transparent;color:#756e65;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700}
+#analyticsScreen .analytics-content{width:min(1180px,calc(100% - 64px));margin:0 auto;padding:42px 0 60px}
+#analyticsScreen .analytics-topline{display:block;margin-bottom:0}
+#analyticsScreen .analytics-topline h1{font-family:Georgia,"Times New Roman",serif;font-size:38px;line-height:1.08;margin:8px 0 10px}
+#analyticsScreen .analytics-topline p{font-size:16px;line-height:1.6;max-width:760px}
+#analyticsScreen .client-search-card{margin-top:30px}
+#analyticsScreen .analytics-kpi-grid{margin-top:16px}
+#analyticsScreen .analytics-work-grid{margin-top:16px}
+
+@media(max-width:800px){
+  #startScreen .start-brand-row .brand-name{font-size:26px}
+  #startScreen .card-heading h1{font-size:30px}
+  #analyticsScreen .analytics-header{height:auto;min-height:86px;padding:12px 18px;flex-wrap:wrap;gap:10px}
+  #analyticsScreen .analytics-header-actions{width:100%;justify-content:flex-end;flex-wrap:wrap}
+  #analyticsScreen .analytics-content{width:calc(100% - 30px);padding-top:30px}
+  #analyticsScreen .analytics-topline h1{font-size:31px}
+}
+@media(max-width:520px){
+  #startScreen .start-brand-row{justify-content:flex-start}
+  #startScreen .start-brand-row .large-mark{width:38px;height:38px}
+  #startScreen .start-brand-row .brand-name{font-size:23px}
+  #startScreen .start-brand-row .brand-caption{font-size:10px}
+  #analyticsScreen .analytics-profile-summary{min-width:0;max-width:140px}
+  #analyticsScreen .analytics-profile-summary small{display:none}
+  #analyticsScreen .analytics-switch{font-size:12px;padding:9px 12px}
+  #analyticsScreen .analytics-logout-btn{font-size:12px;padding:9px 11px}
+}
+
+/* v23 exact typography increments */
+.header-action.publish-action,.publish-action{font-size:15px!important}
+.delete-btn,.card-action.danger-action{font-size:14px!important}
+.profile-status{font-size:14px!important}
+.section-add-question{font-size:14px!important}
+.type-selector button{font-size:14px!important}
+
+/* ================= v211: выбор роли специалиста при веб-регистрации ================= */
+/* Селект живёт внутри обычного .login-input-wrap, поэтому оформлен как поле
+   входа. Блок скрыт по умолчанию ([hidden]) и показывается только когда
+   GET /api/auth/registration-options отвечает enabled=true. */
+.login-field[hidden]{display:none}
+.login-input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:#35332f;padding:14px 10px 14px 0;cursor:pointer;appearance:none}
+
+/* ================= v240: «глаз» показа/скрытия пароля ================= */
+/* Кнопка — третий элемент .login-input-wrap (иконка, поле, кнопка справа).
+   Ширина фиксированная, поэтому поле не «прыгает» при смене иконки, а
+   внутренние отступы поля и его валидация остаются прежними. */
+.login-input-wrap .password-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  width:36px;
+  height:36px;
+  min-width:36px;
+  margin:0 5px 0 0;
+  padding:0;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#789080;
+  cursor:pointer;
+  -webkit-appearance:none;
+  appearance:none;
+  transition:color .16s,background .16s;
+}
+.login-input-wrap .password-toggle svg{
+  display:block;
+  width:19px;
+  height:19px;
+  pointer-events:none;
+}
+.login-input-wrap .password-toggle .password-eye-off{display:none}
+.login-input-wrap .password-toggle[aria-pressed="true"] .password-eye-open{display:none}
+.login-input-wrap .password-toggle[aria-pressed="true"] .password-eye-off{display:block}
+.login-input-wrap .password-toggle:hover{
+  background:rgba(111,148,127,.13);
+  color:#4e705b;
+}
+.login-input-wrap .password-toggle:active{
+  background:rgba(111,148,127,.22);
+}
+.login-input-wrap .password-toggle:focus-visible{
+  outline:2px solid #7b9e89;
+  outline-offset:1px;
+  background:rgba(111,148,127,.13);
+}
+/* Более поздние редакции #loginScreen .password-toggle задают текстовые
+   padding/цвет — для иконки они не нужны, поэтому перекрываем их. */
+#loginScreen .login-input-wrap .password-toggle{
+  width:36px;
+  height:36px;
+  min-width:36px;
+  margin:0 5px 0 0;
+  padding:0;
+  color:#62806d;
+}
+#loginScreen .login-input-wrap .password-toggle:hover{
+  color:#446551;
+  background:rgba(98,128,109,.14);
+}
+#loginScreen .login-input-wrap .password-toggle:focus-visible{
+  outline-color:#6f947f;
+}
+@media(max-width:640px){
+  #loginScreen .login-input-wrap .password-toggle{width:38px;height:38px;min-width:38px;margin-right:3px}
+}
+

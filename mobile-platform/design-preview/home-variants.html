@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>HealthDiary — варианты экрана «Главная»</title>
+<style>
+  @font-face { font-family: 'Gelasio'; src: url('../app/src/main/res/font/gelasio_bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Gelasio'; src: url('../app/src/main/res/font/gelasio_semibold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_semibold.ttf'); font-weight: 600; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #EBE8E1; font-family: 'Fira', 'Segoe UI', sans-serif; color: #2B2C29; padding: 20px 22px 26px; }
+
+  h1 { font-family: 'Gelasio', Georgia, serif; font-size: 21px; margin: 0 0 4px; }
+  .sub { font-size: 12px; color: #6B6E66; margin: 0 0 14px; max-width: 1180px; line-height: 1.45; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+  .col { width: 290px; }
+  .cap { display: flex; align-items: baseline; gap: 7px; margin: 0 2px 7px; }
+  .cap b { font-size: 13px; font-weight: 600; }
+  .cap i { font-style: normal; font-size: 11px; color: #7A7D74; }
+
+  .phone { position: relative; width: 360px; height: 780px; border-radius: 28px; overflow: hidden;
+           box-shadow: 0 14px 34px rgba(50, 55, 45, .17), 0 1px 0 rgba(255,255,255,.7) inset;
+           background: #FCFAF5; zoom: 0.8; }
+  .phone canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .ui { position: absolute; inset: 0; padding: 0 18px; font-size: 12.5px; }
+
+  .status { display: flex; justify-content: space-between; align-items: center; height: 34px;
+            font-size: 11.5px; font-weight: 600; color: #3A3D38; }
+  .status .dots { display: flex; gap: 3px; align-items: center; }
+  .status .dots span { width: 3px; border-radius: 2px; background: #3A3D38; display: block; }
+  .status .batt { width: 18px; height: 9px; border: 1.4px solid #3A3D38; border-radius: 2.5px; position: relative; }
+  .status .batt::after { content: ''; position: absolute; inset: 1.4px 5px 1.4px 1.4px; background: #3A3D38; border-radius: 1px; }
+
+  .head { display: flex; align-items: center; gap: 9px; margin: 8px 0 14px; }
+  .head h2 { font-family: 'Gelasio', Georgia, serif; font-size: 22px; margin: 0; font-weight: 700; }
+  .head .sun { margin-left: auto; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+               background: rgba(255, 226, 160, .55); }
+
+  .nav { position: absolute; left: 0; right: 0; bottom: 0; height: 66px; background: rgba(252, 249, 242, .972);
+         border-top: 1px solid rgba(237, 231, 218, .9); display: flex; align-items: center; justify-content: space-around;
+         padding: 0 6px 18px; }
+  .nav > div { display: grid; justify-items: center; gap: 4px; font-size: 8.5px; color: #5F6360; white-space: nowrap; }
+  .nav > div.on { color: #4C7A5E; }
+  .nav svg { width: 18px; height: 18px; }
+  .home-ind { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+              width: 108px; height: 4px; border-radius: 3px; background: #4A4D47; opacity: .72; }
+</style>
+</head>
+<body>
+
+<h1>Экран «Главная» — 6 вариантов</h1>
+<p class="sub">
+  Фон одинаковый — «Классический гербарий». Содержимое тоже одинаковое (один опрос на сегодня, один просроченный),
+  чтобы сравнивались только форма карточек и цвета текста.
+</p>
+
+<div class="row" id="row"></div>
+
+<script src="variants-data.js"></script>
+<script>
+
+/* ── Фон: «Классический гербарий» ── */
+const CLASSIC_BG = {
+  stops: ['#FCFAF5', '#F8F2E6', '#F2E8D4'],
+  orbs: [
+    { x: .12, y: .03, r: .62, c: '255,253,246', a: .28 },
+    { x: .94, y: .08, r: .60, c: '205,198,164', a: .08 },
+    { x: .97, y: 1.02, r: .95, c: '166,178,132', a: .11 }
+  ],
+  leafColor: '#578759', veins: 'line', shape: 'broad', blur: 0,
+  strokeWidth: 1.6, strokeAlpha: 0.62, fillAlpha: 0.10, stems: [],
+  leaves: [
+    L(0.00, 0.99, 0.46, 0.20, -34, 1.00),
+    L(0.93, 0.09, 0.44, 0.19, 148, 0.95),
+    L(0.89, 0.94, 0.32, 0.14, -146, 0.90),
+    L(0.02, 0.22, 0.24, 0.10, -26, 0.80),
+    L(0.03, 0.66, 0.34, 0.14, -62, 0.90),
+    L(0.46, 1.00, 0.24, 0.10, -6, 0.78),
+    L(0.93, 0.42, 0.30, 0.13, 104, 0.82),
+    L(0.28, 0.12, 0.20, 0.09, 16, 0.68),
+    L(0.80, 0.70, 0.17, 0.08, 50, 0.55)
+  ]
+};
+
+/* ── иконки ── */
+const ICN = {
+  clipboard: c => `<svg width="20" height="20" viewBox="0 0 22 22"><rect x="4" y="3" width="14" height="16" rx="3" fill="none" stroke="${c}" stroke-width="1.6"/><path d="M7.4 8h7.2M7.4 11.4h7.2M7.4 14.8h4.4" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  clock: c => `<svg width="20" height="20" viewBox="0 0 22 22"><circle cx="11" cy="11" r="7.4" fill="none" stroke="${c}" stroke-width="1.6"/><path d="M11 6.4V11l3.2 2.2" stroke="${c}" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>`,
+  moon: c => `<svg width="20" height="20" viewBox="0 0 22 22"><path d="M13.6 4.2a7.4 7.4 0 1 0 4.2 12.4 6 6 0 0 1-4.2-12.4z" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  arrow: c => `<svg width="15" height="15" viewBox="0 0 20 20"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  home: c => `<path d="M3 10.5 12 3.6l9 6.9V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="${c}" stroke-width="1.7" stroke-linejoin="round"/>`,
+  chart: c => `<path d="M5 20V11M11 20V4M17 20v-6M21 20H3" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round"/>`,
+  chat: c => `<rect x="2.8" y="4.2" width="15" height="11.4" rx="3" fill="none" stroke="${c}" stroke-width="1.7"/><path d="M6.5 15.6v3.6l4-3.6" fill="none" stroke="${c}" stroke-width="1.7" stroke-linejoin="round"/>`,
+  folder: c => `<path d="M3 7.2A1.6 1.6 0 0 1 4.6 5.6h4l1.8 1.9h5A1.6 1.6 0 0 1 17 9.1v6.7a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 15.8z" fill="none" stroke="${c}" stroke-width="1.7" stroke-linejoin="round"/>`,
+  person: c => `<circle cx="10" cy="7.4" r="3.4" fill="none" stroke="${c}" stroke-width="1.7"/><path d="M3.8 17.6c0-3.2 2.8-5.2 6.2-5.2s6.2 2 6.2 5.2" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round"/>`,
+  gear: c => `<circle cx="10" cy="10" r="2.9" fill="none" stroke="${c}" stroke-width="1.7"/><path d="M10 3v2.2M10 14.8V17M3 10h2.2M14.8 10H17M5.1 5.1l1.6 1.6M13.3 13.3l1.6 1.6M14.9 5.1l-1.6 1.6M6.7 13.3l-1.6 1.6" stroke="${c}" stroke-width="1.6" stroke-linecap="round" fill="none"/>`
+};
+
+const NAV = [
+  ['home', 'Главная', true], ['chart', 'Статистика'], ['chat', 'Советчик'],
+  ['folder', 'Мои опросы'], ['person', 'Профиль'], ['gear', 'Настройки']
+];
+
+function chromeHeader() {
+  const nav = NAV.map(([ic, label, on]) =>
+    `<div class="${on ? 'on' : ''}"><svg viewBox="0 0 20 20">${ICN[ic]('#5F6360')}</svg><span>${label}</span></div>`
+  ).join('');
+
+  return `
+    <div class="status">
+      <span>9:41</span>
+      <div class="dots"><span style="height:4px"></span><span style="height:6px"></span><span style="height:8px"></span>
+        <span class="batt"></span></div>
+    </div>
+    <div class="head">
+      <svg width="24" height="24" viewBox="0 0 22 22">
+        <path d="M3 19C3 10 9 3.6 19 3c.6 9.6-6 15.4-16 16z" fill="none" stroke="#4C7A5E" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M4.4 17.6C8 13.4 12 9.2 17.4 4.6" stroke="#4C7A5E" stroke-width="1.1" fill="none"/></svg>
+      <h2>Главная</h2>
+      <span class="sun"><svg width="21" height="21" viewBox="0 0 20 20">
+        <circle cx="10" cy="10" r="4.4" fill="#F2B93B"/>
+        <g stroke="#F2B93B" stroke-width="1.6" stroke-linecap="round">
+          <path d="M10 1.6v2M10 16.4v2M1.6 10h2M16.4 10h2M4.1 4.1l1.4 1.4M14.5 14.5l1.4 1.4M15.9 4.1l-1.4 1.4M5.5 14.5l-1.4 1.4"/></g></svg></span>
+    </div>`;
+}
+
+/* ── содержимое (одинаковое) ── */
+const SURVEY = { title: 'Опрос самочувствия', meta: '12 вопросов · 5 минут' };
+const OVERDUE = { title: 'Опрос о сне', meta: 'Просрочен 2 дня' };
+
+/* ── 1. как сейчас ── */
+function v1() {
+  const card = (icon, tileBg, title, meta, cta, ctaBg) => `
+    <div style="background:#FFFDF8;border:1px solid #E7E1D4;border-radius:16px;padding:12px 13px;display:flex;align-items:center;gap:11px;margin-bottom:12px;box-shadow:0 1px 2px rgba(60,60,40,.05)">
+      <span style="width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:${tileBg};display:grid;place-items:center">${icon}</span>
+      <span style="min-width:0">
+        <span style="display:block;font-size:12.5px;font-weight:500;color:#2C322D">${title}</span>
+        <span style="display:block;font-size:10.5px;color:#8A8D82;margin-top:2px">${meta}</span>
+      </span>
+      <span style="margin-left:auto;font-size:11px;font-weight:500;color:#fff;background:${ctaBg};border-radius:999px;padding:6px 11px;white-space:nowrap">${cta}</span>
+    </div>`;
+
+  return `${chromeHeader()}
+    <p style="font-family:Gelasio,serif;font-size:18px;color:#2F5E46;margin:0 0 14px;font-weight:600">Добрый день, Паша!</p>
+
+    <div style="background:rgba(233,241,235,.94);border:1px solid rgba(207,220,210,.9);border-radius:16px;padding:12px 13px;display:flex;align-items:center;gap:11px;margin-bottom:13px">
+      <span style="width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#7E9E8A;display:grid;place-items:center">
+        <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="7.2" r="3.2" fill="#fff" opacity=".92"/><path d="M3.6 18c0-3.6 2.9-5.6 6.4-5.6S16.4 14.4 16.4 18z" fill="#fff" opacity=".92"/></svg>
+      </span>
+      <span>
+        <span style="display:block;font-size:10.5px;color:#6C7A70">Ваше самочувствие</span>
+        <span style="display:block;font-size:12.5px;font-weight:500;color:#2C322D;margin-top:2px">Продолжайте заботиться о себе</span>
+      </span>
+      <span style="margin-left:auto;color:#5E6E63;font-size:16px">›</span>
+    </div>
+
+    <div style="font-family:Gelasio,serif;font-size:16px;font-weight:700;color:#2A2C29;margin:14px 0 9px">Сегодня</div>
+    ${card(ICN.clipboard('#4C7A5E'), '#EDF3EE', SURVEY.title, SURVEY.meta, 'Начать', '#4C7A5E')}
+
+    <div style="font-family:Gelasio,serif;font-size:16px;font-weight:700;color:#9C5D4E;margin:14px 0 9px">Просроченные</div>
+    ${card(ICN.clock('#A9695B'), '#F6E7E3', OVERDUE.title, OVERDUE.meta, 'Пройти', '#B5715C')}`;
+}
+
+/* ── 2. тонкая линия ── */
+function v2() {
+  const card = (icon, title, meta, cta, ctaColor) => `
+    <div style="background:rgba(255,253,248,.55);border:1px solid #E4DCCB;border-radius:10px;padding:13px 14px;display:flex;align-items:center;gap:11px;margin-bottom:10px">
+      <span style="flex:0 0 20px">${icon}</span>
+      <span>
+        <span style="display:block;font-size:12.5px;color:#3A3D38">${title}</span>
+        <span style="display:block;font-size:10.5px;color:#8A8D82;margin-top:2px">${meta}</span>
+      </span>
+      <span style="margin-left:auto;display:flex;align-items:center;gap:4px;font-size:11px;color:${ctaColor};white-space:nowrap">${cta}${ICN.arrow(ctaColor)}</span>
+    </div>`;
+
+  const sec = (t, c, first) => `<div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:${c};margin:${first ? 16 : 18}px 0 8px">${t}</div>`;
+
+  return `${chromeHeader()}
+    <p style="font-family:Gelasio,serif;font-size:19px;color:#3A4A3E;margin:2px 0 12px;font-weight:600">Добрый день, Паша!</p>
+
+    <div style="border:1px solid #DCE4DA;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;background:rgba(240,245,238,.6)">
+      <span style="flex:0 0 20px"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="7.2" r="3.2" fill="none" stroke="#4C7A5E" stroke-width="1.6"/><path d="M3.6 18c0-3.6 2.9-5.6 6.4-5.6S16.4 14.4 16.4 18" fill="none" stroke="#4C7A5E" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+      <span>
+        <span style="display:block;font-size:12.5px;color:#3A3D38">Продолжайте заботиться о себе</span>
+        <span style="display:block;font-size:10.5px;color:#8A8D82;margin-top:2px">Ваше самочувствие</span>
+      </span>
+      <span style="margin-left:auto;color:#6F947F;font-size:16px">›</span>
+    </div>
+
+    ${sec('Сегодня', '#6E7268', true)}
+    ${card(ICN.clipboard('#4C7A5E'), SURVEY.title, SURVEY.meta, 'Начать', '#4C7A5E')}
+
+    ${sec('Просроченные', '#A6674F', false)}
+    ${card(ICN.clock('#A6674F'), OVERDUE.title, OVERDUE.meta, 'Пройти', '#A6674F')}`;
+}
+
+/* ── 3. акцентная плашка ── */
+function v3() {
+  const card = (icon, accent, title, meta, cta, time) => `
+    <div style="background:#FFFDF8;border:1px solid #EDE7DA;border-left:3px solid ${accent};border-radius:12px;padding:12px 13px;display:flex;align-items:center;gap:11px;margin-bottom:11px;box-shadow:0 2px 6px rgba(80,75,50,.05)">
+      <span style="flex:0 0 20px">${icon}</span>
+      <span>
+        <span style="display:block;font-size:12.5px;font-weight:500;color:#2E322E">${title}</span>
+        <span style="display:block;font-size:10.5px;color:#8A8D82;margin-top:2px">${meta}</span>
+      </span>
+      <span style="margin-left:auto;text-align:right">
+        <span style="display:block;font-size:10px;color:#9A9D92">${time}</span>
+        <span style="display:block;margin-top:5px;font-size:10.5px;color:${accent};border:1px solid ${accent};border-radius:7px;padding:3px 9px;white-space:nowrap">${cta}</span>
+      </span>
+    </div>`;
+
+  const sec = (t, c) => `<div style="display:flex;align-items:center;gap:7px;margin:15px 0 9px">
+      <span style="width:5px;height:5px;border-radius:50%;background:${c};display:block"></span>
+      <span style="font-family:Gelasio,serif;font-size:15.5px;font-weight:700;color:${c}">${t}</span></div>`;
+
+  return `${chromeHeader()}
+    <p style="font-family:Gelasio,serif;font-size:18px;color:#2F5E46;margin:0 0 13px;font-weight:600">Добрый день, Паша!</p>
+
+    <div style="background:#FFFDF8;border:1px solid #EDE7DA;border-radius:12px;padding:13px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 6px rgba(80,75,50,.05)">
+      <span style="width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#EAF2EC;display:grid;place-items:center">
+        <svg width="19" height="19" viewBox="0 0 20 20"><circle cx="10" cy="7.2" r="3.2" fill="none" stroke="#4C7A5E" stroke-width="1.6"/><path d="M3.6 18c0-3.6 2.9-5.6 6.4-5.6S16.4 14.4 16.4 18" fill="none" stroke="#4C7A5E" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      <span>
+        <span style="display:block;font-size:10.5px;color:#7C8A7F">Ваше самочувствие</span>
+        <span style="display:block;font-size:12.5px;font-weight:500;color:#2C322D;margin-top:2px">Продолжайте заботиться о себе</span>
+      </span>
+      <span style="margin-left:auto;color:#6F947F;font-size:16px">›</span>
+    </div>
+
+    ${sec('Сегодня', '#3F6B52')}
+    ${card(ICN.clipboard('#3F6B52'), '#6F947F', SURVEY.title, SURVEY.meta, 'Начать', 'до 21:00')}
+
+    ${sec('Просроченные', '#9C5D4E')}
+    ${card(ICN.clock('#9C5D4E'), '#B5715C', OVERDUE.title, OVERDUE.meta, 'Пройти', '13 мин')}`;
+}
+
+/* ── 4. строки без карточек ── */
+function v4() {
+  const row = (icon, title, meta, last) => `
+    <div style="display:flex;align-items:center;gap:12px;padding:13px 2px;${last ? '' : 'border-bottom:1px solid #E6E0D2'}">
+      <span style="flex:0 0 20px">${icon}</span>
+      <span>
+        <span style="display:block;font-size:12.5px;color:#333733">${title}</span>
+        <span style="display:block;font-size:10.5px;color:#8F9288;margin-top:3px">${meta}</span>
+      </span>
+      <span style="margin-left:auto;color:#A9AC9F;font-size:16px">›</span>
+    </div>`;
+
+  const sec = (t, c, n, first) => `<div style="display:flex;align-items:baseline;justify-content:space-between;margin:${first ? 16 : 18}px 0 4px">
+      <span style="font-family:Gelasio,serif;font-size:15px;font-weight:700;color:${c}">${t}</span>
+      <span style="font-family:Gelasio,serif;font-size:15px;color:${c};opacity:.65">${n}</span></div>`;
+
+  return `${chromeHeader()}
+    <p style="font-family:Gelasio,serif;font-size:20px;color:#2F4A38;margin:2px 0 10px;font-weight:600">Добрый день, Паша!</p>
+
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 2px 16px;border-bottom:1px solid #DCD9C8">
+      <span style="font-size:11.5px;color:#5F6B60">Ваше самочувствие — <span style="color:#3F6B52">продолжайте заботиться о себе</span></span>
+      <span style="margin-left:auto;color:#8FA493;font-size:15px">›</span>
+    </div>
+
+    ${sec('Сегодня', '#4B6B57', '1', true)}
+    ${row(ICN.clipboard('#4C7A5E'), SURVEY.title, SURVEY.meta, false)}
+
+    ${sec('Просроченные', '#9C5D4E', '1', false)}
+    ${row(ICN.clock('#9C5D4E'), OVERDUE.title, OVERDUE.meta, true)}`;
+}
+
+/* ── 5. тёплый ── */
+function v5() {
+  const card = (icon, title, meta, cta, ctaBg, chip) => `
+    <div style="background:#FFFCF6;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:12px;box-shadow:0 10px 22px rgba(150,120,90,.12)">
+      <span style="width:38px;height:38px;flex:0 0 38px;border-radius:13px;background:#F4EDE1;display:grid;place-items:center">${icon}</span>
+      <span>
+        <span style="display:block;font-size:12.5px;font-weight:500;color:#3B3129">${title}</span>
+        <span style="display:flex;align-items:center;gap:6px;margin-top:3px">
+          <span style="font-size:10.5px;color:#96897C">${meta}</span>
+          ${chip || ''}
+        </span>
+      </span>
+      <span style="margin-left:auto;font-size:11px;font-weight:500;color:#fff;background:${ctaBg};border-radius:11px;padding:7px 12px;white-space:nowrap">${cta}</span>
+    </div>`;
+
+  const sec = (t, c) => `<div style="font-family:Gelasio,serif;font-size:16.5px;font-weight:700;color:${c};margin:15px 0 10px">${t}</div>`;
+
+  return `${chromeHeader()}
+    <p style="font-family:Gelasio,serif;font-size:19px;color:#4A5A3E;margin:0 0 14px;font-weight:600">Добрый день, Паша!</p>
+
+    <div style="background:#FFFCF6;border-radius:20px;padding:15px 16px;display:flex;align-items:center;gap:13px;box-shadow:0 10px 22px rgba(150,120,90,.12)">
+      <span style="width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#EDF3EC;display:grid;place-items:center">
+        <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="7.2" r="3.2" fill="none" stroke="#4C7A5E" stroke-width="1.6"/><path d="M3.6 18c0-3.6 2.9-5.6 6.4-5.6S16.4 14.4 16.4 18" fill="none" stroke="#4C7A5E" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      <span>
+        <span style="display:block;font-size:10.5px;color:#96897C">Ваше самочувствие</span>
+        <span style="display:block;font-size:12.5px;font-weight:500;color:#3B3129;margin-top:2px">Продолжайте заботиться о себе</span>
+      </span>
+      <span style="margin-left:auto;color:#B79E8C;font-size:16px">›</span>
+    </div>
+
+    ${sec('Сегодня', '#3C5A46')}
+    ${card(ICN.clipboard('#3C5A46'), SURVEY.title, SURVEY.meta, 'Начать', '#4C7A5E', '')}
+
+    ${sec('Просроченные', '#7A4B3A')}
+    ${card(ICN.clock('#9C5D4E'), OVERDUE.title, 'Просрочен', 'Пройти', '#B5715C',
+      '<span style="font-size:9.5px;color:#9C5D4E;background:#F6E7E0;border-radius:999px;padding:2px 7px">2 дня</span>')}`;
+}
+
+/* ── 6. фокус-карточка ── */
+function v6() {
+  const row = (icon, title, meta, last) => `
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 2px;${last ? '' : 'border-bottom:1px solid #E5E2D3'}">
+      <span style="flex:0 0 20px">${icon}</span>
+      <span>
+        <span style="display:block;font-size:12.5px;color:#333733">${title}</span>
+        <span style="display:block;font-size:10.5px;color:#8F9288;margin-top:2px">${meta}</span>
+      </span>
+      <span style="margin-left:auto;color:#A9AC9F;font-size:16px">›</span>
+    </div>`;
+
+  const sec = (t, first) => `<div style="font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#77796F;margin:${first ? 16 : 18}px 0 2px">${t}</div>`;
+
+  return `${chromeHeader()}
+    <p style="font-family:Gelasio,serif;font-size:20px;color:#2C4436;margin:2px 0 12px;font-weight:600">Добрый день, Паша!</p>
+
+    <div style="background:linear-gradient(160deg,#F6FAF5,#E8F0E4);border:1px solid #D9E5D6;border-radius:22px;padding:16px 16px 15px">
+      <div style="font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#7B8A7C">Ваше самочувствие</div>
+      <div style="font-family:Gelasio,serif;font-size:19px;line-height:1.25;color:#2C4436;font-weight:600;margin:7px 0 12px">
+        Продолжайте заботиться<br>о себе
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <svg width="38" height="38" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="16" fill="none" stroke="#D6E3D3" stroke-width="3.4"/>
+          <circle cx="20" cy="20" r="16" fill="none" stroke="#4C7A5E" stroke-width="3.4"
+                  stroke-linecap="round" stroke-dasharray="72 100" transform="rotate(-90 20 20)"/>
+        </svg>
+        <span>
+          <span style="display:block;font-size:12px;font-weight:500;color:#2C4436">7 дней подряд</span>
+          <span style="display:block;font-size:10.5px;color:#7B8A7C;margin-top:2px">неделя в порядке</span>
+        </span>
+        <span style="margin-left:auto;font-size:11px;color:#4C7A5E;display:flex;align-items:center;gap:4px">Открыть${ICN.arrow('#4C7A5E')}</span>
+      </div>
+    </div>
+
+    ${sec('Сегодня', true)}
+    ${row(ICN.clipboard('#4C7A5E'), SURVEY.title, SURVEY.meta, false)}
+
+    ${sec('Просроченные', false)}
+    ${row(ICN.clock('#9C5D4E'), OVERDUE.title, OVERDUE.meta, true)}`;
+}
+
+const HOME_VARIANTS = [
+  { name: '1. Как сейчас', note: 'точка отсчёта', build: v1 },
+  { name: '2. Тонкая линия', note: 'бумага, без плиток', build: v2 },
+  { name: '3. Акцентная плашка', note: 'полоса статуса', build: v3 },
+  { name: '4. Строки', note: 'без карточек', build: v4 },
+  { name: '5. Тёплый', note: 'мягкие формы, чипы', build: v5 },
+  { name: '6. Фокус', note: 'большая карточка', build: v6 }
+];
+
+const row = document.getElementById('row');
+
+HOME_VARIANTS.forEach(v => {
+  const col = document.createElement('div');
+  col.className = 'col';
+  col.innerHTML = `
+    <div class="cap"><b>${v.name}</b><i>${v.note}</i></div>
+    <div class="phone"><canvas></canvas><div class="ui">${v.build()}</div><div class="home-ind"></div><div class="nav">${''}</div></div>`;
+  row.appendChild(col);
+
+  // навигация вставляется отдельно, чтобы не дублировать разметку в каждом варианте
+  const nav = col.querySelector('.nav');
+  nav.innerHTML = NAV.map(([ic, label, on]) =>
+    `<div class="${on ? 'on' : ''}"><svg viewBox="0 0 20 20">${ICN[ic]('#5F6360')}</svg><span>${label}</span></div>`
+  ).join('');
+
+  drawBackground(col.querySelector('canvas'), CLASSIC_BG);
+});
+
+</script>
+</body>
+</html>

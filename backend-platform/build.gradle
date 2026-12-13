@@ -1,0 +1,82 @@
+/*
+ * Wrapper закреплён на Gradle 8.14.3 (gradle/wrapper/gradle-wrapper.properties):
+ * Spring Boot 3.3.0 несовместим с Gradle 9 — bootJar падает с
+ * NoSuchMethodError: CopyProcessingSpec.getDirMode(). Не поднимайте wrapper
+ * без обновления Spring Boot.
+ */
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.0'              // ← обновлено для Gradle 9
+    id 'io.spring.dependency-management' version '1.1.6'       // ← обновлено
+}
+
+group = 'org.backend'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(23)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.postgresql:postgresql:42.7.3'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
+
+    // Советчик — GigaChat через свой SDK (chat.giga). Spring AI (эмбеддинги
+    // ONNX, Qdrant) из зависимостей убран: RAG-слой не используется, но
+    // заставлял приложение читать ~2,6 ГБ моделей и стучаться в Qdrant при
+    // каждом старте (см. README, «RAG/эмбеддинги отключены»).
+    implementation 'chat.giga:gigachat-java:0.1.24'
+
+    // Разбор документов базы знаний (v200, docs/rag-agent-design.md §5.2–5.3):
+    // PDF с текстовым слоем — PDFBox 2.x, DOCX — Apache POI. OCR нет, поэтому
+    // сканы отклоняются отдельным сообщением, а не индексируются пустым текстом.
+    implementation 'org.apache.pdfbox:pdfbox:2.0.31'
+    implementation 'org.apache.poi:poi-ooxml:5.2.5'
+
+    compileOnly 'org.projectlombok:lombok:1.18.38'
+    annotationProcessor 'org.projectlombok:lombok:1.18.38'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.junit.platform:junit-platform-console:1.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+
+
+
+
+}
+
+test {
+    useJUnitPlatform()
+}
+
+/*
+ * Запуск тестов без Gradle test worker: в этом окружении (кириллица
+ * в пути проекта) worker не стартует. JavaExec вызывает JUnit
+ * ConsoleLauncher напрямую в отдельном java-процессе.
+ */
+tasks.register('integrationTest', JavaExec) {
+    dependsOn testClasses
+    group = 'verification'
+    description = 'Интеграционные тесты через JUnit ConsoleLauncher.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.junit.platform.console.ConsoleLauncher'
+    args = ['--scan-classpath', '--include-classname', '.*IT']
+}
+
+tasks.register('unitTest', JavaExec) {
+    dependsOn testClasses
+    group = 'verification'
+    description = 'Unit-тесты через JUnit ConsoleLauncher (в обход test worker).'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.junit.platform.console.ConsoleLauncher'
+    args = ['--scan-classpath', '--include-classname', '.*Test']
+}

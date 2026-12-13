@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Передний слой адаптивной иконки приложения.
+
+    Раньше здесь была стандартная фигура Android Studio (робот
+    на зелёном). Теперь эмблема «Дневника здоровья» — тот же лист
+    с прожилкой и ветвью, что в ic_brand_emblem.xml и в конструкторе
+    опросов (index.html, .brand-mark).
+
+    Контуры взяты из ic_brand_emblem.xml один в один (viewport 64),
+    поэтому группа переносит их в viewport 108 и увеличивает в 1.2
+    раза: эмблема занимает ~56 % ширины и остаётся внутри безопасной
+    зоны адаптивной иконки (круг 66 dp по центру), то есть не
+    обрезается ни круглой, ни квадратной маской.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:pivotX="31"
+        android:pivotY="30"
+        android:scaleX="1.2"
+        android:scaleY="1.2"
+        android:translateX="23"
+        android:translateY="24">
+
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"
+            android:strokeColor="#466957"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="4.2" />
+
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M17 49C27 38 34 28 44 17"
+            android:strokeColor="#466957"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="4.2" />
+
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M28 38C22 38 17 35 14 30"
+            android:strokeColor="#466957"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="4.2" />
+    </group>
+</vector>

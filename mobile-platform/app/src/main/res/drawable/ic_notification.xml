@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Маленькая иконка уведомления (24 dp).
+
+    Тот же лист, что в эмблеме приложения (ic_brand_emblem.xml),
+    но белым: Android сам закрашивает маленькую иконку уведомления
+    цветом шторки, поэтому цветной фон здесь недопустим.
+
+    Контуры — из viewport 64, группа увеличивает их в 1.35 раза
+    и центрирует: эмблема занимает ~72 % иконки, толщина штриха
+    после масштабирования — примерно 1,6 dp. Первая версия была
+    толще (2 dp): на 24 dp лист сливался в белое пятно.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <group
+        android:pivotX="31"
+        android:pivotY="30"
+        android:scaleX="1.35"
+        android:scaleY="1.35"
+        android:translateX="1"
+        android:translateY="2">
+
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="3.2" />
+
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M17 49C27 38 34 28 44 17"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="3.2" />
+
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M28 38C22 38 17 35 14 30"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="3.2" />
+    </group>
+</vector>

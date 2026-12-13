@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Эмблема «Дневника здоровья» — та же, что в конструкторе опросов
+    (index.html, .brand-mark): стилизованный лист с прожилкой и ветвью.
+    Контуры сохранены один в один, меняется только цвет и толщина.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <path
+        android:pathData="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"
+        android:fillColor="#00000000"
+        android:strokeColor="#466957"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:pathData="M17 49C27 38 34 28 44 17"
+        android:fillColor="#00000000"
+        android:strokeColor="#466957"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:pathData="M28 38C22 38 17 35 14 30"
+        android:fillColor="#00000000"
+        android:strokeColor="#466957"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

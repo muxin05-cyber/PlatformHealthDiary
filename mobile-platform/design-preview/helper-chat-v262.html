@@ -1,0 +1,653 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Советчик — панель вкладок и оформление ответов (v262)</title>
+<!--
+  Макет для проверки глазами: экран Советчика после правок v262.
+
+  Три кадра, ширина 390 px (телефон), размеры в px = dp:
+
+  1. Вход в Советчика — нижняя панель вкладок видна под полосой ввода.
+  2. Листаем старые сообщения — панель скрыта, переписка занимает
+     освободившиеся ~57 dp.
+  3. Полный ответ модели — на весь экран, с крестиком; форматирование:
+     заголовки с линией, списки (маркированные и нумерованные),
+     плашка «Рекомендация», цитата и блок кода.
+
+  Цвета — токены темы приложения (Color.kt / Theme.kt): светлая тема
+  background #F8F5ED, surface #FFFDF8, primary #6F947F,
+  secondary #466957; тёмная — #17231D / #203028 / #86AB96 / #A8C4B2.
+-->
+<style>
+  :root {
+    --bg: #F8F5ED;
+    --surface: #FFFDF8;
+    --surface-variant: #F3EFE6;
+    --outline: #E7E1D4;
+    --primary: #6F947F;
+    --secondary: #466957;
+    --text: #292B28;
+    --text-2: #646660;
+    --nav: #FCF9F2;
+    --nav-border: #EDE7DA;
+    --bubble: #DCE8DF;
+    --bubble-text: #466957;
+    --user: #6F947F;
+    --success: #DCE8DF;
+    --success-text: #466957;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 28px 26px 40px;
+    background: #EDE8DC;
+    color: var(--text);
+    font-family: "Fira Sans", "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .frame {
+    width: 390px;
+    flex: none;
+    background: var(--bg);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(41, 43, 40, .12);
+    border: 1px solid #DED7C7;
+  }
+
+  .frame-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    color: #4A544C;
+    margin: 0 0 8px 4px;
+  }
+
+  .frame-title small {
+    display: block;
+    font-family: "Fira Sans", sans-serif;
+    font-size: 11.5px;
+    color: #7A8078;
+    margin-top: 2px;
+  }
+
+  .screen {
+    display: flex;
+    flex-direction: column;
+    height: 850px;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 12px 6px;
+  }
+
+  .emblem {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: .85;
+  }
+
+  .header h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .icon-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--primary);
+    font-size: 18px;
+  }
+
+  .chat {
+    flex: 1;
+    padding: 6px 20px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  .bubble {
+    max-width: 88%;
+    border-radius: 22px 22px 22px 8px;
+    background: var(--bubble);
+    color: var(--bubble-text);
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 20px;
+    align-self: flex-start;
+  }
+
+  .bubble .who {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    opacity: .8;
+    margin-bottom: 4px;
+  }
+
+  .bubble.me {
+    align-self: flex-end;
+    border-radius: 22px 22px 8px 22px;
+    background: var(--user);
+    color: #FFFFFF;
+  }
+
+  .card {
+    max-width: 94%;
+    align-self: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 22px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 2px rgba(41, 43, 40, .05);
+  }
+
+  .kicker {
+    display: inline-block;
+    background: var(--surface-variant);
+    color: var(--secondary);
+    border-radius: 12px;
+    padding: 4px 9px;
+    font-family: Georgia, serif;
+    font-size: 11.5px;
+  }
+
+  .card h2 {
+    margin: 10px 0 10px;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 23px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .card h3 {
+    margin: 14px 0 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card h3::before {
+    content: "";
+    width: 3px; height: 15px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: .65;
+  }
+
+  .card p {
+    margin: 0 0 9px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text);
+  }
+
+  .card ul, .card ol {
+    margin: 0 0 4px;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .card li {
+    position: relative;
+    font-size: 14px;
+    line-height: 20px;
+    padding-left: 18px;
+    margin-bottom: 7px;
+  }
+
+  .card ul li::before {
+    content: "";
+    position: absolute;
+    left: 2px; top: 8px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: .55;
+  }
+
+  .card ol { counter-reset: step; }
+  .card ol li { counter-increment: step; padding-left: 24px; }
+  .card ol li::before {
+    content: counter(step) ".";
+    position: absolute;
+    left: 0; top: 0;
+    color: var(--secondary);
+    font-weight: 600;
+  }
+
+  .callout {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--success);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+
+  .callout .drop {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--success-text);
+    opacity: .8;
+    flex: none;
+    margin-top: 2px;
+  }
+
+  .callout .label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+    color: var(--success-text);
+  }
+
+  .callout p { margin: 3px 0 0; }
+
+  .quote {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0 4px;
+  }
+
+  .quote .bar {
+    width: 3px;
+    border-radius: 2px;
+    background: rgba(70, 105, 87, .5);
+    flex: none;
+  }
+
+  .quote .body {
+    background: rgba(243, 239, 230, .6);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-style: italic;
+    color: var(--text-2);
+    font-size: 13.5px;
+    line-height: 19px;
+  }
+
+  .code {
+    background: var(--surface-variant);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 12px;
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 18px;
+    color: var(--text);
+    white-space: pre;
+  }
+
+  .composer {
+    margin: 0 8px 4px;
+    border: 1px solid rgba(231, 225, 212, .9);
+    background: var(--surface);
+    border-radius: 26px;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 3px 10px rgba(41, 43, 40, .07);
+  }
+
+  .composer .field {
+    flex: 1;
+    background: var(--surface-variant);
+    border-radius: 18px;
+    padding: 10px 14px;
+    color: var(--text-2);
+    font-size: 14px;
+  }
+
+  .composer .send {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: grid; place-items: center;
+    font-size: 15px;
+  }
+
+  .nav {
+    border-top: 1px solid var(--nav-border);
+    background: var(--nav);
+    display: flex;
+    padding: 6px 2px 8px;
+    border-radius: 26px 26px 0 0;
+  }
+
+  .nav .item {
+    flex: 1;
+    text-align: center;
+    font-size: 10px;
+    color: var(--text-2);
+    line-height: 14px;
+  }
+
+  .nav .item .glyph {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+
+  .nav .item.active { color: var(--primary); font-weight: 600; }
+
+  .hidden-note {
+    padding: 8px 16px 12px;
+    font-size: 11.5px;
+    color: #7A8078;
+    text-align: center;
+  }
+
+  .full-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px 8px;
+  }
+
+  .full-header .titles { flex: 1; }
+
+  .full-header .titles .t1 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    line-height: 27px;
+    color: var(--secondary);
+  }
+
+  .full-header .titles .t2 {
+    font-size: 12px;
+    color: var(--text-2);
+    margin-top: 2px;
+  }
+
+  .x {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 20px;
+    color: var(--text-2);
+  }
+
+  .scroll-body {
+    flex: 1;
+    padding: 4px 20px 20px;
+    overflow: hidden;
+  }
+
+  .full-card {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 22px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(41, 43, 40, .05);
+  }
+
+  .divider {
+    height: 1px;
+    background: rgba(231, 225, 212, .9);
+    margin: 12px 0;
+  }
+
+  .dark {
+    background: #17231D;
+    border-color: #3B4C42;
+  }
+
+  .dark .screen { color: #F1F3EE; }
+  .dark .header h1 { color: #F1F3EE; }
+  .dark .full-header .titles .t1 { color: #A8C4B2; }
+  .dark .full-header .titles .t2 { color: #B9C5BC; }
+  .dark .nav { background: #202D26; border-top-color: #3B4C42; }
+  .dark .nav .item { color: #B9C5BC; }
+  .dark .nav .item.active { color: #86AB96; }
+  .dark .bubble { background: #314A3C; color: #F1F3EE; }
+  .dark .bubble .who { color: #D6E2D8; }
+  .dark .bubble.me { background: #86AB96; color: #17231D; }
+  .dark .card, .dark .full-card { background: #203028; border-color: #3B4C42; }
+  .dark .kicker { background: #293A30; color: #A8C4B2; }
+  .dark .card h2, .dark .card p, .dark .card li, .dark .code { color: #F1F3EE; }
+  .dark .card h3 { color: #86AB96; }
+  .dark .callout { background: #314A3C; }
+  .dark .callout .label, .dark .callout .drop { background-color: #A8C4B2; color: #A8C4B2; }
+  .dark .callout .label { background: none; color: #A8C4B2; }
+  .dark .quote .body { background: rgba(41, 58, 48, .6); color: #D6E2D8; }
+  .dark .code { background: #293A30; }
+  .dark .composer { background: #203028; border-color: #3B4C42; }
+  .dark .composer .field { background: #293A30; color: #B9C5BC; }
+  .dark .composer .send { background: #86AB96; color: #17231D; }
+  .dark .divider { background: #3B4C42; }
+  .dark .hidden-note { color: #9EB0A4; }
+
+  .legend {
+    width: 100%;
+    max-width: 830px;
+    font-size: 12.5px;
+    color: #55605A;
+    line-height: 19px;
+    background: #FBF9F2;
+    border: 1px solid #E4DECF;
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  .legend b { color: #2F3A33; }
+</style>
+</head>
+<body>
+
+  <!-- ─── 1. Вход в Советчика: панель видна ─────────────────────── -->
+  <div>
+    <p class="frame-title">1 · Вход в Советчика — панель вкладок видна
+      <small>чат + полоса ввода + шесть вкладок</small>
+    </p>
+    <div class="frame">
+      <div class="screen">
+        <div class="header">
+          <div class="emblem"></div>
+          <h1>Советчик</h1>
+          <div class="icon-btn">✦</div>
+        </div>
+
+        <div class="chat">
+          <div class="bubble me">Как спал — нормально, но к вечеру нет сил.</div>
+
+          <div class="bubble">
+            <div class="who">Советчик</div>
+            Сон <b>важнее</b> диеты: за неделю в среднем 6 часов,
+            два пробуждения за ночь.
+          </div>
+
+          <div class="card">
+            <span class="kicker">Оценка вашего состояния</span>
+            <h2>Сон остаётся слабым местом</h2>
+            <p>По ответам за неделю видно: засыпаете позже 00:30 в
+              четыре ночи из семи.</p>
+            <div class="callout">
+              <div class="drop"></div>
+              <div>
+                <div class="label">Рекомендация</div>
+                <p>Начните с режима сна — он влияет на усталость сильнее всего.</p>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div style="font-family: Georgia, serif; font-size: 12px; color: var(--secondary);">
+              Показать полностью ▾
+            </div>
+          </div>
+        </div>
+
+        <div class="composer">
+          <div class="field">Введите сообщение…</div>
+          <div class="send">➤</div>
+        </div>
+
+        <div class="nav">
+          <div class="item"><span class="glyph">⌂</span>Главная</div>
+          <div class="item"><span class="glyph">▤</span>Статистика</div>
+          <div class="item active"><span class="glyph">✦</span>Советчик</div>
+          <div class="item"><span class="glyph">▣</span>Мои опросы</div>
+          <div class="item"><span class="glyph">☺</span>Профиль</div>
+          <div class="item"><span class="glyph">⚙</span>Настройки</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 2. Листаем старые сообщения: панель скрыта ─────────────── -->
+  <div>
+    <p class="frame-title">2 · Читаем старую переписку — панель скрыта
+      <small>порог 12 dp, анимация 180–200 мс</small>
+    </p>
+    <div class="frame">
+      <div class="screen">
+        <div class="header">
+          <div class="emblem"></div>
+          <h1>Советчик</h1>
+          <div class="icon-btn">✦</div>
+        </div>
+
+        <div class="chat">
+          <div class="bubble">
+            <div class="who">Советчик</div>
+            Спасибо, это не диагноз — просто наблюдения по вашему
+            дневнику за неделю.
+          </div>
+
+          <div class="bubble me">А что делать с усталостью?</div>
+
+          <div class="card">
+            <span class="kicker">Разбор для вашего здоровья</span>
+            <h2>Что можно улучшить</h2>
+            <h3>Сон</h3>
+            <ul>
+              <li>Ложитесь и вставайте в одно и то же время.</li>
+              <li>Уберите экран за час до сна.</li>
+            </ul>
+            <h3>Двигательная активность</h3>
+            <ol>
+              <li>Гуляйте 30 минут в день.</li>
+              <li>Не начинайте прогулку позже 19:00.</li>
+            </ol>
+            <div class="quote">
+              <div class="bar"></div>
+              <div class="body">Если усталость не пройдёт за две недели,
+                обсудите это с врачом.</div>
+            </div>
+            <div class="code">Сон: 6 ч 10 мин
+Пульс покоя: 72
+Шаги: 4 820</div>
+          </div>
+        </div>
+
+        <div class="composer">
+          <div class="field">Введите сообщение…</div>
+          <div class="send">➤</div>
+        </div>
+
+        <div class="hidden-note">
+          панель вкладок скрыта — переписка получила +57 dp
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 3. Полный ответ на весь экран ─────────────────────────── -->
+  <div>
+    <p class="frame-title">3 · Полный ответ — на весь экран, с крестиком
+      <small>тёмная тема: заголовки, списки, цитата, код, плашка</small>
+    </p>
+    <div class="frame dark">
+      <div class="screen">
+        <div class="full-header">
+          <div class="titles">
+            <div class="t1">Советчик</div>
+            <div class="t2">Полный разбор</div>
+          </div>
+          <div class="x">✕</div>
+        </div>
+
+        <div class="scroll-body">
+          <div class="full-card">
+            <span class="kicker">Оценка вашего состояния</span>
+            <h2>Сон остаётся слабым местом</h2>
+            <div class="divider"></div>
+            <p>По ответам за неделю видно: засыпаете позже 00:30 в четыре
+              ночи из семи, два пробуждения за ночь.</p>
+
+            <h3>Что можно улучшить</h3>
+            <ul>
+              <li>Ложитесь и вставайте в одно и то же время.</li>
+              <li>Уберите экран за час до сна.</li>
+              <li>Сократите кофе после 16:00.</li>
+            </ul>
+
+            <h3>Двигательная активность</h3>
+            <ol>
+              <li>Гуляйте 30 минут в день.</li>
+              <li>Не начинайте прогулку позже 19:00.</li>
+            </ol>
+
+            <div class="quote">
+              <div class="bar"></div>
+              <div class="body">Если усталость не пройдёт за две недели,
+                обсудите это с врачом.</div>
+            </div>
+
+            <div class="code">Сон: 6 ч 10 мин
+Пульс покоя: 72
+Шаги: 4 820</div>
+
+            <div class="callout">
+              <div class="drop"></div>
+              <div>
+                <div class="label">Рекомендация</div>
+                <p>Начните с режима сна — он влияет на усталость сильнее
+                  всего остального.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <b>Что здесь проверяется.</b> Панель вкладок больше не прячется на
+    вкладке «Советчик» целиком: она видна при входе (кадр 1) и скрывается
+    по правилам самого экрана — при чтении старой переписки (кадр 2) и при
+    открытом полном ответе (кадр 3). Направление прокрутки и порог 12 dp
+    лежат в <b>HelperScreen.kt</b>, само состояние и анимация панели — в
+    <b>HelperChromeState.kt</b> и <b>MainActivity.kt</b>.<br>
+    Оформление ответа (кадры 2–3): заголовок раздела с цветной линией,
+    маркированный и <b>нумерованный</b> списки, цитата с вертикальной
+    линией, блок кода моноширинным, плашка «Рекомендация» и подсветка
+    важного вместо подчёркивания. Ни `**`, ни `###`, ни `>` в тексте не
+    остаётся — разбор в <b>AdviceDocument.kt</b>, отрисовка в
+    <b>AdviceCard.kt</b>.
+  </div>
+
+</body>
+</html>

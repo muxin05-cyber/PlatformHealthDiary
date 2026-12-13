@@ -1,0 +1,247 @@
+desktop: {
+  "label": {
+    "font": "9px",
+    "transform": "uppercase",
+    "color": "rgb(123, 138, 126)"
+  },
+  "viewport": {
+    "w": 1440,
+    "h": 1000
+  },
+  "open": true,
+  "visible": true,
+  "modal": {
+    "x": 220,
+    "y": 140,
+    "w": 1000,
+    "h": 720
+  },
+  "columns": "272px 726px",
+  "radius": "24px",
+  "background": "rgb(247, 251, 246)",
+  "backdrop": {
+    "bg": "rgba(43, 59, 49, 0.3)",
+    "filter": "blur(9px) saturate(0.98)"
+  },
+  "sidebar": {
+    "w": 272,
+    "bg": "linear-gradient(rgba(226, 239, 227, 0.98) 0%, rgba(232, 243, 232, 0.97) 58%, rgba(220, 235, 222, 0.98) 100%)",
+    "border": "rgba(184, 205, 188, 0.55)",
+    "luminance": 0.799
+  },
+  "mark": {
+    "w": 42,
+    "radius": "14px",
+    "bg": "rgb(230, 238, 230)",
+    "svg": {
+      "w": 26,
+      "stroke": "rgb(63, 92, 75)",
+      "fill": "none"
+    },
+    "text": ""
+  },
+  "menu": [
+    {
+      "text": "",
+      "svg": true,
+      "svgW": 18,
+      "fill": "none"
+    },
+    {
+      "text": "",
+      "svg": true,
+      "svgW": 18,
+      "fill": "none"
+    },
+    {
+      "text": "",
+      "svg": true,
+      "svgW": 18,
+      "fill": "none"
+    }
+  ],
+  "brandColor": "rgb(63, 92, 75)",
+  "brandFont": "Georgia, serif",
+  "h2": {
+    "font": "30px",
+    "color": "rgb(43, 59, 49)"
+  },
+  "menuItemFont": "12.5px",
+  "activeBg": "rgb(222, 233, 223)",
+  "mainTopH3": {
+    "font": "21px",
+    "color": "rgb(43, 59, 49)"
+  },
+  "identity": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(220, 231, 220)",
+    "avatarBg": "rgb(234, 240, 234)"
+  },
+  "captions": [
+    "Личная информация",
+    "Рабочая информация",
+    "О себе"
+  ],
+  "fieldCount": 9,
+  "fieldStyle": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(220, 231, 220)",
+    "radius": "13px",
+    "padding": "9px 11px 10px"
+  },
+  "fieldIconShown": 0,
+  "fieldIconCount": 9,
+  "input": {
+    "font": "12.5px",
+    "color": "rgb(43, 59, 49)"
+  },
+  "cancel": {
+    "font": "11.5px",
+    "color": "rgb(78, 106, 87)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(220, 231, 220)",
+    "contrast": 5.96
+  },
+  "save": {
+    "font": "11.5px",
+    "color": "rgb(251, 253, 249)",
+    "bg": "rgb(78, 106, 87)",
+    "w": 168,
+    "h": 46,
+    "contrast": 5.82
+  },
+  "saveText": "Сохранить профиль →"
+}
+OK   профиль открывается :: true
+OK   две колонки: сайдбар 272px + контент :: "272px 726px"
+OK   сайдбар светлый, в тон кабинета :: 0.799
+OK   эмблема — лист в рамке со свечением :: {"w":42,"radius":"14px","bg":"rgb(230, 238, 230)","svg":{"w":26,"stroke":"rgb(63, 92, 75)","fill":"none"},"text":""}
+OK   три пункта меню с SVG-иконками :: [{"text":"","svg":true,"w":18},{"text":"","svg":true,"w":18},{"text":"","svg":true,"w":18}]
+OK   иконки меню — контурные, 18px :: [18,18,18]
+OK   нет эмодзи в иконках полей :: {"всего":9,"видимых":0}
+OK   7 полей в карточках :: 9
+OK   поле — белая карточка с тонкой рамкой :: {"bg":"rgb(255, 255, 255)","border":"rgb(220, 231, 220)","radius":"13px","padding":"9px 11px 10px"}
+OK   подписи полей — капсом, мелкие :: {"font":"9px","transform":"uppercase","color":"rgb(123, 138, 126)"}
+OK   значения полей не мельче 12px :: "12.5px"
+OK   заголовок вкладки тёмный на светлом :: {"font":"21px","color":"rgb(43, 59, 49)"}
+OK   «Отмена» — светлая, не красная :: {"font":"11.5px","color":"rgb(78, 106, 87)","bg":"rgb(255, 255, 255)","border":"rgb(220, 231, 220)","contrast":5.96}
+OK   «Сохранить профиль» контрастнее 4.5:1 :: 5.82
+OK   кнопка сохранения ≥ 160px :: 168
+OK   модальное окно шире 900px :: {"x":220,"y":140,"w":1000,"h":720}
+390: {
+  "label": {
+    "font": "9px",
+    "transform": "uppercase",
+    "color": "rgb(123, 138, 126)"
+  },
+  "viewport": {
+    "w": 390,
+    "h": 844
+  },
+  "open": true,
+  "visible": true,
+  "modal": {
+    "x": 8,
+    "y": 8,
+    "w": 374,
+    "h": 828
+  },
+  "columns": "372px",
+  "radius": "20px",
+  "background": "rgb(247, 251, 246)",
+  "backdrop": {
+    "bg": "rgba(43, 59, 49, 0.3)",
+    "filter": "blur(9px) saturate(0.98)"
+  },
+  "sidebar": {
+    "w": 372,
+    "bg": "linear-gradient(rgba(226, 239, 227, 0.98) 0%, rgba(232, 243, 232, 0.97) 58%, rgba(220, 235, 222, 0.98) 100%)",
+    "border": "rgba(184, 205, 188, 0.55)",
+    "luminance": 0.799
+  },
+  "mark": {
+    "w": 42,
+    "radius": "14px",
+    "bg": "rgb(230, 238, 230)",
+    "svg": {
+      "w": 26,
+      "stroke": "rgb(63, 92, 75)",
+      "fill": "none"
+    },
+    "text": ""
+  },
+  "menu": [
+    {
+      "text": "",
+      "svg": true,
+      "svgW": 18,
+      "fill": "none"
+    },
+    {
+      "text": "",
+      "svg": true,
+      "svgW": 18,
+      "fill": "none"
+    },
+    {
+      "text": "",
+      "svg": true,
+      "svgW": 18,
+      "fill": "none"
+    }
+  ],
+  "brandColor": "rgb(63, 92, 75)",
+  "brandFont": "Georgia, serif",
+  "h2": {
+    "font": "25px",
+    "color": "rgb(43, 59, 49)"
+  },
+  "menuItemFont": "12.5px",
+  "activeBg": "rgb(222, 233, 223)",
+  "mainTopH3": {
+    "font": "21px",
+    "color": "rgb(43, 59, 49)"
+  },
+  "identity": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(220, 231, 220)",
+    "avatarBg": "rgb(234, 240, 234)"
+  },
+  "captions": [
+    "Личная информация",
+    "Рабочая информация",
+    "О себе"
+  ],
+  "fieldCount": 9,
+  "fieldStyle": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(220, 231, 220)",
+    "radius": "13px",
+    "padding": "9px 11px 10px"
+  },
+  "fieldIconShown": 0,
+  "fieldIconCount": 9,
+  "input": {
+    "font": "12.5px",
+    "color": "rgb(43, 59, 49)"
+  },
+  "cancel": {
+    "font": "11.5px",
+    "color": "rgb(78, 106, 87)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(220, 231, 220)",
+    "contrast": 5.96
+  },
+  "save": {
+    "font": "11.5px",
+    "color": "rgb(251, 253, 249)",
+    "bg": "rgb(78, 106, 87)",
+    "w": 165,
+    "h": 48,
+    "contrast": 5.82
+  },
+  "saveText": "Сохранить профиль →"
+}
+OK   390: одна колонка :: "372px"
+OK   390: модальное окно в кадре :: {"x":8,"y":8,"w":374,"h":828}
+OK   390: сохранение доступно :: 5.82

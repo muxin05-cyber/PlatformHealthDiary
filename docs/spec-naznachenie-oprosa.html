@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Спецификация: назначение опроса пациенту</title>
+<style>
+  :root{
+    --green:#1f4e3d; --green2:#3b7a5c; --line:#d5e2d9;
+    --head-bg:#e6efe9; --code-bg:#f2f4f1; --code:#2b4a3b;
+    --ink:#1a1a1a; --muted:#555a5f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:#eef2ee; color:var(--ink);
+    font:15px/1.5 "Segoe UI",Calibri,Arial,sans-serif;
+  }
+  .page{
+    max-width:860px; margin:32px auto; background:#fff;
+    border:1px solid var(--line); border-radius:12px;
+    padding:40px 48px 44px; box-shadow:0 2px 14px rgba(0,0,0,.06);
+  }
+  .kicker{font-size:11px; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); margin-bottom:6px;}
+  h1{font-size:24px; color:var(--green); margin:0 0 4px; line-height:1.2;}
+  .sub{font-size:14px; color:var(--muted); margin:0 0 26px;}
+  h2{
+    font-size:16px; color:var(--green); margin:26px 0 8px;
+    border-bottom:1px solid var(--line); padding-bottom:6px;
+  }
+  ul{margin:8px 0 0; padding-left:20px;}
+  li{margin:5px 0;}
+  code{
+    font:12.5px/1.4 Consolas,"Courier New",monospace;
+    background:var(--code-bg); color:var(--code);
+    padding:1px 6px; border-radius:4px;
+  }
+  table{width:100%; border-collapse:collapse; margin-top:8px; font-size:13.5px;}
+  th,td{border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top;}
+  th{background:var(--head-bg); color:var(--green); font-weight:600;}
+  td code, th code{background:transparent; padding:0; color:var(--code);}
+  .foot{margin-top:28px; font-size:12.5px; color:var(--muted); font-style:italic;}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker">docs/spec-naznachenie-oprosa.md</div>
+  <h1>Спецификация: назначение опроса пациенту</h1>
+  <p class="sub">HealthDiary — веб-конструктор медицинских опросов с кабинетом врача и мобильным клиентом.</p>
+
+  <h2>1. Модель доступа к опросу</h2>
+  <ul>
+    <li>Два уровня: «Публичный» (<code>public</code>) и «Закрытый» (<code>closed</code>).</li>
+    <li>Старые уровни (<code>all</code>, <code>assigned</code>, <code>link</code>, <code>private</code>, <code>organization</code>, <code>groups</code>) нормализуются в <code>closed</code>.</li>
+    <li>Публичный виден всем в поиске; закрытый — только по коду или назначению.</li>
+    <li>Публичный ID вида <code>ID 111111</code>; панель «Код доступа» — только у закрытых опубликованных; после создания код показывается и копируется.</li>
+  </ul>
+
+  <h2>2. Связь «врач → пациент»</h2>
+  <ul>
+    <li>Врач видит только «своих» пациентов — таблица <code>users.clinician_patients</code>.</li>
+    <li>Добавление идёт запросом с подтверждением пациентом: <code>pending</code> / <code>accepted</code> / <code>declined</code>.</li>
+    <li>События фиксируются в <code>users.clinician_history</code>; удаление убирает пациента из «Моих пациентов» и пишет событие.</li>
+  </ul>
+
+  <h2>3. Библиотека врача</h2>
+  <table>
+    <tr><th>Метод</th><th>Путь</th><th>Что делает</th></tr>
+    <tr><td>GET / POST / DELETE</td><td><code>/api/clinician/favorites</code></td><td>избранное для быстрого назначения</td></tr>
+    <tr><td>GET</td><td><code>/api/clinician/surveys/search?q=</code></td><td>поиск по названию / автору / ID</td></tr>
+    <tr><td>POST</td><td><code>/api/clinician/surveys/redeem-code</code></td><td>ввод кода закрытого опроса</td></tr>
+  </table>
+
+  <h2>4. Назначение из карточки пациента</h2>
+  <ul>
+    <li>Панель «Назначить опрос»: сверху избранное для быстрого назначения, ниже глобальный поиск с кнопкой «Найти».</li>
+    <li>У каждого результата своя кнопка «Назначить».</li>
+    <li>После успеха — сообщение с названием и <code>publicId</code>; список пациентов и счётчики перечитываются; панель закрывается, карточка открывается заново.</li>
+    <li>Повторное назначение даёт «Уже назначен».</li>
+  </ul>
+
+  <h2>5. Серверные эндпоинты назначения</h2>
+  <table>
+    <tr><th>Метод</th><th>Путь</th><th>Что делает</th></tr>
+    <tr><td>GET / POST</td><td><code>/api/v1/assignments</code></td><td>список / создать (пациент, опрос, <code>version_policy</code>)</td></tr>
+    <tr><td>PATCH / DELETE</td><td><code>/api/v1/assignments/{id}</code></td><td>изменить / отозвать назначение</td></tr>
+    <tr><td>GET / PUT</td><td><code>/api/v1/assignments/{id}/schedule</code></td><td>режим повторения + <code>times[]</code></td></tr>
+    <tr><td>POST</td><td><code>/api/v1/assignments/{id}/schedule/times</code></td><td>добавить время напоминания</td></tr>
+    <tr><td>GET</td><td><code>/api/v1/patient/surveys</code></td><td>что назначено пациенту сейчас</td></tr>
+  </table>
+
+  <h2>6. Мобильное приложение</h2>
+  <ul>
+    <li>Вкладка «Мои опросы» — <code>GET /api/surveys/mine</code> (активные первыми, затем завершённые).</li>
+    <li>Публичные — «Добавить опрос» (<code>POST …/take</code>); закрытые — «Закрытый опрос — нужен код» с вводом кода (<code>POST …/redeem</code>).</li>
+    <li>Добавление идемпотентно и помечает карточку «Уже в моих опросах».</li>
+  </ul>
+
+  <h2>7. Приёмка — что значит «готово»</h2>
+  <ul>
+    <li>Назначения переживают перезапуск сервера.</li>
+    <li>Закрытый опрос не виден в поиске без кода.</li>
+    <li>Пациент видит только назначенное ему.</li>
+    <li>Повторное назначение не дублирует.</li>
+    <li>Врач без подтверждённой связи не видит пациента и его ответы.</li>
+  </ul>
+
+  <div class="foot">План хранится как markdown-файл в docs/ — по нему же идёт проверка после реализации.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Служебный доступ</title>
+<style>
+/* ============================================================
+   Служебная панель супер-администратора.
+   Один файл: вся вёрстка и все стили здесь, внешних файлов нет,
+   поэтому страницу можно отдать по любому скрытому пути.
+   Палитра — токены платформы (шалфей / кремовая бумага).
+   ============================================================ */
+
+:root{
+    color-scheme: light;
+
+    --sage: #7B9E89;
+    --sage-dark: #5C7A67;
+    --sage-deep: #47614F;
+    --sage-light: #B8D4C2;
+    --sage-bg: #E8F0EB;
+
+    --warm-white: #FAF8F5;
+    --paper: #F5F2ED;
+    --cream: #F0EBE3;
+    --line: #DDD7CE;
+    --line-soft: #EAE5DC;
+    --muted: #6F6A63;
+    --charcoal: #5C5852;
+    --graphite: #2D2A26;
+
+    --danger: #B65D5D;
+    --danger-deep: #8F4444;
+    --danger-bg: #F8E6E6;
+    --danger-border: #EBC9C9;
+    --danger-btn: #A85151;
+    --danger-btn-hover: #8F4444;
+
+    --warn: #8A6117;
+    --warn-bg: #FBF1DC;
+    --info: #41607A;
+    --info-bg: #E8EFF5;
+    --ok: #3F6B4F;
+    --ok-bg: #E4EFE7;
+
+    --bg: var(--warm-white);
+    --surface: #FFFFFF;
+    --surface-soft: var(--paper);
+    --text: var(--graphite);
+    --muted-text: var(--muted);
+    --field: #FFFFFF;
+    --row-hover: #F6F9F7;
+
+    --btn-primary: #5C7A67;
+    --btn-primary-hover: #47614F;
+    --btn-primary-on: #FFFFFF;
+
+    --accent-solid: #47614F;
+    --accent-on: #FFFFFF;
+    --focus: #2D2A26;
+    --topbar: rgba(250, 248, 245, .9);
+
+    --glow-1: rgba(184, 212, 194, .42);
+    --glow-2: rgba(240, 235, 227, .85);
+
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow-soft: 0 1px 2px rgba(45, 42, 38, .05);
+    --shadow-card: 0 8px 24px rgba(45, 42, 38, .07);
+    --shadow-modal: 0 24px 70px rgba(45, 42, 38, .26);
+
+    --soft-font: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark){
+    :root{
+        color-scheme: dark;
+
+        --sage: #8DB79C;
+        --sage-dark: #7FA88E;
+        --sage-deep: #A9CBB4;
+        --sage-light: #5F8069;
+        --sage-bg: #243128;
+
+        --warm-white: #131614;
+        --paper: #1D231E;
+        --cream: #232A24;
+        --line: #333B34;
+        --line-soft: #2B322C;
+        --muted: #A6A79C;
+        --charcoal: #C9C7BC;
+        --graphite: #ECE9E1;
+
+        --danger: #E08B8B;
+        --danger-deep: #F0BABA;
+        --danger-bg: #3A2323;
+        --danger-border: #5A3434;
+        --danger-btn: #9B4A4A;
+        --danger-btn-hover: #B15858;
+
+        --warn: #DDB571;
+        --warn-bg: #3A2F1C;
+        --info: #9CBEDA;
+        --info-bg: #1F2C36;
+        --ok: #9AC8A9;
+        --ok-bg: #22322A;
+
+        --bg: #131614;
+        --surface: #1A1E1A;
+        --surface-soft: #1D231E;
+        --text: #ECE9E1;
+        --muted-text: #A6A79C;
+        --field: #171C18;
+        --row-hover: #1F2620;
+
+        --btn-primary: #7FA88E;
+        --btn-primary-hover: #8DB79C;
+        --btn-primary-on: #10150F;
+
+        --accent-solid: #7FA88E;
+        --accent-on: #10150F;
+        --focus: #ECE9E1;
+        --topbar: rgba(19, 22, 20, .88);
+
+        --glow-1: rgba(95, 128, 105, .22);
+        --glow-2: rgba(30, 38, 32, .9);
+
+        --shadow-soft: 0 1px 2px rgba(0, 0, 0, .4);
+        --shadow-card: 0 10px 28px rgba(0, 0, 0, .34);
+        --shadow-modal: 0 28px 80px rgba(0, 0, 0, .6);
+    }
+}
+
+*, *::before, *::after{ box-sizing: border-box; }
+[hidden]{ display: none !important; }
+
+html{ -webkit-text-size-adjust: 100%; }
+
+body{
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--soft-font);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text);
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(900px 520px at 12% -8%, var(--glow-1), transparent 62%),
+        radial-gradient(760px 480px at 92% 4%, var(--glow-2), transparent 58%);
+    background-repeat: no-repeat;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open{ overflow: hidden; }
+
+::selection{ background: var(--sage-light); color: var(--graphite); }
+
+:focus-visible{
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.sr-only{
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Общие элементы ---------- */
+
+.brand{ display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+.brand-mark{
+    flex: none;
+    width: 46px; height: 46px;
+    display: grid; place-items: center;
+    border-radius: 14px;
+    background: var(--sage-bg);
+    color: var(--sage-deep);
+}
+
+.brand-mark svg{ width: 27px; height: 27px; display: block; }
+
+.brand-text{ display: grid; min-width: 0; }
+
+.brand-name{
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--text);
+    line-height: 1.25;
+}
+
+.brand-caption{
+    font-size: 11.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted-text);
+    line-height: 1.35;
+}
+
+.btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .1s ease;
+}
+
+.btn:active:not(:disabled){ transform: translateY(1px); }
+
+.btn:disabled{ opacity: .55; cursor: not-allowed; }
+
+.btn.primary{
+    width: 100%;
+    min-height: 50px;
+    font-size: 15px;
+    background: var(--btn-primary);
+    color: var(--btn-primary-on);
+    box-shadow: 0 6px 16px rgba(45, 42, 38, .14);
+}
+
+.btn.primary:hover:not(:disabled){ background: var(--btn-primary-hover); }
+
+.btn.ghost{ border-color: var(--line); background: var(--surface); color: var(--text); }
+
+.btn.ghost:hover:not(:disabled){ background: var(--cream); border-color: var(--line); }
+
+.btn.small{ min-height: 34px; height: 34px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
+
+.btn.danger{ background: var(--danger-btn); color: #FFFFFF; }
+
+.btn.danger:hover:not(:disabled){ background: var(--danger-btn-hover); }
+
+.btn.danger-ghost{
+    border-color: var(--danger-border);
+    background: transparent;
+    color: var(--danger-deep);
+}
+
+.btn.danger-ghost:hover:not(:disabled){ background: var(--danger-bg); }
+
+.alert{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 13.5px;
+}
+
+.alert.err{
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger-deep);
+}
+
+.alert.err p{ margin: 0; min-width: 0; overflow-wrap: anywhere; white-space: pre-line; }
+
+/* ---------- Вход ---------- */
+
+.auth{
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 32px 16px;
+}
+
+.auth-card{
+    position: relative;
+    width: 100%;
+    max-width: 432px;
+    padding: 30px 30px 24px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.auth-card::before{
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, var(--sage-dark), var(--sage-light));
+}
+
+.auth h1{
+    margin: 22px 0 8px;
+    font-size: clamp(24px, 6vw, 30px);
+    line-height: 1.14;
+    letter-spacing: -.02em;
+    font-weight: 700;
+}
+
+.auth .sub{
+    margin: 0 0 22px;
+    max-width: 36ch;
+    font-size: 13.5px;
+    color: var(--muted-text);
+}
+
+.field{ margin-bottom: 14px; }
+
+.field label,
+.modal .field label,
+.modal > label{
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+}
+
+.input-wrap{ position: relative; display: flex; align-items: center; }
+
+.input-wrap input{
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--field);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.input-wrap input::placeholder{ color: var(--muted-text); opacity: 1; }
+
+.input-wrap input:focus{
+    outline: none;
+    border-color: var(--sage-dark);
+    box-shadow: 0 0 0 3px var(--sage-bg);
+}
+
+.input-wrap input:focus-visible{ outline: none; }
+
+.input-wrap.password input{ padding-right: 52px; }
+
+.eye{
+    position: absolute;
+    right: 5px;
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted-text);
+    cursor: pointer;
+}
+
+.eye:hover{ background: var(--cream); color: var(--text); }
+
+.eye svg{ width: 20px; height: 20px; }
+
+.eye .eye-off{ display: none; }
+.eye[aria-pressed="true"] .eye-on{ display: none; }
+.eye[aria-pressed="true"] .eye-off{ display: block; }
+
+.login-error{
+    margin: 0 0 14px;
+    padding: 11px 13px;
+    border: 1px solid var(--danger-border);
+    border-radius: 11px;
+    background: var(--danger-bg);
+    color: var(--danger-deep);
+    font-size: 13.5px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.auth .foot{
+    margin: 18px 0 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--muted-text);
+}
+
+/* ---------- Панель ---------- */
+
+.panel{ min-height: 100vh; display: flex; flex-direction: column; }
+
+.topbar{
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--topbar);
+    border-bottom: 1px solid var(--line-soft);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.topbar-inner{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.topbar .brand-mark{ width: 38px; height: 38px; border-radius: 12px; }
+.topbar .brand-mark svg{ width: 22px; height: 22px; }
+.topbar .brand-name{ font-size: 14.5px; }
+.topbar .brand-caption{ font-size: 10.5px; }
+
+.account{ display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+.account-name{
+    max-width: 42vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    color: var(--muted-text);
+}
+
+.main{
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 22px 64px;
+}
+
+.tabs{
+    display: inline-flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    padding: 4px;
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    background: var(--cream);
+}
+
+.tab{
+    min-height: 38px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--muted-text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .16s ease, color .16s ease;
+}
+
+.tab:hover{ color: var(--text); }
+
+.tab[aria-selected="true"]{
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-soft);
+}
+
+.toolbar{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.search{
+    position: relative;
+    flex: 1 1 250px;
+    min-width: 0;
+    max-width: 420px;
+}
+
+.search svg{
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    width: 18px; height: 18px;
+    transform: translateY(-50%);
+    color: var(--muted-text);
+    pointer-events: none;
+}
+
+.search input{
+    width: 100%;
+    height: 44px;
+    padding: 0 14px 0 40px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--field);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14.5px;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.search input::placeholder{ color: var(--muted-text); opacity: 1; }
+
+.search input:focus{
+    outline: none;
+    border-color: var(--sage-dark);
+    box-shadow: 0 0 0 3px var(--sage-bg);
+}
+
+.search input:focus-visible{ outline: none; }
+
+.filters{ display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0; }
+
+.filter{
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--charcoal);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.filter:hover{ border-color: var(--sage); color: var(--text); }
+
+.filter[aria-pressed="true"]{
+    background: var(--accent-solid);
+    border-color: var(--accent-solid);
+    color: var(--accent-on);
+}
+
+.total{
+    margin: 0 0 0 auto;
+    font-size: 13px;
+    color: var(--muted-text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.meta{
+    min-height: 18px;
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--muted-text);
+    overflow-wrap: anywhere;
+}
+
+.table-wrap{
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+}
+
+.users{ width: 100%; border-collapse: collapse; font-size: 14px; }
+
+.users th:first-child{ width: 22%; }
+.users th:nth-child(2){ width: 22%; }
+.users th:nth-child(3){ width: 18%; }
+
+.users th{
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--muted-text);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.users td{
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: middle;
+}
+
+.users tbody tr:last-child td{ border-bottom: 0; }
+
+.users tbody tr:hover{ background: var(--row-hover); }
+
+.users .num{ text-align: right; font-variant-numeric: tabular-nums; }
+
+.users .name{ display: block; font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
+
+.users .uid{
+    display: block;
+    margin-top: 2px;
+    font-family: var(--mono-font);
+    font-size: 11px;
+    color: var(--muted-text);
+}
+
+.users .email{ color: var(--muted-text); font-size: 13px; overflow-wrap: anywhere; }
+
+.users .date{
+    color: var(--charcoal);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.users .actions{ text-align: right; white-space: nowrap; }
+
+.chips{ display: flex; flex-wrap: wrap; gap: 5px; }
+
+.chip{
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.chip--patient{ background: var(--cream); color: var(--charcoal); }
+.chip--clinician{ background: var(--sage-bg); color: var(--sage-deep); }
+.chip--survey_architect{ background: var(--info-bg); color: var(--info); }
+.chip--admin{ background: var(--warn-bg); color: var(--warn); }
+.chip--analytics_viewer{ background: var(--info-bg); color: var(--info); }
+.chip--superadmin{ background: var(--danger-bg); color: var(--danger-deep); }
+.chip--none{ background: var(--cream); color: var(--muted-text); }
+
+.state{
+    padding: 46px 20px;
+    text-align: center;
+    color: var(--muted-text);
+    font-size: 13.5px;
+}
+
+.state strong{
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.spinner{
+    width: 22px; height: 22px;
+    margin: 0 auto 12px;
+    border: 2px solid var(--line);
+    border-top-color: var(--sage-dark);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin{ to{ transform: rotate(360deg); } }
+
+.more{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.more-note{
+    font-size: 12.5px;
+    color: var(--muted-text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Журнал ---------- */
+
+.journal-head{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 0 0 14px;
+}
+
+.journal-head h2{ margin: 0; font-size: 19px; letter-spacing: -.01em; }
+
+.journal-head p{ margin: 3px 0 0; font-size: 13px; color: var(--muted-text); }
+
+.journal{ display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+.audit-item{
+    display: grid;
+    gap: 6px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+}
+
+.audit-top{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+}
+
+.audit-action{ font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+
+.audit-action .code{
+    margin-left: 6px;
+    font-family: var(--mono-font);
+    font-size: 11.5px;
+    font-weight: 400;
+    color: var(--muted-text);
+}
+
+.audit-time{
+    font-size: 12.5px;
+    color: var(--muted-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.audit-line{
+    margin: 0;
+    font-size: 13px;
+    color: var(--charcoal);
+    overflow-wrap: anywhere;
+}
+
+.audit-details{
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted-text);
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Тосты ---------- */
+
+.toasts{
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 80;
+    display: grid;
+    gap: 10px;
+    width: max-content;
+    max-width: min(420px, calc(100vw - 36px));
+}
+
+.toast{
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--ok);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow-modal);
+    color: var(--text);
+    font-size: 13.5px;
+    overflow-wrap: anywhere;
+    animation: toast-in .18s ease-out;
+}
+
+.toast.err{ border-left-color: var(--danger); }
+.toast.info{ border-left-color: var(--sage-dark); }
+
+.toast strong{ display: block; margin-bottom: 2px; font-size: 13.5px; }
+.toast span{ font-size: 12.5px; color: var(--muted-text); }
+
+@keyframes toast-in{ from{ opacity: 0; transform: translateY(6px); } }
+
+/* ---------- Модальное окно удаления ---------- */
+
+.modal-backdrop{
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background: rgba(20, 18, 15, .55);
+    overflow-y: auto;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+
+.modal{
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    max-height: calc(100vh - 36px);
+    padding: 26px 26px 22px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: var(--shadow-modal);
+    overflow-y: auto;
+}
+
+.modal h2{ margin: 0 0 8px; font-size: 22px; letter-spacing: -.01em; }
+
+.modal-close{
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted-text);
+    cursor: pointer;
+}
+
+.modal-close:hover{ background: var(--cream); color: var(--text); }
+
+.irreversible{
+    display: flex;
+    gap: 10px;
+    margin: 14px 0;
+    padding: 12px 14px;
+    border: 1px solid var(--danger-border);
+    border-radius: 12px;
+    background: var(--danger-bg);
+    color: var(--danger-deep);
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.irreversible svg{ flex: none; width: 18px; height: 18px; margin-top: 1px; }
+
+.target{
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    background: var(--paper);
+    font-size: 13px;
+}
+
+.target dl{
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 12px;
+    margin: 0;
+}
+
+.target dt{ color: var(--muted-text); }
+
+.target dd{ margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+.target .chips{ margin-top: 1px; }
+
+.modal .confirm-field{ margin: 0 0 6px; }
+
+.modal .confirm-field input{
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--field);
+    color: var(--text);
+    font-family: var(--mono-font);
+    font-size: 16px;
+    letter-spacing: .18em;
+    text-align: center;
+    text-transform: uppercase;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.modal .confirm-field input::placeholder{ color: var(--muted-text); opacity: .65; letter-spacing: .18em; }
+
+.modal .confirm-field input:focus{
+    outline: none;
+    border-color: var(--sage-dark);
+    box-shadow: 0 0 0 3px var(--sage-bg);
+}
+
+.modal .confirm-field input:focus-visible{ outline: none; }
+
+.modal .confirm-field input[aria-invalid="true"]{ border-color: var(--danger); }
+
+.hint{
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--muted-text);
+    overflow-wrap: anywhere;
+}
+
+.modal-actions{
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* ---------- Узкий экран: таблица превращается в карточки ---------- */
+
+@media (min-width: 781px) and (max-width: 1100px){
+    .users th,
+    .users td{ padding-left: 10px; padding-right: 10px; }
+
+    .users{ font-size: 13.5px; }
+}
+
+@media (max-width: 780px){
+    .auth{ padding: 22px 14px; }
+
+    .auth-card{ padding: 24px 20px 20px; border-radius: 18px; }
+
+    .topbar-inner{ padding: 10px 14px; }
+
+    .main{ padding: 18px 14px 56px; }
+
+    .tabs{ display: flex; width: 100%; }
+
+    .tab{ flex: 1 1 0; padding: 0 12px; }
+
+    .toolbar{ gap: 10px; }
+
+    .search{ flex: 1 1 100%; max-width: none; }
+
+    .filters{ flex: 1 1 100%; }
+
+    .total{ margin-left: 0; }
+
+    .table-wrap{
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    .users{ display: block; }
+
+    .users thead{
+        position: absolute;
+        width: 1px; height: 1px;
+        margin: -1px; padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .users tbody{ display: grid; gap: 12px; }
+
+    .users tr{
+        display: block;
+        padding: 6px 2px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        box-shadow: var(--shadow-soft);
+    }
+
+    .users tbody tr:hover{ background: var(--surface); }
+
+    .users td{
+        display: grid;
+        grid-template-columns: minmax(92px, 38%) minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+        padding: 8px 14px;
+        border-bottom: 0;
+    }
+
+    .users td::before{
+        content: attr(data-label);
+        padding-top: 1px;
+        color: var(--muted-text);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+    }
+
+    .users td.num{ text-align: left; }
+
+    .users td.actions{
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 4px;
+        padding-bottom: 10px;
+        text-align: left;
+    }
+
+    .users td.actions::before{ display: none; }
+
+    .users td.actions .btn{ width: 100%; }
+
+    .users .date{ white-space: normal; }
+
+    .more{ margin-top: 14px; }
+
+    .modal{ padding: 22px 18px 18px; border-radius: 18px; }
+
+    .modal-actions .btn{ flex: 0 0 auto; width: 100%; }
+
+    .toasts{ right: 12px; left: 12px; bottom: 12px; width: auto; max-width: none; }
+}
+
+@media (max-width: 480px){
+    .account-name{ display: none; }
+    .topbar .brand-caption{ display: none; }
+    .modal-actions{ flex-direction: column; }
+    .modal-actions .btn{ width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= Вход ================= -->
+<div class="auth" id="loginView">
+    <div class="auth-card">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"/>
+                    <path d="M17 49C27 38 34 28 44 17"/>
+                    <path d="M28 38C22 38 17 35 14 30"/>
+                </svg>
+            </span>
+            <span class="brand-text">
+                <span class="brand-name">HealthDiary</span>
+                <span class="brand-caption">Служебная панель</span>
+            </span>
+        </div>
+
+        <h1>Служебный доступ</h1>
+        <p class="sub">Панель управления пользователями платформы. Вход только для роли супер-администратора.</p>
+
+        <form id="loginForm" novalidate>
+            <div class="field">
+                <label for="loginEmail">Электронная почта</label>
+                <div class="input-wrap">
+                    <input id="loginEmail" name="email" type="email" inputmode="email" autocomplete="username" placeholder="Почта супер-администратора" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="loginPassword">Пароль</label>
+                <div class="input-wrap password">
+                    <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Пароль" required>
+                    <button type="button" class="eye" id="togglePassword" aria-label="Показать пароль" aria-pressed="false" aria-controls="loginPassword">
+                        <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2.4 12C5.2 7.6 8.4 5.4 12 5.4C15.6 5.4 18.8 7.6 21.6 12C18.8 16.4 15.6 18.6 12 18.6C8.4 18.6 5.2 16.4 2.4 12Z"/>
+                            <circle cx="12" cy="12" r="3.1"/>
+                        </svg>
+                        <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2.4 12C5.2 7.6 8.4 5.4 12 5.4C15.6 5.4 18.8 7.6 21.6 12C18.8 16.4 15.6 18.6 12 18.6C8.4 18.6 5.2 16.4 2.4 12Z"/>
+                            <path d="M4.2 4.2L19.8 19.8"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <p class="login-error" id="loginError" role="alert" hidden></p>
+
+            <button class="btn primary" type="submit" id="loginSubmit">
+                <span id="loginSubmitText">Войти</span>
+                <span aria-hidden="true">→</span>
+            </button>
+        </form>
+
+        <p class="foot">Страница не индексируется и не связана с рабочим пространством. Сессия хранится до закрытия вкладки.</p>
+    </div>
+</div>
+
+<!-- ================= Панель ================= -->
+<div class="panel" id="panelView" hidden>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"/>
+                        <path d="M17 49C27 38 34 28 44 17"/>
+                        <path d="M28 38C22 38 17 35 14 30"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">HealthDiary</span>
+                    <span class="brand-caption">Служебный доступ</span>
+                </span>
+            </div>
+            <div class="account">
+                <span class="account-name" id="accountName"></span>
+                <button class="btn ghost small" type="button" id="logoutBtn">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="tabs" role="tablist" aria-label="Разделы панели">
+            <button type="button" class="tab" id="tabUsers" role="tab" aria-selected="true" aria-controls="panelUsers" data-tab="users">Пользователи</button>
+            <button type="button" class="tab" id="tabJournal" role="tab" aria-selected="false" aria-controls="panelJournal" data-tab="journal" tabindex="-1">Журнал</button>
+        </div>
+
+        <section id="panelUsers" role="tabpanel" aria-labelledby="tabUsers">
+            <div class="toolbar">
+                <div class="search">
+                    <label class="sr-only" for="searchInput">Поиск по имени, почте или идентификатору</label>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-3.6-3.6"/>
+                    </svg>
+                    <input id="searchInput" type="search" autocomplete="off" placeholder="Имя, почта или ID" spellcheck="false">
+                </div>
+
+                <div class="filters" role="group" aria-label="Фильтр по роли">
+                    <button type="button" class="filter" data-role="" aria-pressed="true">Все</button>
+                    <button type="button" class="filter" data-role="patient" aria-pressed="false">Пациенты</button>
+                    <button type="button" class="filter" data-role="clinician" aria-pressed="false">Врачи</button>
+                    <button type="button" class="filter" data-role="architect" aria-pressed="false">Архитекторы</button>
+                    <button type="button" class="filter" data-role="admin" aria-pressed="false">Админы</button>
+                </div>
+
+                <p class="total" id="totalLine">Всего: —</p>
+            </div>
+
+            <p class="meta" id="listMeta"></p>
+
+            <div class="alert err" id="listError" role="alert" hidden>
+                <p id="listErrorText"></p>
+                <button type="button" class="btn ghost small" id="listRetry">Повторить</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="users" id="usersTable" hidden>
+                    <caption class="sr-only">Пользователи платформы</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Имя</th>
+                            <th scope="col">Почта</th>
+                            <th scope="col">Роли</th>
+                            <th scope="col">Регистрация</th>
+                            <th scope="col" class="num">Опросы</th>
+                            <th scope="col" class="num">Прохождения</th>
+                            <th scope="col" class="actions"><span class="sr-only">Действия</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersBody"></tbody>
+                </table>
+
+                <div class="state" id="usersLoading" hidden>
+                    <div class="spinner" aria-hidden="true"></div>
+                    Загружаем список…
+                </div>
+
+                <div class="state" id="usersEmpty" hidden>
+                    <strong id="usersEmptyTitle">Никого не найдено</strong>
+                    <span id="usersEmptyText">Измените поисковый запрос или выберите другую роль.</span>
+                </div>            </div>
+
+            <div class="more">
+                <button type="button" class="btn ghost" id="loadMoreBtn" hidden>Показать ещё 50</button>
+                <span class="more-note" id="moreNote"></span>
+            </div>
+        </section>
+
+        <section id="panelJournal" role="tabpanel" aria-labelledby="tabJournal" hidden>
+            <div class="journal-head">
+                <div>
+                    <h2>Журнал действий</h2>
+                    <p>Последние 50 записей, новые сверху.</p>
+                </div>
+                <button type="button" class="btn ghost" id="journalRefresh">Обновить</button>
+            </div>
+
+            <div class="alert err" id="journalError" role="alert" hidden>
+                <p id="journalErrorText"></p>
+            </div>
+
+            <ol class="journal" id="journalList"></ol>
+
+            <div class="state" id="journalEmpty" hidden>
+                <strong>Журнал пуст</strong>
+                Записей пока нет: журнал заполняется при входе в панель и при удалении пользователей.
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- ================= Модальное окно удаления ================= -->
+<div class="modal-backdrop" id="deleteModal" hidden>
+    <div class="modal" id="deleteDialog" role="dialog" aria-modal="true" aria-labelledby="deleteTitle" aria-describedby="deleteDesc deleteWarning" tabindex="-1">
+        <button type="button" class="modal-close" id="deleteClose" aria-label="Закрыть окно">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+        </button>
+
+        <h2 id="deleteTitle">Удалить пользователя?</h2>
+        <p id="deleteDesc">Аккаунт и связанные данные будут стёрты из базы без возможности восстановления.</p>
+
+        <p class="irreversible" id="deleteWarning">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3 2.5 20h19L12 3Z"/>
+                <path d="M12 9v5"/>
+                <path d="M12 17.2v.1"/>
+            </svg>
+            <span>Действие необратимо — данные будут удалены из базы.</span>
+        </p>
+
+        <div class="target" id="deleteTarget"></div>
+
+        <div class="alert err" id="deleteError" role="alert" hidden>
+            <p id="deleteErrorText"></p>
+        </div>
+
+        <div class="field confirm-field">
+            <label for="confirmWord">Введите слово УДАЛИТЬ</label>
+            <input id="confirmWord" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="УДАЛИТЬ" aria-describedby="confirmHint">
+        </div>
+        <p class="hint" id="confirmHint">Кнопка подтверждения станет доступна, когда слово введено.</p>
+
+        <div class="modal-actions">
+            <button type="button" class="btn ghost" id="deleteCancel">Отмена</button>
+            <button type="button" class="btn danger" id="deleteConfirm" disabled>Удалить навсегда</button>
+        </div>
+    </div>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+(function(){
+    'use strict';
+
+    /* ---------- Константы ---------- */
+    var SESSION_KEY = 'hd_superadmin_session_v1';
+    var PAGE = 50;
+    var CONFIRM_WORD = 'УДАЛИТЬ';
+
+    var API_BASE = (function(){
+        var override = '';
+        try{ override = localStorage.getItem('hd_api_base') || ''; }catch(e){ override = ''; }
+        var raw = window.HD_SUPERADMIN_API_BASE || window.HD_API_BASE || override || '';
+        return String(raw).replace(/\/+$/, '');
+    })();
+
+    var ROLE_LABELS = {
+        patient: 'Пациент',
+        clinician: 'Врач',
+        survey_architect: 'Архитектор опросов',
+        admin: 'Администратор',
+        analytics_viewer: 'Аналитик',
+        superadmin: 'Супер-администратор'
+    };
+
+    var ROLE_SHORT = {
+        patient: 'Пациент',
+        clinician: 'Врач',
+        survey_architect: 'Архитектор',
+        admin: 'Админ',
+        analytics_viewer: 'Аналитик',
+        superadmin: 'Супер-админ'
+    };
+
+    var ROLE_ORDER = ['patient', 'clinician', 'survey_architect', 'admin', 'analytics_viewer', 'superadmin'];
+
+    var ACTION_LABELS = {
+        login: 'Вход в панель',
+        delete_patient: 'Удаление пациента',
+        delete_doctor: 'Удаление врача или архитектора',
+        delete_account: 'Удаление аккаунта'
+    };
+
+    /* ---------- Ссылки на элементы ---------- */
+    function $(id){ return document.getElementById(id); }
+
+    var loginView = $('loginView');
+    var panelView = $('panelView');
+    var loginForm = $('loginForm');
+    var loginEmail = $('loginEmail');
+    var loginPassword = $('loginPassword');
+    var togglePassword = $('togglePassword');
+    var loginError = $('loginError');
+    var loginSubmit = $('loginSubmit');
+    var loginSubmitText = $('loginSubmitText');
+
+    var accountName = $('accountName');
+    var logoutBtn = $('logoutBtn');
+    var tabUsers = $('tabUsers');
+    var tabJournal = $('tabJournal');
+    var panelUsers = $('panelUsers');
+    var panelJournal = $('panelJournal');
+
+    var searchInput = $('searchInput');
+    var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+    var totalLine = $('totalLine');
+    var listMeta = $('listMeta');
+    var listError = $('listError');
+    var listErrorText = $('listErrorText');
+    var listRetry = $('listRetry');
+
+    var usersTable = $('usersTable');
+    var usersBody = $('usersBody');
+    var usersLoading = $('usersLoading');
+    var usersEmpty = $('usersEmpty');
+    var usersEmptyTitle = $('usersEmptyTitle');
+    var usersEmptyText = $('usersEmptyText');
+    var loadMoreBtn = $('loadMoreBtn');
+    var moreNote = $('moreNote');
+
+    var journalRefresh = $('journalRefresh');
+    var journalList = $('journalList');
+    var journalEmpty = $('journalEmpty');
+    var journalError = $('journalError');
+    var journalErrorText = $('journalErrorText');
+
+    var modalBackdrop = $('deleteModal');
+    var deleteDialog = $('deleteDialog');
+    var deleteClose = $('deleteClose');
+    var deleteTarget = $('deleteTarget');
+    var deleteError = $('deleteError');
+    var deleteErrorText = $('deleteErrorText');
+    var deleteCancel = $('deleteCancel');
+    var deleteConfirm = $('deleteConfirm');
+    var confirmWord = $('confirmWord');
+    var confirmHint = $('confirmHint');
+    var toasts = $('toasts');
+
+    /* ---------- Состояние ---------- */
+    var session = null;
+
+    var state = {
+        view: 'login',
+        users: [],
+        total: 0,
+        query: '',
+        role: '',
+        loading: false,
+        exhausted: false,
+        usersSeq: 0,
+        journalSeq: 0
+    };
+
+    var pendingUser = null;
+    var modalBusy = false;
+    var lastFocus = null;
+    var searchTimer = 0;
+
+    /* ---------- Ошибки API ---------- */
+    function ApiError(message, status, retryAfter){
+        this.name = 'ApiError';
+        this.message = message;
+        this.status = status || 0;
+        this.retryAfter = retryAfter || null;
+    }
+    ApiError.prototype = Object.create(Error.prototype);
+    ApiError.prototype.constructor = ApiError;
+
+    function httpFallback(status){
+        if (status === 400) return 'Запрос отклонён сервером (400).';
+        if (status === 401) return 'Нужно войти заново.';
+        if (status === 403) return 'Доступ к панели закрыт: у аккаунта нет роли superadmin.';
+        if (status === 404) {
+            return 'Сервер не нашёл адрес API (404). Проверьте, что страница открыта вместе с backend, '
+                + 'или задайте адрес: localStorage.setItem("hd_api_base", "http://127.0.0.1:8080") и перезагрузите страницу.';
+        }
+        if (status === 429) return 'Слишком много попыток. Повторите позже.';
+        if (status >= 500) return 'Сервер не смог выполнить запрос (' + status + '). Попробуйте позже.';
+        return 'Сервер вернул ошибку ' + status + '.';
+    }
+
+    function networkMessage(){
+        var where = API_BASE ? ('адрес API: ' + API_BASE) : 'страница и API на одном адресе';
+        return 'Сервер не отвечает (' + where + '). Проверьте, что backend запущен и адрес верный. '
+            + 'Локально адрес задаётся так: localStorage.setItem("hd_api_base", "http://127.0.0.1:8080") '
+            + 'и перезагрузка страницы.';
+    }
+
+    function request(path, options){
+        options = options || {};
+        var headers = { Accept: 'application/json' };
+        var body;
+        if (options.body !== undefined && options.body !== null){
+            headers['Content-Type'] = 'application/json';
+            body = JSON.stringify(options.body);
+        }
+        if (options.auth !== false && session && session.token){
+            headers.Authorization = 'Bearer ' + session.token;
+        }
+
+        return fetch(API_BASE + path, {
+            method: options.method || 'GET',
+            headers: headers,
+            body: body,
+            cache: 'no-store',
+            credentials: 'omit'
+        }).catch(function(){
+            throw new ApiError(networkMessage(), 0);
+        }).then(function(response){
+            return response.text().catch(function(){
+                throw new ApiError(networkMessage(), 0);
+            }).then(function(text){
+                var data = null;
+                if (text){
+                    try{ data = JSON.parse(text); }catch(e){ data = null; }
+                }
+                if (!response.ok){
+                    var message = data && typeof data.error === 'string' && data.error.trim()
+                        ? data.error.trim()
+                        : httpFallback(response.status);
+                    if (response.status === 429){
+                        var retry = parseInt(response.headers.get('Retry-After'), 10);
+                        if (!isNaN(retry) && retry > 0){
+                            message += ' Повторите через ' + retry + ' с.';
+                        }
+                    }
+                    throw new ApiError(message, response.status, response.headers.get('Retry-After'));
+                }
+                return data;
+            });
+        });
+    }
+
+    /* ---------- Сессия ---------- */
+    function readSession(){
+        try{
+            var raw = sessionStorage.getItem(SESSION_KEY);
+            if (!raw) return null;
+            var parsed = JSON.parse(raw);
+            return parsed && parsed.token ? parsed : null;
+        }catch(e){
+            return null;
+        }
+    }
+
+    function saveSession(value){
+        try{ sessionStorage.setItem(SESSION_KEY, JSON.stringify(value)); }catch(e){ /* приватный режим */ }
+    }
+
+    function clearSessionStorage(){
+        try{ sessionStorage.removeItem(SESSION_KEY); }catch(e){ /* приватный режим */ }
+    }
+
+    /* ---------- Мелкие помощники ---------- */
+    function shortId(value){
+        if (!value) return '—';
+        return String(value).slice(0, 8);
+    }
+
+    function formatDate(value){
+        if (!value) return '—';
+        var date = new Date(value);
+        if (isNaN(date.getTime())) return '—';
+        return date.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function formatDateTime(value){
+        if (!value) return '—';
+        var date = new Date(value);
+        if (isNaN(date.getTime())) return '—';
+        return date.toLocaleString('ru-RU', {
+            day: '2-digit', month: '2-digit', year: 'numeric',
+            hour: '2-digit', minute: '2-digit'
+        });
+    }
+
+    function roleLabel(role){
+        return ROLE_LABELS[role] || role || 'Без роли';
+    }
+
+    function roleShort(role){
+        return ROLE_SHORT[role] || role || 'Без роли';
+    }
+
+    function sortedRoles(roles){
+        var list = Array.isArray(roles) ? roles.slice() : [];
+        list.sort(function(a, b){
+            var ia = ROLE_ORDER.indexOf(a);
+            var ib = ROLE_ORDER.indexOf(b);
+            if (ia < 0) ia = ROLE_ORDER.length;
+            if (ib < 0) ib = ROLE_ORDER.length;
+            if (ia !== ib) return ia - ib;
+            return String(a).localeCompare(String(b));
+        });
+        return list;
+    }
+
+    function chips(roles){
+        var wrap = document.createElement('span');
+        wrap.className = 'chips';
+        var list = sortedRoles(roles);
+        if (!list.length){
+            var none = document.createElement('span');
+            none.className = 'chip chip--none';
+            none.textContent = 'Без ролей';
+            wrap.appendChild(none);
+            return wrap;
+        }
+        list.forEach(function(role){
+            var chip = document.createElement('span');
+            chip.className = 'chip ' + (ROLE_SHORT[role] ? 'chip--' + role : 'chip--none');
+            chip.textContent = roleShort(role);
+            chip.title = roleLabel(role);
+            wrap.appendChild(chip);
+        });
+        return wrap;
+    }
+
+    function toast(title, text, kind){
+        var node = document.createElement('div');
+        node.className = 'toast' + (kind === 'err' ? ' err' : kind === 'info' ? ' info' : '');
+
+        var strong = document.createElement('strong');
+        strong.textContent = title;
+        node.appendChild(strong);
+
+        if (text){
+            var span = document.createElement('span');
+            span.textContent = text;
+            node.appendChild(span);
+        }
+
+        toasts.appendChild(node);
+        setTimeout(function(){
+            if (node.parentNode) node.parentNode.removeChild(node);
+        }, kind === 'err' ? 12000 : 8000);
+    }
+    /* ---------- Вход ---------- */
+    function showLoginError(message){
+        if (!message){
+            loginError.hidden = true;
+            loginError.textContent = '';
+            return;
+        }
+        loginError.textContent = message;
+        loginError.hidden = false;
+    }
+
+    function setLoginBusy(busy){
+        loginSubmit.disabled = busy;
+        loginSubmitText.textContent = busy ? 'Проверяем…' : 'Войти';
+    }
+
+    function togglePasswordVisibility(){
+        var pressed = togglePassword.getAttribute('aria-pressed') === 'true';
+        togglePassword.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+        togglePassword.setAttribute('aria-label', pressed ? 'Показать пароль' : 'Скрыть пароль');
+        loginPassword.type = pressed ? 'password' : 'text';
+    }
+
+    function handleLogin(event){
+        event.preventDefault();
+        if (loginSubmit.disabled) return;
+
+        var email = loginEmail.value.trim();
+        var password = loginPassword.value;
+
+        if (!email){
+            showLoginError('Введите электронную почту.');
+            loginEmail.focus();
+            return;
+        }
+        if (!password){
+            showLoginError('Введите пароль.');
+            loginPassword.focus();
+            return;
+        }
+
+        setLoginBusy(true);
+        showLoginError('');
+
+        request('/api/superadmin/login', {
+            method: 'POST',
+            auth: false,
+            body: { email: email, password: password }
+        }).then(function(data){
+            if (!data || !data.token){
+                throw new ApiError('Сервер вернул неполный ответ при входе. Попробуйте ещё раз.', 0);
+            }
+            session = {
+                accountId: data.accountId || '',
+                email: data.email || email,
+                displayName: data.displayName || '',
+                token: data.token
+            };
+            saveSession(session);
+            loginPassword.value = '';
+
+            try{
+                if (location.search || location.hash){
+                    history.replaceState(null, '', location.pathname);
+                }
+            }catch(e){ /* file:// и старые браузеры */ }
+
+            enterPanel();
+        }).catch(function(error){
+            showLoginError(error && error.message ? error.message : 'Не удалось войти.');
+        }).then(function(){
+            setLoginBusy(false);
+        });
+    }
+
+    /* ---------- Панель: вход/выход ---------- */
+    function enterPanel(){
+        loginView.hidden = true;
+        panelView.hidden = false;
+        showLoginError('');
+        setLoginBusy(false);
+
+        accountName.textContent = session.displayName || session.email || 'Супер-администратор';
+        accountName.title = [session.displayName, session.email].filter(Boolean).join(' · ');
+
+        switchTab('users', { focus: false });
+        resetUsers();
+        loadUsers(false);
+    }
+
+    function resetUsers(){
+        state.users = [];
+        state.total = 0;
+        state.query = '';
+        state.role = '';
+        state.exhausted = false;
+        searchInput.value = '';
+        filterButtons.forEach(function(button){
+            button.setAttribute('aria-pressed', button.getAttribute('data-role') === '' ? 'true' : 'false');
+        });
+        usersBody.replaceChildren();
+        usersTable.hidden = true;
+        usersEmpty.hidden = true;
+        listError.hidden = true;
+        listErrorText.textContent = '';
+        totalLine.textContent = 'Всего: —';
+        listMeta.textContent = '';
+        moreNote.textContent = '';
+        loadMoreBtn.hidden = true;
+    }
+
+    function leavePanelToLogin(message){
+        session = null;
+        clearSessionStorage();
+        closeModal(true);
+        panelView.hidden = true;
+        loginView.hidden = false;
+        resetUsers();
+        state.view = 'login';
+        if (message) showLoginError(message); else showLoginError('');
+        try{ loginEmail.focus(); }catch(e){ /* нет поля — ничего */ }
+    }
+
+    function handleAuthLoss(error){
+        var message;
+        if (error && error.status === 403){
+            message = 'Доступ к панели закрыт: у аккаунта нет роли superadmin. Войдите другим аккаунтом.';
+        }else{
+            message = 'Сессия истекла. Войдите снова.';
+        }
+        leavePanelToLogin(message);
+    }
+
+    function handleLogout(){
+        var token = session && session.token;
+        session = null;
+        clearSessionStorage();
+        closeModal(true);
+        resetUsers();
+        state.view = 'login';
+        panelView.hidden = true;
+        loginView.hidden = false;
+        showLoginError('');
+        try{ loginEmail.focus(); }catch(e){ /* нет поля — ничего */ }
+
+        if (token){
+            /* Отзыв сессии — best-effort: страница уже разлогинена, ошибку не показываем. */
+            try{
+                fetch(API_BASE + '/api/auth/logout', {
+                    method: 'POST',
+                    headers: { Authorization: 'Bearer ' + token },
+                    cache: 'no-store',
+                    credentials: 'omit'
+                }).catch(function(){ /* сеть не важна */ });
+            }catch(e){ /* fetch недоступен — не важно */ }
+        }
+    }
+
+    /* ---------- Вкладки ---------- */
+    function switchTab(name, options){
+        options = options || {};
+        state.view = name;
+
+        var usersActive = name === 'users';
+        tabUsers.setAttribute('aria-selected', usersActive ? 'true' : 'false');
+        tabUsers.tabIndex = usersActive ? 0 : -1;
+        tabJournal.setAttribute('aria-selected', usersActive ? 'false' : 'true');
+        tabJournal.tabIndex = usersActive ? -1 : 0;
+
+        panelUsers.hidden = !usersActive;
+        panelJournal.hidden = usersActive;
+
+        if (!usersActive) loadJournal();
+
+        if (options.focus) (usersActive ? searchInput : journalRefresh).focus();
+    }
+
+    function tabKeydown(event){
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        var next = state.view === 'users' ? 'journal' : 'users';
+        switchTab(next, { focus: false });
+        (next === 'users' ? tabUsers : tabJournal).focus();
+    }
+
+    /* ---------- Список пользователей ---------- */
+    function updateTotal(){
+        totalLine.textContent = 'Всего: ' + state.total;
+    }
+
+    function updateMeta(){
+        var parts = [];
+        if (state.query) parts.push('поиск «' + state.query + '»');
+        if (state.role){
+            var label = state.role === 'architect' ? 'Архитекторы' : null;
+            if (!label){
+                var found = filterButtons.filter(function(button){
+                    return button.getAttribute('data-role') === state.role;
+                })[0];
+                label = found ? found.textContent : state.role;
+            }
+            parts.push('роль: ' + label);
+        }
+        listMeta.textContent = parts.length ? ('Фильтр — ' + parts.join(', ')) : '';
+    }
+
+    function setUsersBusy(busy, append){
+        state.loading = busy;
+        loadMoreBtn.disabled = busy;
+        loadMoreBtn.textContent = busy && append ? 'Загружаем…' : 'Показать ещё ' + PAGE;
+        usersLoading.hidden = !(busy && state.users.length === 0);
+        if (busy && state.users.length === 0){
+            usersTable.hidden = true;
+            usersEmpty.hidden = true;
+        }
+    }
+
+    function showListError(message, keepRows){
+        listErrorText.textContent = message;
+        listError.hidden = false;
+        if (!keepRows){
+            usersTable.hidden = true;
+            usersEmpty.hidden = true;
+            moreNote.textContent = '';
+            loadMoreBtn.hidden = true;
+        }
+    }
+
+    function hideListError(){
+        listError.hidden = true;
+        listErrorText.textContent = '';
+    }
+
+    function renderUsers(){
+        usersBody.replaceChildren();
+        state.users.forEach(function(user){
+            usersBody.appendChild(buildUserRow(user));
+        });
+
+        var hasRows = state.users.length > 0;
+        usersTable.hidden = !hasRows;
+        usersEmpty.hidden = hasRows || state.loading;
+
+        totalLine.textContent = 'Всего: ' + state.total;
+        updateMeta();
+
+        if (hasRows){
+            moreNote.textContent = 'Показано ' + state.users.length + ' из ' + state.total;
+            loadMoreBtn.hidden = state.exhausted || state.users.length >= state.total;
+        }else{
+            moreNote.textContent = '';
+            loadMoreBtn.hidden = true;
+            if (!state.loading){
+                usersEmpty.hidden = false;
+                usersEmptyTitle.textContent = (state.query || state.role) ? 'Никого не найдено' : 'Пользователей пока нет';
+                usersEmptyText.textContent = (state.query || state.role)
+                    ? 'Измените поисковый запрос или выберите другую роль.'
+                    : 'В базе пока нет ни одного аккаунта. Новые регистрации появятся здесь автоматически.';
+            }
+        }
+    }
+
+    function buildUserRow(user){
+        var row = document.createElement('tr');
+        if (user.accountId) row.setAttribute('data-account-id', user.accountId);
+
+        var nameCell = document.createElement('td');
+        nameCell.setAttribute('data-label', 'Имя');
+        var name = document.createElement('span');
+        name.className = 'name';
+        name.textContent = user.displayName || 'Без имени';
+        nameCell.appendChild(name);
+        var uid = document.createElement('span');
+        uid.className = 'uid';
+        uid.textContent = 'ID ' + shortId(user.accountId);
+        uid.title = user.accountId || '';
+        nameCell.appendChild(uid);
+        row.appendChild(nameCell);
+
+        var emailCell = document.createElement('td');
+        emailCell.setAttribute('data-label', 'Почта');
+        var email = document.createElement('span');
+        email.className = 'email';
+        email.textContent = user.email || '—';
+        emailCell.appendChild(email);
+        row.appendChild(emailCell);
+
+        var rolesCell = document.createElement('td');
+        rolesCell.setAttribute('data-label', 'Роли');
+        rolesCell.appendChild(chips(user.roles));
+        row.appendChild(rolesCell);
+
+        var dateCell = document.createElement('td');
+        dateCell.setAttribute('data-label', 'Регистрация');
+        var date = document.createElement('span');
+        date.className = 'date';
+        date.textContent = formatDate(user.registeredAt);
+        if (user.registeredAt) date.title = formatDateTime(user.registeredAt);
+        dateCell.appendChild(date);
+        row.appendChild(dateCell);
+
+        var surveysCell = document.createElement('td');
+        surveysCell.setAttribute('data-label', 'Опросы');
+        surveysCell.className = 'num';
+        surveysCell.textContent = String(Number(user.surveys) || 0);
+        row.appendChild(surveysCell);
+
+        var completionsCell = document.createElement('td');
+        completionsCell.setAttribute('data-label', 'Прохождения');
+        completionsCell.className = 'num';
+        completionsCell.textContent = String(Number(user.completions) || 0);
+        row.appendChild(completionsCell);
+
+        var actionsCell = document.createElement('td');
+        actionsCell.className = 'actions';
+        var deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'btn ghost small danger-ghost';
+        deleteBtn.textContent = 'Удалить';
+        deleteBtn.setAttribute('aria-label', 'Удалить пользователя ' + (user.displayName || user.email || shortId(user.accountId)));
+        deleteBtn.addEventListener('click', function(){ openDelete(user); });
+        actionsCell.appendChild(deleteBtn);
+        row.appendChild(actionsCell);
+
+        return row;
+    }
+
+    function loadUsers(append){
+        if (!session) return;
+
+        var seq = ++state.usersSeq;
+        var offset = append ? state.users.length : 0;
+        var params = new URLSearchParams();
+        params.set('limit', String(PAGE));
+        params.set('offset', String(offset));
+        if (state.query) params.set('query', state.query);
+        if (state.role) params.set('role', state.role);
+
+        setUsersBusy(true, append);
+        hideListError();
+
+        request('/api/superadmin/users?' + params.toString(), { auth: true }).then(function(data){
+            if (seq !== state.usersSeq) return;
+
+            var items = data && Array.isArray(data.items) ? data.items : [];
+            if (append){
+                var seen = {};
+                state.users.forEach(function(user){ seen[user.accountId] = true; });
+                items.forEach(function(user){
+                    if (!seen[user.accountId]){
+                        state.users.push(user);
+                        seen[user.accountId] = true;
+                    }
+                });
+                if (!items.length) state.exhausted = true;
+            }else{
+                state.users = items;
+                state.exhausted = false;
+            }
+
+            var reportedTotal = data && typeof data.total === 'number' ? data.total : state.users.length;
+            state.total = Math.max(0, reportedTotal);
+
+            state.loading = false;
+            setUsersBusy(false, append);
+            renderUsers();
+        }).catch(function(error){
+            if (seq !== state.usersSeq) return;
+            state.loading = false;
+            setUsersBusy(false, append);
+
+            if (error && (error.status === 401 || error.status === 403)){
+                handleAuthLoss(error);
+                return;
+            }
+            updateTotal();
+            showListError(
+                error && error.message ? error.message : 'Не удалось загрузить список.',
+                state.users.length > 0
+            );
+        });
+    }
+
+    function applyFilters(){
+        state.query = searchInput.value.trim();
+        loadUsers(false);
+    }
+
+    function handleSearchInput(){
+        var value = searchInput.value.trim();
+        if (value === state.query) return;
+        state.query = value;
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function(){
+            if (state.view === 'users' && session) loadUsers(false);
+        }, 320);
+    }
+
+    function handleSearchKeydown(event){
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        clearTimeout(searchTimer);
+        applyFilters();
+    }
+
+    function handleFilterClick(event){
+        var button = event.currentTarget;
+        var role = button.getAttribute('data-role') || '';
+        if (role === state.role) return;
+        state.role = role;
+        filterButtons.forEach(function(item){
+            item.setAttribute('aria-pressed', item === button ? 'true' : 'false');
+        });
+        loadUsers(false);
+    }
+
+    /* ---------- Модальное окно удаления ---------- */
+    function targetSummary(user){
+        var dl = document.createElement('dl');
+
+        function row(label, value, withChips){
+            var dt = document.createElement('dt');
+            dt.textContent = label;
+            var dd = document.createElement('dd');
+            if (withChips) dd.appendChild(chips(user.roles));
+            else dd.textContent = value;
+            dl.appendChild(dt);
+            dl.appendChild(dd);
+        }
+
+        row('Имя', user.displayName || '—');
+        row('Почта', user.email || '—');
+        row('Роли', '', true);
+        row('Регистрация', formatDate(user.registeredAt));
+        row('Опросы', String(Number(user.surveys) || 0));
+        row('Прохождения', String(Number(user.completions) || 0));
+        row('Идентификатор', user.accountId || '—');
+        return dl;
+    }
+
+    function updateConfirmState(){
+        var typed = confirmWord.value.trim().toUpperCase();
+        var matches = typed === CONFIRM_WORD;
+        var filled = typed.length > 0;
+
+        confirmWord.setAttribute('aria-invalid', filled && !matches ? 'true' : 'false');
+        confirmHint.textContent = matches
+            ? 'Слово совпало — можно удалять.'
+            : 'Кнопка подтверждения станет доступна, когда слово введено.';
+        deleteConfirm.disabled = modalBusy || !matches;
+    }
+
+    function setModalBusy(busy){
+        modalBusy = busy;
+        deleteCancel.disabled = busy;
+        deleteClose.disabled = busy;
+        deleteConfirm.textContent = busy ? 'Удаление…' : 'Удалить навсегда';
+        if (busy){
+            deleteConfirm.disabled = true;
+        }else{
+            updateConfirmState();
+        }
+    }
+
+    function showDeleteError(message){
+        if (!message){
+            deleteError.hidden = true;
+            deleteErrorText.textContent = '';
+            return;
+        }
+        deleteErrorText.textContent = message;
+        deleteError.hidden = false;
+    }
+
+    function openDelete(user){
+        pendingUser = user;
+        modalBusy = false;
+
+        deleteTarget.replaceChildren(targetSummary(user));
+        showDeleteError('');
+        confirmWord.value = '';
+        confirmWord.setAttribute('aria-invalid', 'false');
+        confirmHint.textContent = 'Кнопка подтверждения станет доступна, когда слово введено.';
+        deleteConfirm.textContent = 'Удалить навсегда';
+        deleteConfirm.disabled = true;
+        deleteCancel.disabled = false;
+        deleteClose.disabled = false;
+
+        lastFocus = document.activeElement;
+        modalBackdrop.hidden = false;
+        document.body.classList.add('modal-open');
+
+        try{ deleteDialog.focus(); }catch(e){ /* нет окна — ничего */ }
+    }
+
+    function closeModal(force){
+        if (!pendingUser && modalBackdrop.hidden) return;
+        if (modalBusy && !force) return;
+
+        modalBackdrop.hidden = true;
+        document.body.classList.remove('modal-open');
+        pendingUser = null;
+        modalBusy = false;
+        confirmWord.value = '';
+        deleteConfirm.disabled = true;
+        deleteConfirm.textContent = 'Удалить навсегда';
+        deleteCancel.disabled = false;
+        deleteClose.disabled = false;
+        showDeleteError('');
+
+        if (lastFocus && document.contains(lastFocus) && typeof lastFocus.focus === 'function'){
+            try{ lastFocus.focus(); }catch(e){ /* элемент исчез */ }
+        }else if (panelView.hidden === false && loginView.hidden === true){
+            try{ searchInput.focus(); }catch(e){ /* нет поля — ничего */ }
+        }
+        lastFocus = null;
+    }
+
+    function buildDeleteSummary(result){
+        var parts = [];
+        if (result && typeof result.templatesDeleted === 'number'){
+            parts.push('Шаблонов опросов: ' + result.templatesDeleted);
+        }
+        if (result && typeof result.mediaRows === 'number'){
+            parts.push(' строк медиа: ' + result.mediaRows);
+        }
+        if (result && typeof result.mediaFiles === 'number'){
+            parts.push(' файлов: ' + result.mediaFiles);
+        }
+        if (result && result.auditId !== undefined && result.auditId !== null){
+            parts.push(' запись журнала №' + result.auditId);
+        }
+        return parts.length ? parts.join(' · ') : 'Строка удалена из базы.';
+    }
+
+    function confirmDelete(){
+        if (!pendingUser || deleteConfirm.disabled) return;
+
+        var user = pendingUser;
+        setModalBusy(true);
+        showDeleteError('');
+
+        request('/api/superadmin/users/' + encodeURIComponent(user.accountId), {
+            method: 'DELETE',
+            auth: true
+        }).then(function(result){
+            state.users = state.users.filter(function(item){ return item.accountId !== user.accountId; });
+            state.total = Math.max(0, state.total - 1);
+
+            setModalBusy(false);
+            renderUsers();
+            closeModal(true);
+
+            var title = result && ACTION_LABELS[result.action] ? ACTION_LABELS[result.action] : 'Пользователь удалён';
+            toast(title, (user.displayName || user.email || shortId(user.accountId)) + '. ' + buildDeleteSummary(result), 'ok');
+
+            if (!state.users.length && state.total > 0){
+                loadUsers(false);
+            }
+        }).catch(function(error){
+            setModalBusy(false);
+
+            if (error && (error.status === 401 || error.status === 403)){
+                closeModal(true);
+                handleAuthLoss(error);
+                return;
+            }
+
+            if (error && error.status === 404){
+                state.users = state.users.filter(function(item){ return item.accountId !== user.accountId; });
+                state.total = Math.max(0, state.total - 1);
+                renderUsers();
+            }
+
+            showDeleteError(error && error.message ? error.message : 'Не удалось удалить пользователя.');
+        });
+    }
+
+    function handleBackdropClick(event){
+        if (event.target !== modalBackdrop) return;
+        closeModal(false);
+    }
+
+    function trapFocus(event){
+        if (event.key === 'Escape'){
+            if (modalBackdrop.hidden) return;
+            if (modalBusy) return;
+            event.preventDefault();
+            closeModal(false);
+            return;
+        }
+
+        if (event.key !== 'Tab') return;
+        if (modalBackdrop.hidden) return;
+
+        var focusables = deleteDialog.querySelectorAll(
+            'button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusables.length) return;
+
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && (document.activeElement === first
+                || document.activeElement === deleteDialog
+                || !deleteDialog.contains(document.activeElement))){
+            event.preventDefault();
+            last.focus();
+        }else if (!event.shiftKey && document.activeElement === last){
+            event.preventDefault();
+            first.focus();
+        }
+    }
+
+    /* ---------- Журнал ---------- */
+    function auditDetailsText(entry){
+        var details = entry.details && typeof entry.details === 'object' ? entry.details : {};
+        var parts = [];
+
+        if (entry.action !== 'login'){
+            if (Array.isArray(details.roles) && details.roles.length){
+                parts.push('роли: ' + details.roles.map(roleShort).join(', '));
+            }
+            if (typeof details.templatesDeleted === 'number'){
+                parts.push('шаблонов: ' + details.templatesDeleted);
+            }
+            if (typeof details.mediaRows === 'number' || typeof details.mediaFiles === 'number'){
+                parts.push('медиа: ' + (details.mediaRows || 0) + ' строк / ' + (details.mediaFiles || 0) + ' файлов');
+            }
+            if (details.email) parts.push('почта: ' + details.email);
+        }
+
+        if (details.actorEmail) parts.push('выполнил: ' + details.actorEmail);
+
+        return parts.join(' · ');
+    }
+
+    function buildAuditItem(entry){
+        var item = document.createElement('li');
+        item.className = 'audit-item';
+
+        var top = document.createElement('div');
+        top.className = 'audit-top';
+
+        var action = document.createElement('span');
+        action.className = 'audit-action';
+        action.textContent = ACTION_LABELS[entry.action] || 'Действие';
+        if (!ACTION_LABELS[entry.action] && entry.action){
+            var code = document.createElement('span');
+            code.className = 'code';
+            code.textContent = entry.action;
+            action.appendChild(code);
+        }
+        top.appendChild(action);
+
+        var time = document.createElement('time');
+        time.className = 'audit-time';
+        time.textContent = formatDateTime(entry.createdAt);
+        if (entry.createdAt) time.setAttribute('datetime', entry.createdAt);
+        top.appendChild(time);
+
+        item.appendChild(top);
+
+        var details = entry.details && typeof entry.details === 'object' ? entry.details : {};
+        var actor = details.actorEmail
+            || (entry.action === 'login' ? details.email : null)
+            || (entry.actorAccountId ? 'ID ' + shortId(entry.actorAccountId) : 'аккаунт удалён');
+
+        var who = document.createElement('p');
+        who.className = 'audit-line';
+        who.textContent = 'Кто: ' + actor;
+        item.appendChild(who);
+
+        var targetParts = [];
+        if (entry.action === 'login'){
+            targetParts.push('вход в панель');
+        }else{
+            if (details.displayName) targetParts.push(details.displayName);
+            if (details.email) targetParts.push(details.email);
+            if (!targetParts.length && entry.targetAccountId){
+                targetParts.push('ID ' + shortId(entry.targetAccountId));
+            }
+            if (entry.targetRole) targetParts.push('роль: ' + roleLabel(entry.targetRole));
+        }
+
+        var whom = document.createElement('p');
+        whom.className = 'audit-line';
+        whom.textContent = 'Над кем: ' + (targetParts.length ? targetParts.join(' · ') : '—');
+        item.appendChild(whom);
+
+        var detailsText = auditDetailsText(entry);
+        if (detailsText){
+            var extra = document.createElement('p');
+            extra.className = 'audit-details';
+            extra.textContent = detailsText;
+            item.appendChild(extra);
+        }
+
+        return item;
+    }
+
+    function renderJournal(items){
+        journalList.replaceChildren();
+        items.forEach(function(entry){
+            journalList.appendChild(buildAuditItem(entry));
+        });
+
+        var hasRows = items.length > 0;
+        journalEmpty.hidden = hasRows;
+        journalRefresh.disabled = false;
+        journalRefresh.textContent = 'Обновить';
+    }
+
+    function loadJournal(){
+        if (!session) return;
+
+        var seq = ++state.journalSeq;
+        journalError.hidden = true;
+        journalErrorText.textContent = '';
+        journalRefresh.disabled = true;
+        journalRefresh.textContent = 'Обновляем…';
+
+        request('/api/superadmin/audit?limit=50', { auth: true }).then(function(data){
+            if (seq !== state.journalSeq) return;
+            renderJournal(Array.isArray(data) ? data : []);
+        }).catch(function(error){
+            if (seq !== state.journalSeq) return;
+
+            journalRefresh.disabled = false;
+            journalRefresh.textContent = 'Обновить';
+            journalList.replaceChildren();
+            journalEmpty.hidden = true;
+
+            if (error && (error.status === 401 || error.status === 403)){
+                handleAuthLoss(error);
+                return;
+            }
+
+            journalErrorText.textContent = error && error.message ? error.message : 'Не удалось загрузить журнал.';
+            journalError.hidden = false;
+        });
+    }
+
+    /* ---------- События ---------- */
+    loginForm.addEventListener('submit', handleLogin);
+    togglePassword.addEventListener('click', togglePasswordVisibility);
+    logoutBtn.addEventListener('click', handleLogout);
+
+    tabUsers.addEventListener('click', function(){ switchTab('users', { focus: false }); });
+    tabJournal.addEventListener('click', function(){ switchTab('journal', { focus: false }); });
+    tabUsers.addEventListener('keydown', tabKeydown);
+    tabJournal.addEventListener('keydown', tabKeydown);
+
+    searchInput.addEventListener('input', handleSearchInput);
+    searchInput.addEventListener('keydown', handleSearchKeydown);
+    filterButtons.forEach(function(button){
+        button.addEventListener('click', handleFilterClick);
+    });
+
+    loadMoreBtn.addEventListener('click', function(){ loadUsers(true); });
+    listRetry.addEventListener('click', function(){ loadUsers(false); });
+
+    journalRefresh.addEventListener('click', loadJournal);
+
+    deleteClose.addEventListener('click', function(){ closeModal(false); });
+    deleteCancel.addEventListener('click', function(){ closeModal(false); });
+    deleteConfirm.addEventListener('click', confirmDelete);
+    confirmWord.addEventListener('input', updateConfirmState);
+    modalBackdrop.addEventListener('click', handleBackdropClick);
+    document.addEventListener('keydown', trapFocus);
+
+    /* ---------- Старт ---------- */
+    function boot(){
+        session = readSession();
+        if (session){
+            enterPanel();
+        }else{
+            loginView.hidden = false;
+            panelView.hidden = true;
+            try{ loginEmail.focus(); }catch(e){ /* нет поля — ничего */ }
+        }
+    }
+
+    boot();
+})();
+</script>
+</body>
+</html>

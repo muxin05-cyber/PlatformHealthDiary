@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# Windows-скрипты — CRLF при checkout (cmd.exe)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Бинарные ассеты — не нормализовать
+*.png binary
+*.jpg binary
+*.zip binary

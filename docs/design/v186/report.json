@@ -1,0 +1,233 @@
+{
+  "outDir": "C:\\Users\\Паша\\Documents\\Programming HealthDiary\\docs\\design\\v186",
+  "checks": [
+    {
+      "name": "desktop: пациенты загружены с сервера",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "desktop: три постоянные вкладки",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: строка содержит имя и название опроса",
+      "ok": true,
+      "detail": "ДПДемо Пациентpatient@healthdiary.ruДемо: сон и самочувствие31 окт., 20:00В процессе2/8→"
+    },
+    {
+      "name": "desktop: фильтры показаны",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: в фильтре опросов есть названия",
+      "ok": true,
+      "detail": "all | Демо: сон и самочувствие"
+    },
+    {
+      "name": "desktop: фильтр «завершён» учитывает статус последнего",
+      "ok": true,
+      "detail": "rows=0"
+    },
+    {
+      "name": "desktop: «Сбросить фильтры» возвращает строки",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: поиск без совпадений — пустое состояние",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: сброс очищает и поиск",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: KPI заполнены реальными данными",
+      "ok": true,
+      "detail": "{\"patients\":\"1\",\"responses\":\"8\",\"completed\":\"25%\"}"
+    },
+    {
+      "name": "desktop: вкладка «Библиотека» раскрывает раздел",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: активная вкладка переключается",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: вкладка «Аналитика» прокручивает к «Показателям»",
+      "ok": true,
+      "detail": "88.21875"
+    },
+    {
+      "name": "desktop: меню профиля открывается",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: в меню «Сменить роль» и «Выйти»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: отдельных кнопок роли/выхода в шапке нет",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: Esc закрывает меню профиля",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: «Мой профиль» из меню открывает модалку профиля",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: карточка пациента открывается",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: фон получил inert и aria-hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: Tab с последнего элемента — на первый",
+      "ok": true,
+      "detail": "{\"count\":11,\"first\":\"← Назад\",\"last\":\"Демо: сон и самочувствие24 окт., 19:29 · заполняет пациент3 из 3Завершён100%→\"}"
+    },
+    {
+      "name": "desktop: Shift+Tab с первого — на последний",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: Esc закрывает карточку",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: фокус вернулся на строку пациента",
+      "ok": true,
+      "detail": "analytics-client-row"
+    },
+    {
+      "name": "desktop: дашборд по опросу открывается",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: дубля «Провести опрос» в дашборде нет",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: «Провести опрос» осталась в шапке карточки",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: статус 11.5px, подписи графика 12px, график без переполнения",
+      "ok": true,
+      "detail": "{\"status\":\"11.5px\",\"axis\":\"12px\",\"chartOverflow\":false}"
+    },
+    {
+      "name": "desktop: Esc с дашборда ведёт к карточке",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: Esc с карточки закрывает слой",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: ошибок из кода кабинета нет",
+      "ok": true,
+      "detail": "всего=2 :: "
+    },
+    {
+      "name": "desktop: горизонтального скролла нет",
+      "ok": true,
+      "detail": "sw=1414 iw=1414"
+    },
+    {
+      "name": "mobile 390: пациенты загружены",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile 390: вкладки помещаются в шапку",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile 390: панель фильтров без горизонтального скролла",
+      "ok": true,
+      "detail": "{\"page\":390,\"filterScroll\":328,\"filterClient\":328,\"filterRight\":360}"
+    },
+    {
+      "name": "mobile 390: профиль в две колонки, «Заметки» на всю ширину",
+      "ok": true,
+      "detail": "{\"columns\":2,\"notesWidth\":342,\"cardWidth\":370,\"rootScroll\":390,\"headerHeight\":160.5625}"
+    },
+    {
+      "name": "mobile 390: карточка без горизонтального скролла",
+      "ok": true,
+      "detail": "scrollWidth=390"
+    },
+    {
+      "name": "mobile 390: ошибок из кода кабинета нет",
+      "ok": true,
+      "detail": "всего=1 :: "
+    },
+    {
+      "name": "демо: список ANALYTICS_CLIENTS работает",
+      "ok": true,
+      "detail": "rows=5"
+    },
+    {
+      "name": "демо: фильтры скрыты",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "демо: «Библиотека» раскрывается без серверной сессии",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "демо: навигация не падает",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "демо: новых ошибок из-за навигации/фильтров нет",
+      "ok": true,
+      "detail": "TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31"
+    }
+  ],
+  "failed": 0,
+  "errors": {
+    "desktop": [
+      "TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "mobile": [
+      "TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31"
+    ],
+    "demo": [
+      "TypeError: Cannot set properties of null (setting 'innerHTML')\n    at renderList (http://127.0.0.1:8765/js/app-builder-core.js:112:69)\n    at render (http://127.0.0.1:8765/js/app-builder-core.js:110:19)\n    at window.render (http://127.0.0.1:8765/js/builder-interaction-polish.js:219:62)\n    at window.render (http://127.0.0.1:8765/js/builder-section-frame.js:524:26)\n    at window.render (http://127.0.0.1:8765/js/builder-section-connection-geometry.js:297:16)\n    at http://127.0.0.1:8765/js/builder-connection-routing.js:931:31"
+    ]
+  }
+}

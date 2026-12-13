@@ -1,0 +1,1578 @@
+{
+  "results": [
+    {
+      "name": "Лайкерт: тип переключился, панель настроек шкалы видна",
+      "ok": true,
+      "detail": "{\"type\":\"likert\",\"panel\":{\"present\":true,\"active\":[\"5\"],\"pressed\":[\"5\"],\"chips\":[\"1\",\"2\",\"3\",\"4\",\"5\"],\"rangeFields\":[\"1\",\"5\"]}}"
+    },
+    {
+      "name": "Лайкерт 5: likertMax=5 и options = 5 числовых строк",
+      "ok": true,
+      "detail": "{\"max\":5,\"options\":[\"1\",\"2\",\"3\",\"4\",\"5\"]}"
+    },
+    {
+      "name": "Лайкерт 5: переключатель показывает 5 и полосу 1–5",
+      "ok": true,
+      "detail": "{\"present\":true,\"active\":[\"5\"],\"pressed\":[\"5\"],\"chips\":[\"1\",\"2\",\"3\",\"4\",\"5\"],\"rangeFields\":[\"1\",\"5\"]}"
+    },
+    {
+      "name": "Лайкерт 7: likertMax=7, options = 7 числовых строк",
+      "ok": true,
+      "detail": "{\"max\":7,\"options\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"]}"
+    },
+    {
+      "name": "Лайкерт 7: первые пять подписей сохранены",
+      "ok": true,
+      "detail": "{\"before\":[\"1\",\"2\",\"3\",\"4\",\"5\"],\"after\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"]}"
+    },
+    {
+      "name": "Лайкерт 7: новые позиции получили «6» и «7»",
+      "ok": true,
+      "detail": "[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"]"
+    },
+    {
+      "name": "Лайкерт 7: переключатель и полоса показывают 7",
+      "ok": true,
+      "detail": "{\"present\":true,\"active\":[\"7\"],\"pressed\":[\"7\"],\"chips\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"],\"rangeFields\":[\"1\",\"7\"]}"
+    },
+    {
+      "name": "Лайкерт 7: в предпросмотре семь кнопок-значений",
+      "ok": true,
+      "detail": "[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"]"
+    },
+    {
+      "name": "Определение: type=likert, likertMin=1, likertMax=7",
+      "ok": true,
+      "detail": "{\"type\":\"likert\",\"likertMin\":1,\"likertMax\":7,\"optionsIsArray\":true,\"optionsAllStrings\":true,\"options\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"],\"scoringEnabled\":true,\"validationOk\":true,\"validationErrors\":[],\"calcOk\":true,\"calcTotal\":6,\"calcQuestionCount\":1}"
+    },
+    {
+      "name": "Определение: options — массив строк из семи баллов",
+      "ok": true,
+      "detail": "[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"]"
+    },
+    {
+      "name": "Подсчёт: определение с options проходит валидацию без ошибок",
+      "ok": true,
+      "detail": "{\"ok\":true,\"errors\":[]}"
+    },
+    {
+      "name": "Подсчёт: ответ «6» по семи баллам даёт балл 6 (диапазон 1–7)",
+      "ok": true,
+      "detail": "{\"ok\":true,\"total\":6}"
+    },
+    {
+      "name": "Лайкерт 7→5: likertMax=5 и снова пять баллов",
+      "ok": true,
+      "detail": "{\"max\":5,\"options\":[\"1\",\"2\",\"3\",\"4\",\"5\"]}"
+    },
+    {
+      "name": "Лайкерт 7→5: переключатель снова на «5 баллов»",
+      "ok": true,
+      "detail": "{\"present\":true,\"active\":[\"5\"],\"pressed\":[\"5\"],\"chips\":[\"1\",\"2\",\"3\",\"4\",\"5\"],\"rangeFields\":[\"1\",\"5\"]}"
+    },
+    {
+      "name": "Старое определение (likert без options): открытие вопроса модель не переписывает",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Старое определение: панель показывает «5 баллов» и диапазон 1–5",
+      "ok": true,
+      "detail": "{\"present\":true,\"active\":[\"5\"],\"pressed\":[\"5\"],\"chips\":[\"1\",\"2\",\"3\",\"4\",\"5\"],\"rangeFields\":[\"1\",\"5\"]}"
+    },
+    {
+      "name": "Старое определение: выбор «5 баллов» заполняет options баллами 1–5",
+      "ok": true,
+      "detail": "[\"1\",\"2\",\"3\",\"4\",\"5\"]"
+    },
+    {
+      "name": "Тёмная тема: блок шкалы перекрашен (тёмный фон, а не светлый #F8FBF8)",
+      "ok": true,
+      "detail": "{\"background\":\"rgb(27, 39, 31)\",\"border\":\"rgb(49, 70, 58)\",\"buttonBackground\":\"rgb(44, 63, 51)\"}"
+    },
+    {
+      "name": "Удаление вариантов: карточка стала ниже",
+      "ok": true,
+      "detail": "{\"before\":244,\"after\":178}"
+    },
+    {
+      "name": "Удаление вариантов: карточка не съехала вниз (верх карточки не опустился)",
+      "ok": true,
+      "detail": "{\"beforeY\":137,\"afterY\":120}"
+    },
+    {
+      "name": "Удаление вариантов: карточки ряда выровнены по одной высоте",
+      "ok": true,
+      "detail": "{\"card1\":120,\"card2\":120}"
+    },
+    {
+      "name": "Удаление вариантов: следующий ряд поднялся",
+      "ok": true,
+      "detail": "{\"before\":477,\"after\":411}"
+    },
+    {
+      "name": "Удаление вариантов: рамка раздела стала ниже",
+      "ok": true,
+      "detail": "{\"before\":{\"x\":44,\"y\":56,\"w\":687,\"h\":625},\"after\":{\"x\":44,\"y\":56,\"w\":687,\"h\":559}}"
+    },
+    {
+      "name": "Удаление вариантов: рамка облегает карточки (карточки внутри рамки)",
+      "ok": true,
+      "detail": "{\"frame\":{\"x\":44,\"y\":56,\"w\":687,\"h\":559},\"cards\":[{\"id\":1,\"x\":80,\"y\":120,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":1,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Почти никогда\",\"Иногда\"]},{\"id\":2,\"x\":425,\"y\":120,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":1,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Да\",\"Нет\"]},{\"id\":3,\"x\":80,\"y\":411,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":1,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Да\",\"Нет\"]},{\"id\":4,\"x\":425,\"y\":411,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":1,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Да\",\"Нет\"]}]}"
+    },
+    {
+      "name": "Удаление вариантов: под нижней карточкой нет лишней пустоты (>40 px)",
+      "ok": true,
+      "detail": "{\"frameBottom\":615,\"lowestCardBottom\":589}"
+    },
+    {
+      "name": "Удаление вариантов: стрелки перерисованы по портам",
+      "ok": true,
+      "detail": "{\"before\":[{\"ruleId\":1,\"start\":{\"x\":350,\"y\":252.8},\"anchor\":{\"x\":350,\"y\":252.8},\"distance\":0},{\"ruleId\":2,\"start\":{\"x\":350,\"y\":565.9},\"anchor\":{\"x\":350,\"y\":565.9},\"distance\":0},{\"ruleId\":3,\"start\":{\"x\":695,\"y\":565.9},\"anchor\":{\"x\":695,\"y\":565.9},\"distance\":0},{\"ruleId\":4,\"start\":{\"x\":350,\"y\":988.9},\"anchor\":{\"x\":350,\"y\":988.9},\"distance\":0}],\"after\":[{\"ruleId\":1,\"start\":{\"x\":350,\"y\":235.8},\"anchor\":{\"x\":350,\"y\":235.8},\"distance\":0},{\"ruleId\":2,\"start\":{\"x\":350,\"y\":499.9},\"anchor\":{\"x\":350,\"y\":499.9},\"distance\":0},{\"ruleId\":3,\"start\":{\"x\":695,\"y\":499.9},\"anchor\":{\"x\":695,\"y\":499.9},\"distance\":0},{\"ruleId\":4,\"start\":{\"x\":350,\"y\":988.9},\"anchor\":{\"x\":350,\"y\":988.9},\"distance\":0}]}"
+    },
+    {
+      "name": "Undo: высота карточки вернулась",
+      "ok": true,
+      "detail": "{\"before\":244,\"afterUndo\":244}"
+    },
+    {
+      "name": "Undo: позиции карточек и рамка раздела вернулись",
+      "ok": true,
+      "detail": "{\"cardsBefore\":[{\"id\":1,\"x\":80,\"y\":137,\"w\":270,\"h\":244,\"ports\":4,\"sectionId\":1,\"editors\":4,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":138,\"options\":[\"Почти никогда\",\"Иногда\",\"Часто\",\"Почти всегда\"]},{\"id\":2,\"x\":425,\"y\":120,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":1,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Да\",\"Нет\"]},{\"id\":3,\"x\":80,\"y\":477,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":1,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Да\",\"Нет\"]},{\"id\":4,\"x\":425,\"y\":477,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":1,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Да\",\"Нет\"]},{\"id\":5,\"x\":80,\"y\":900,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":2,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Да\",\"Нет\"]},{\"id\":6,\"x\":425,\"y\":900,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":2,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Да\",\"Нет\"]}],\"cardsUndo\":[{\"id\":1,\"x\":80,\"y\":137,\"w\":270,\"h\":244,\"ports\":4,\"sectionId\":1,\"editors\":4,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":138,\"options\":[\"Почти никогда\",\"Иногда\",\"Часто\",\"Почти всегда\"]},{\"id\":2,\"x\":425,\"y\":120,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":1,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Да\",\"Нет\"]},{\"id\":3,\"x\":80,\"y\":477,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":1,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Да\",\"Нет\"]},{\"id\":4,\"x\":425,\"y\":477,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":1,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Да\",\"Нет\"]},{\"id\":5,\"x\":80,\"y\":900,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":2,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Да\",\"Нет\"]},{\"id\":6,\"x\":425,\"y\":900,\"w\":270,\"h\":178,\"ports\":2,\"sectionId\":2,\"editors\":2,\"addButton\":true,\"questionEditorHeight\":54,\"portsHeight\":72,\"options\":[\"Да\",\"Нет\"]}],\"frameBefore\":{\"x\":44,\"y\":56,\"w\":687,\"h\":625},\"frameUndo\":{\"x\":44,\"y\":56,\"w\":687,\"h\":625}}"
+    },
+    {
+      "name": "Ошибок JS на странице нет",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Одиночная карточка: карточка стала ниже, рамка сжалась вместе с ней",
+      "ok": true,
+      "detail": "{\"card\":[244,178],\"frame\":[{\"x\":44,\"y\":56,\"w\":342,\"h\":334},{\"x\":44,\"y\":56,\"w\":342,\"h\":268}]}"
+    },
+    {
+      "name": "Одиночная карточка: верх карточки и рамки не съехал",
+      "ok": true,
+      "detail": "{\"cardY\":[120,120],\"frameY\":[56,56]}"
+    },
+    {
+      "name": "Одиночная карточка: раздел ниже остался на месте (его не двигали)",
+      "ok": true,
+      "detail": "{\"before\":{\"x\":44,\"y\":536,\"w\":342,\"h\":268},\"after\":{\"x\":44,\"y\":536,\"w\":342,\"h\":268}}"
+    },
+    {
+      "name": "Одиночная карточка: undo вернул высоту и рамку",
+      "ok": true,
+      "detail": "{\"card\":244,\"frame\":{\"x\":44,\"y\":56,\"w\":342,\"h\":334},\"before\":{\"x\":44,\"y\":56,\"w\":342,\"h\":334}}"
+    }
+  ],
+  "evidence": {
+    "stand": {
+      "questions": [
+        [
+          1,
+          1,
+          80,
+          120,
+          4
+        ],
+        [
+          2,
+          1,
+          425,
+          120,
+          2
+        ],
+        [
+          3,
+          1,
+          80,
+          444,
+          2
+        ],
+        [
+          4,
+          1,
+          425,
+          444,
+          2
+        ],
+        [
+          5,
+          2,
+          80,
+          900,
+          2
+        ],
+        [
+          6,
+          2,
+          425,
+          900,
+          2
+        ]
+      ],
+      "sections": [
+        [
+          1,
+          "Раздел A"
+        ],
+        [
+          2,
+          "Раздел B"
+        ]
+      ]
+    },
+    "likert-5": {
+      "id": 2,
+      "type": "likert",
+      "likertMin": 1,
+      "likertMax": 5,
+      "likertLowLabel": "Совсем не согласен",
+      "likertHighLabel": "Полностью согласен",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "panel": {
+        "present": true,
+        "active": [
+          "5"
+        ],
+        "pressed": [
+          "5"
+        ],
+        "chips": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rangeFields": [
+          "1",
+          "5"
+        ]
+      },
+      "previewButtons": []
+    },
+    "likert-7": {
+      "id": 2,
+      "type": "likert",
+      "likertMin": 1,
+      "likertMax": 7,
+      "likertLowLabel": "Совсем не согласен",
+      "likertHighLabel": "Полностью согласен",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "panel": {
+        "present": true,
+        "active": [
+          "7"
+        ],
+        "pressed": [
+          "7"
+        ],
+        "chips": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "rangeFields": [
+          "1",
+          "7"
+        ]
+      },
+      "previewButtons": []
+    },
+    "likert-7-preview": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "definition": {
+      "type": "likert",
+      "likertMin": 1,
+      "likertMax": 7,
+      "optionsIsArray": true,
+      "optionsAllStrings": true,
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "scoringEnabled": true,
+      "validationOk": true,
+      "validationErrors": [],
+      "calcOk": true,
+      "calcTotal": 6,
+      "calcQuestionCount": 1
+    },
+    "likert-back-5": {
+      "id": 2,
+      "type": "likert",
+      "likertMin": 1,
+      "likertMax": 5,
+      "likertLowLabel": "Совсем не согласен",
+      "likertHighLabel": "Полностью согласен",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "panel": {
+        "present": true,
+        "active": [
+          "5"
+        ],
+        "pressed": [
+          "5"
+        ],
+        "chips": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rangeFields": [
+          "1",
+          "5"
+        ]
+      },
+      "previewButtons": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    "likert-legacy": {
+      "id": 2,
+      "type": "likert",
+      "likertMin": 1,
+      "likertMax": 5,
+      "likertLowLabel": "Совсем не согласен",
+      "likertHighLabel": "Полностью согласен",
+      "options": [],
+      "panel": {
+        "present": true,
+        "active": [
+          "5"
+        ],
+        "pressed": [
+          "5"
+        ],
+        "chips": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rangeFields": [
+          "1",
+          "5"
+        ]
+      },
+      "previewButtons": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    "likert-legacy-filled": {
+      "id": 2,
+      "type": "likert",
+      "likertMin": 1,
+      "likertMax": 5,
+      "likertLowLabel": "Совсем не согласен",
+      "likertHighLabel": "Полностью согласен",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "panel": {
+        "present": true,
+        "active": [
+          "5"
+        ],
+        "pressed": [
+          "5"
+        ],
+        "chips": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rangeFields": [
+          "1",
+          "5"
+        ]
+      },
+      "previewButtons": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    "likert-dark-panel": {
+      "background": "rgb(27, 39, 31)",
+      "border": "rgb(49, 70, 58)",
+      "buttonBackground": "rgb(44, 63, 51)"
+    },
+    "stand-reset": true,
+    "layout-before": {
+      "zoom": 0.67,
+      "cards": {
+        "1": {
+          "id": 1,
+          "x": 80,
+          "y": 137,
+          "w": 270,
+          "h": 244,
+          "ports": 4,
+          "sectionId": 1,
+          "editors": 4,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 138,
+          "options": [
+            "Почти никогда",
+            "Иногда",
+            "Часто",
+            "Почти всегда"
+          ]
+        },
+        "2": {
+          "id": 2,
+          "x": 425,
+          "y": 120,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        "3": {
+          "id": 3,
+          "x": 80,
+          "y": 477,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        "4": {
+          "id": 4,
+          "x": 425,
+          "y": 477,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        "5": {
+          "id": 5,
+          "x": 80,
+          "y": 900,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        "6": {
+          "id": 6,
+          "x": 425,
+          "y": 900,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        }
+      },
+      "cardBoxes": [
+        {
+          "id": 1,
+          "x": 80,
+          "y": 137,
+          "w": 270,
+          "h": 244,
+          "ports": 4,
+          "sectionId": 1,
+          "editors": 4,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 138,
+          "options": [
+            "Почти никогда",
+            "Иногда",
+            "Часто",
+            "Почти всегда"
+          ]
+        },
+        {
+          "id": 2,
+          "x": 425,
+          "y": 120,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        {
+          "id": 3,
+          "x": 80,
+          "y": 477,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        {
+          "id": 4,
+          "x": 425,
+          "y": 477,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        {
+          "id": 5,
+          "x": 80,
+          "y": 900,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        {
+          "id": 6,
+          "x": 425,
+          "y": 900,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        }
+      ],
+      "frames": {
+        "1": {
+          "x": 44,
+          "y": 56,
+          "w": 687,
+          "h": 625
+        },
+        "2": {
+          "x": 44,
+          "y": 836,
+          "w": 687,
+          "h": 268
+        }
+      },
+      "paths": [
+        {
+          "ruleId": 1,
+          "start": {
+            "x": 350,
+            "y": 252.8
+          },
+          "anchor": {
+            "x": 350,
+            "y": 252.8
+          },
+          "distance": 0
+        },
+        {
+          "ruleId": 2,
+          "start": {
+            "x": 350,
+            "y": 565.9
+          },
+          "anchor": {
+            "x": 350,
+            "y": 565.9
+          },
+          "distance": 0
+        },
+        {
+          "ruleId": 3,
+          "start": {
+            "x": 695,
+            "y": 565.9
+          },
+          "anchor": {
+            "x": 695,
+            "y": 565.9
+          },
+          "distance": 0
+        },
+        {
+          "ruleId": 4,
+          "start": {
+            "x": 350,
+            "y": 988.9
+          },
+          "anchor": {
+            "x": 350,
+            "y": 988.9
+          },
+          "distance": 0
+        }
+      ]
+    },
+    "layout-after": {
+      "zoom": 0.67,
+      "cards": {
+        "1": {
+          "id": 1,
+          "x": 80,
+          "y": 120,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Почти никогда",
+            "Иногда"
+          ]
+        },
+        "2": {
+          "id": 2,
+          "x": 425,
+          "y": 120,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        "3": {
+          "id": 3,
+          "x": 80,
+          "y": 411,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        "4": {
+          "id": 4,
+          "x": 425,
+          "y": 411,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        "5": {
+          "id": 5,
+          "x": 80,
+          "y": 900,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        "6": {
+          "id": 6,
+          "x": 425,
+          "y": 900,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        }
+      },
+      "cardBoxes": [
+        {
+          "id": 1,
+          "x": 80,
+          "y": 120,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Почти никогда",
+            "Иногда"
+          ]
+        },
+        {
+          "id": 2,
+          "x": 425,
+          "y": 120,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        {
+          "id": 3,
+          "x": 80,
+          "y": 411,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        {
+          "id": 4,
+          "x": 425,
+          "y": 411,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        {
+          "id": 5,
+          "x": 80,
+          "y": 900,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        {
+          "id": 6,
+          "x": 425,
+          "y": 900,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        }
+      ],
+      "frames": {
+        "1": {
+          "x": 44,
+          "y": 56,
+          "w": 687,
+          "h": 559
+        },
+        "2": {
+          "x": 44,
+          "y": 836,
+          "w": 687,
+          "h": 268
+        }
+      },
+      "paths": [
+        {
+          "ruleId": 1,
+          "start": {
+            "x": 350,
+            "y": 235.8
+          },
+          "anchor": {
+            "x": 350,
+            "y": 235.8
+          },
+          "distance": 0
+        },
+        {
+          "ruleId": 2,
+          "start": {
+            "x": 350,
+            "y": 499.9
+          },
+          "anchor": {
+            "x": 350,
+            "y": 499.9
+          },
+          "distance": 0
+        },
+        {
+          "ruleId": 3,
+          "start": {
+            "x": 695,
+            "y": 499.9
+          },
+          "anchor": {
+            "x": 695,
+            "y": 499.9
+          },
+          "distance": 0
+        },
+        {
+          "ruleId": 4,
+          "start": {
+            "x": 350,
+            "y": 988.9
+          },
+          "anchor": {
+            "x": 350,
+            "y": 988.9
+          },
+          "distance": 0
+        }
+      ]
+    },
+    "layout-undo": {
+      "zoom": 0.67,
+      "cards": {
+        "1": {
+          "id": 1,
+          "x": 80,
+          "y": 137,
+          "w": 270,
+          "h": 244,
+          "ports": 4,
+          "sectionId": 1,
+          "editors": 4,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 138,
+          "options": [
+            "Почти никогда",
+            "Иногда",
+            "Часто",
+            "Почти всегда"
+          ]
+        },
+        "2": {
+          "id": 2,
+          "x": 425,
+          "y": 120,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        "3": {
+          "id": 3,
+          "x": 80,
+          "y": 477,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        "4": {
+          "id": 4,
+          "x": 425,
+          "y": 477,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        "5": {
+          "id": 5,
+          "x": 80,
+          "y": 900,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        "6": {
+          "id": 6,
+          "x": 425,
+          "y": 900,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        }
+      },
+      "cardBoxes": [
+        {
+          "id": 1,
+          "x": 80,
+          "y": 137,
+          "w": 270,
+          "h": 244,
+          "ports": 4,
+          "sectionId": 1,
+          "editors": 4,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 138,
+          "options": [
+            "Почти никогда",
+            "Иногда",
+            "Часто",
+            "Почти всегда"
+          ]
+        },
+        {
+          "id": 2,
+          "x": 425,
+          "y": 120,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        {
+          "id": 3,
+          "x": 80,
+          "y": 477,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        {
+          "id": 4,
+          "x": 425,
+          "y": 477,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        {
+          "id": 5,
+          "x": 80,
+          "y": 900,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        },
+        {
+          "id": 6,
+          "x": 425,
+          "y": 900,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        }
+      ],
+      "frames": {
+        "1": {
+          "x": 44,
+          "y": 56,
+          "w": 687,
+          "h": 625
+        },
+        "2": {
+          "x": 44,
+          "y": 836,
+          "w": 687,
+          "h": 268
+        }
+      },
+      "paths": [
+        {
+          "ruleId": 1,
+          "start": {
+            "x": 350,
+            "y": 252.8
+          },
+          "anchor": {
+            "x": 350,
+            "y": 252.8
+          },
+          "distance": 0
+        },
+        {
+          "ruleId": 2,
+          "start": {
+            "x": 350,
+            "y": 565.9
+          },
+          "anchor": {
+            "x": 350,
+            "y": 565.9
+          },
+          "distance": 0
+        },
+        {
+          "ruleId": 3,
+          "start": {
+            "x": 695,
+            "y": 565.9
+          },
+          "anchor": {
+            "x": 695,
+            "y": 565.9
+          },
+          "distance": 0
+        },
+        {
+          "ruleId": 4,
+          "start": {
+            "x": 350,
+            "y": 988.9
+          },
+          "anchor": {
+            "x": 350,
+            "y": 988.9
+          },
+          "distance": 0
+        }
+      ]
+    },
+    "solo-before": {
+      "zoom": 0.67,
+      "cards": {
+        "1": {
+          "id": 1,
+          "x": 80,
+          "y": 120,
+          "w": 270,
+          "h": 244,
+          "ports": 4,
+          "sectionId": 1,
+          "editors": 4,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 138,
+          "options": [
+            "Раз",
+            "Два",
+            "Три",
+            "Четыре"
+          ]
+        },
+        "2": {
+          "id": 2,
+          "x": 80,
+          "y": 600,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        }
+      },
+      "cardBoxes": [
+        {
+          "id": 1,
+          "x": 80,
+          "y": 120,
+          "w": 270,
+          "h": 244,
+          "ports": 4,
+          "sectionId": 1,
+          "editors": 4,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 138,
+          "options": [
+            "Раз",
+            "Два",
+            "Три",
+            "Четыре"
+          ]
+        },
+        {
+          "id": 2,
+          "x": 80,
+          "y": 600,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        }
+      ],
+      "frames": {
+        "1": {
+          "x": 44,
+          "y": 56,
+          "w": 342,
+          "h": 334
+        },
+        "2": {
+          "x": 44,
+          "y": 536,
+          "w": 342,
+          "h": 268
+        }
+      },
+      "paths": []
+    },
+    "solo-after": {
+      "zoom": 0.67,
+      "cards": {
+        "1": {
+          "id": 1,
+          "x": 80,
+          "y": 120,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Раз",
+            "Два"
+          ]
+        },
+        "2": {
+          "id": 2,
+          "x": 80,
+          "y": 600,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        }
+      },
+      "cardBoxes": [
+        {
+          "id": 1,
+          "x": 80,
+          "y": 120,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 1,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Раз",
+            "Два"
+          ]
+        },
+        {
+          "id": 2,
+          "x": 80,
+          "y": 600,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        }
+      ],
+      "frames": {
+        "1": {
+          "x": 44,
+          "y": 56,
+          "w": 342,
+          "h": 268
+        },
+        "2": {
+          "x": 44,
+          "y": 536,
+          "w": 342,
+          "h": 268
+        }
+      },
+      "paths": []
+    },
+    "solo-undo": {
+      "zoom": 0.67,
+      "cards": {
+        "1": {
+          "id": 1,
+          "x": 80,
+          "y": 120,
+          "w": 270,
+          "h": 244,
+          "ports": 4,
+          "sectionId": 1,
+          "editors": 4,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 138,
+          "options": [
+            "Раз",
+            "Два",
+            "Три",
+            "Четыре"
+          ]
+        },
+        "2": {
+          "id": 2,
+          "x": 80,
+          "y": 600,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        }
+      },
+      "cardBoxes": [
+        {
+          "id": 1,
+          "x": 80,
+          "y": 120,
+          "w": 270,
+          "h": 244,
+          "ports": 4,
+          "sectionId": 1,
+          "editors": 4,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 138,
+          "options": [
+            "Раз",
+            "Два",
+            "Три",
+            "Четыре"
+          ]
+        },
+        {
+          "id": 2,
+          "x": 80,
+          "y": 600,
+          "w": 270,
+          "h": 178,
+          "ports": 2,
+          "sectionId": 2,
+          "editors": 2,
+          "addButton": true,
+          "questionEditorHeight": 54,
+          "portsHeight": 72,
+          "options": [
+            "Да",
+            "Нет"
+          ]
+        }
+      ],
+      "frames": {
+        "1": {
+          "x": 44,
+          "y": 56,
+          "w": 342,
+          "h": 334
+        },
+        "2": {
+          "x": 44,
+          "y": 536,
+          "w": 342,
+          "h": 268
+        }
+      },
+      "paths": []
+    }
+  },
+  "pageErrors": []
+}

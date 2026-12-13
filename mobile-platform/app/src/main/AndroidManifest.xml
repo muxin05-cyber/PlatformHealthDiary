@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Нужно NetworkMonitor: чтение активной сети и сетевых возможностей -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Напоминания о опросах и восстановление расписания после перезагрузки -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!--
+        Точные будильники (Android 12+). Без этого разрешения система
+        ставит напоминание только приблизительно и может задержать его
+        на час и больше. `USE_EXACT_ALARM` намеренно не объявлен:
+        по политике Google Play он разрешён только будильникам и
+        календарям.
+    -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Разблокировка приложения по отпечатку пальца -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+    <!--
+        Облачный автобэкап выключен: в prefs и локальной БД лежат
+        медицинские данные (диагнозы, препараты, ответы на опросы).
+        Они не должны покидать устройство в Google Drive.
+
+        allowBackup контролирует облачную копию, но на Android 12+
+        перенос на новое устройство (device-to-device) описывается
+        отдельными правилами. Ссылки на них добавлены явно, а сами
+        файлы исключают все домены: перенос медицинских данных на
+        чужое устройство не должен происходить ни по одному каналу.
+    -->
+    <application
+        android:name=".HealthDiaryApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NeuroApp">
+        <!--
+            adjustResize оставлен намеренно: открытая клавиатура должна
+            поднимать поля ввода, а не закрывать их. «Дёргающийся» фон
+            лечится в AppBackground: геометрия листьев строится по
+            размеру окна и не пересобирается от сжатия области контента.
+            Там, где экран полагается на отступ IME (поле ответа
+            в опросе, ввод Советчика), он добавляется явно —
+            `Modifier.imePadding()`: на Android 15+ (targetSdk 36) окно
+            само не ужимается, и adjustResize там не помогает.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label=""
+            android:theme="@style/Theme.NeuroApp"
+            android:windowSoftInputMode="adjustResize"
+            >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Напоминание об опросе -->
+        <receiver
+            android:name=".core.notifications.SurveyReminderReceiver"
+            android:exported="false" />
+
+        <!--
+            Будильник фоновой проверки назначений (v260): срабатывает
+            каждые 15 минут и ставит одноразовую проверку
+            `GET api/surveys/mine`. Второй механизм рядом с периодической
+            задачей WorkManager — он работает и тогда, когда прошивка
+            замораживает задачи WorkManager.
+        -->
+        <receiver
+            android:name=".core.notifications.AssignmentCheckReceiver"
+            android:exported="false" />
+
+        <!--
+            Ежедневный утренний будильник (v261): одно срабатывание в
+            сутки, в 08:00 по местному времени. Третий механизм
+            проверки: он попадает в утреннее окно, когда телефон
+            гарантированно просыпается, и восстанавливает цепочку, даже
+            если WorkManager отложен системой, а 15-минутный будильник
+            потерялся в Doze. Следующий будильник ставится изнутри
+            получателя, поэтому один пропущенный день не обрывает
+            цепочку.
+        -->
+        <receiver
+            android:name=".core.notifications.MorningCheckReceiver"
+            android:exported="false" />
+
+        <!--
+            Действия из уведомления о назначении (v262): кнопка «Позже».
+            Приёмник не экспортируется — действие приходит только из
+            `PendingIntent` самого приложения. «Пройти» обрабатывается
+            обычным запуском Activity, без приёмника.
+        -->
+        <receiver
+            android:name=".core.notifications.NotificationActionReceiver"
+            android:exported="false" />
+
+        <!--
+            Восстановление расписания: после перезагрузки, обновления
+            приложения, смены времени/часового пояса, выдачи разрешения
+            на точные будильники (Android 12+) и при разблокировке
+            телефона (USER_PRESENT — самый дешёвый момент проверить
+            назначения: телефон проснулся, сеть есть).
+        -->
+        <receiver
+            android:name=".core.notifications.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+                <action android:name="android.intent.action.USER_PRESENT" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            Приложение — обычное телефонное, а не Wear OS-приложение:
+            тег `<uses-feature android:name="android.hardware.type.watch" />`
+            здесь намеренно ОТСУТСТВУЕТ. С ним Google Play считает
+            APK приложением для часов, и установка на телефон
+            блокируется («Ваше устройство не поддерживает»), а
+            уведомления при этом всё равно зеркалируются штатным мостом
+            системы. Часы получают уведомления телефона, отдельного APK
+            для них не нужно.
+        -->
+    </application>
+
+</manifest>

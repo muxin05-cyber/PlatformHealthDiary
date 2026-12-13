@@ -1,0 +1,484 @@
+{
+  "shots": [
+    {
+      "file": "demo-1440-home.png",
+      "shell": 1000,
+      "doc": 1000,
+      "w": 1440,
+      "iw": 1440
+    },
+    {
+      "file": "demo-1440-patients.png",
+      "shell": 1000,
+      "doc": 1000,
+      "w": 1440,
+      "iw": 1440
+    },
+    {
+      "file": "demo-1440-library.png",
+      "shell": 1000,
+      "doc": 1000,
+      "w": 1440,
+      "iw": 1440
+    },
+    {
+      "file": "demo-1440-settings.png",
+      "shell": 1199,
+      "doc": 1000,
+      "w": 1440,
+      "iw": 1440
+    },
+    {
+      "file": "demo-390-home.png",
+      "shell": 1344,
+      "doc": 1344,
+      "w": 390,
+      "iw": 390
+    },
+    {
+      "file": "demo-390-patients.png",
+      "shell": 1344,
+      "doc": 1344,
+      "w": 390,
+      "iw": 390
+    },
+    {
+      "file": "demo-390-library.png",
+      "shell": 1344,
+      "doc": 1344,
+      "w": 390,
+      "iw": 390
+    },
+    {
+      "file": "demo-390-settings.png",
+      "shell": 1360,
+      "doc": 1360,
+      "w": 390,
+      "iw": 390
+    },
+    {
+      "file": "demo-390-profile.png",
+      "shell": 1782,
+      "doc": 1782,
+      "w": 390,
+      "iw": 390
+    },
+    {
+      "file": "offline-1440-patients.png",
+      "shell": 1100,
+      "doc": 1100,
+      "w": 1440,
+      "iw": 1440
+    },
+    {
+      "file": "offline-1440-home.png",
+      "shell": 1100,
+      "doc": 1100,
+      "w": 1440,
+      "iw": 1440
+    },
+    {
+      "file": "server-1440-library.png",
+      "shell": 1100,
+      "doc": 1100,
+      "w": 1440,
+      "iw": 1440
+    },
+    {
+      "file": "en-1440-profile.png",
+      "shell": 1270,
+      "doc": 1000,
+      "w": 1440,
+      "iw": 1440
+    }
+  ],
+  "checks": [
+    {
+      "name": "demo-1440 home demo",
+      "state": {
+        "status": "Демонстрационный режим: данные пациентов появятся после входа через сервер.",
+        "attention": "Нет данных с сервера\nНезавершённые прохождения и паузы больше 7 дней появятся после входа под аккаунтом врача.",
+        "results": "Нет данных с сервера\nЗавершённые прохождения появятся после входа под аккаунтом врача.",
+        "counts": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "hints": [
+          "нет данных",
+          "нет данных",
+          "нет данных",
+          "нет данных"
+        ],
+        "greeting": "Здравствуйте!",
+        "name": "Профиль не заполнен",
+        "role": "Кабинет аналитика",
+        "title": "Главная — HealthDiary"
+      }
+    },
+    {
+      "name": "demo-1440 patients demo",
+      "state": {
+        "list": "Нужна серверная сессия\nПациенты и прохождения загружаются из базы HealthDiary после входа.\nВойти",
+        "rows": 0
+      }
+    },
+    {
+      "name": "demo-1440 library demo",
+      "state": {
+        "tabsHidden": true,
+        "searchHidden": true,
+        "hint": "Избранное и поиск опросов работают с серверной учётной записью.",
+        "list": "Нужна серверная сессия\nИзбранное и поиск доступны после входа в кабинет через сервер.\nВойти",
+        "headings": [
+          "Избранное и доступные опросы"
+        ]
+      }
+    },
+    {
+      "name": "demo-1440 settings demo",
+      "state": {
+        "role": "Аналитик",
+        "email": "analytics@healthdiary.ru",
+        "switches": [
+          [
+            40,
+            23
+          ],
+          [
+            40,
+            23
+          ],
+          [
+            40,
+            23
+          ]
+        ]
+      }
+    },
+    {
+      "name": "demo-390 home demo",
+      "state": {
+        "status": "Демонстрационный режим: данные пациентов появятся после входа через сервер.",
+        "attention": "Нет данных с сервера\nНезавершённые прохождения и паузы больше 7 дней появятся после входа под аккаунтом врача.",
+        "results": "Нет данных с сервера\nЗавершённые прохождения появятся после входа под аккаунтом врача.",
+        "counts": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "hints": [
+          "нет данных",
+          "нет данных",
+          "нет данных",
+          "нет данных"
+        ],
+        "greeting": "Здравствуйте!",
+        "name": "Профиль не заполнен",
+        "role": "Кабинет аналитика",
+        "title": "Главная — HealthDiary"
+      }
+    },
+    {
+      "name": "demo-390 patients demo",
+      "state": {
+        "list": "Нужна серверная сессия\nПациенты и прохождения загружаются из базы HealthDiary после входа.\nВойти",
+        "rows": 0
+      }
+    },
+    {
+      "name": "demo-390 library demo",
+      "state": {
+        "tabsHidden": true,
+        "searchHidden": true,
+        "hint": "Избранное и поиск опросов работают с серверной учётной записью.",
+        "list": "Нужна серверная сессия\nИзбранное и поиск доступны после входа в кабинет через сервер.\nВойти",
+        "headings": [
+          "Избранное и доступные опросы"
+        ]
+      }
+    },
+    {
+      "name": "demo-390 settings demo",
+      "state": {
+        "role": "Аналитик",
+        "email": "analytics@healthdiary.ru",
+        "switches": [
+          [
+            44,
+            44
+          ],
+          [
+            44,
+            44
+          ],
+          [
+            44,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "name": "390 profile taps",
+      "state": {
+        "photo": [
+          83,
+          44
+        ],
+        "overflow": false,
+        "scrollW": 390,
+        "innerW": 390
+      }
+    },
+    {
+      "name": "390 settings taps",
+      "state": {
+        "switches": [
+          [
+            44,
+            44
+          ],
+          [
+            44,
+            44
+          ],
+          [
+            44,
+            44
+          ]
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "390 library tabs",
+      "state": {
+        "tabsHidden": true,
+        "tabsDisplay": "none",
+        "searchDisplay": "none",
+        "overflow": false
+      }
+    },
+    {
+      "name": "offline patients error",
+      "state": {
+        "error": "⌕\nСервер недоступен\n\nПроверьте соединение и нажмите «Обновить»",
+        "counts": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "hints": [
+          "Данные недоступны",
+          "Данные недоступны",
+          "Данные недоступны",
+          "Данные недоступны"
+        ]
+      }
+    },
+    {
+      "name": "offline home error",
+      "state": {
+        "status": "Данные кабинета сейчас недоступны.",
+        "attention": "Данные недоступны\nПроверьте соединение и нажмите «Обновить»",
+        "results": "Данные недоступны\nПроверьте соединение и нажмите «Обновить»"
+      }
+    },
+    {
+      "name": "403 patients error",
+      "state": {
+        "error": "⌕\nНет доступа: у аккаунта нет роли врача\n\nВойдите под аккаунтом с ролью врача.",
+        "counts": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "hints": [
+          "Данные недоступны",
+          "Данные недоступны",
+          "Данные недоступны",
+          "Данные недоступны"
+        ]
+      }
+    },
+    {
+      "name": "403 home error",
+      "state": {
+        "status": "Данные кабинета сейчас недоступны.",
+        "attention": "Данные недоступны\nВойдите под аккаунтом с ролью врача.",
+        "results": "Данные недоступны\nВойдите под аккаунтом с ролью врача."
+      }
+    },
+    {
+      "name": "401 patients error",
+      "state": {
+        "counts": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "hints": [
+          "Данные недоступны",
+          "Данные недоступны",
+          "Данные недоступны",
+          "Данные недоступны"
+        ],
+        "list": "⌕\nСессия истекла, войдите заново\n\nСессия истекла — войдите заново",
+        "href": "http://127.0.0.1:8765/analytics.html",
+        "hrefAfter": "http://127.0.0.1:8765/login.html"
+      }
+    },
+    {
+      "name": "server patients summary",
+      "state": {
+        "counts": [
+          "2",
+          "3",
+          "2",
+          "1"
+        ],
+        "hints": [
+          "всего в базе",
+          "за всё время",
+          "67% от всех прохождений",
+          "хотя бы одно прохождение"
+        ],
+        "rows": 2,
+        "rowText": "ПО\nПациент Один\none@example.ru\n4 нояб., 11:08\nДневник состояния\nЗавершён\n→\nПД\nПациент Два\ntwo@example.ru\n—\nПрохождений нет\nНет прохождений\n→"
+      }
+    },
+    {
+      "name": "server library favorites",
+      "state": {
+        "tabsDisplay": "flex",
+        "searchDisplay": "none",
+        "hint": "Опросы, которые вы добавили в избранное. Они показываются первыми при назначении пациенту.",
+        "rows": 1,
+        "list": "Опрос из избранного\nАвтор · Публичный · 4 вопроса\n★ В избранном"
+      }
+    },
+    {
+      "name": "server library search",
+      "state": {
+        "searchDisplay": "flex",
+        "rows": 1,
+        "list": "Публичный опрос\nАвтор · Публичный · 2 вопроса\n☆ В избранное"
+      }
+    },
+    {
+      "name": "en profile",
+      "state": {
+        "lang": "en",
+        "headerName": "Profile not filled in",
+        "headerRole": "Analyst cabinet",
+        "kicker": "ANALYST PROFILE",
+        "namePreview": "Name not specified",
+        "rolePreview": "Add your specialty and position",
+        "saveNote": "Sign in to save the profile on the server",
+        "ariaNav": "Cabinet navigation",
+        "ariaSearch": "Search patients",
+        "ariaMenu": "Analyst profile menu",
+        "title": "Analyst profile — HealthDiary",
+        "photo": [
+          66,
+          17
+        ]
+      }
+    },
+    {
+      "name": "en text home",
+      "state": {
+        "cyr": [
+          "А"
+        ],
+        "attrs": [],
+        "sample": "HealthDiary\nSurvey platform\nHome\nPatients\nMy surveys\nSettings\nА\nProfile not filled in\nAnalyst cabinet\n→\nANALYST CABINET\nHome\nА\nProfile not filled in\nAnalyst cabinet\nANALYST CABINET\n\nHello!\n\nDemo mode: patient data appear"
+      }
+    },
+    {
+      "name": "en text patients",
+      "state": {
+        "cyr": [
+          "А"
+        ],
+        "attrs": [],
+        "sample": "HealthDiary\nSurvey platform\nHome\nPatients\nMy surveys\nSettings\nА\nProfile not filled in\nAnalyst cabinet\n→\nANALYST CABINET\nPatients and passages\n\nReview your patient list, their survey passages and current data.\n\nА\nProfile "
+      }
+    },
+    {
+      "name": "en text library",
+      "state": {
+        "cyr": [
+          "А"
+        ],
+        "attrs": [],
+        "sample": "HealthDiary\nSurvey platform\nHome\nPatients\nMy surveys\nSettings\nА\nProfile not filled in\nAnalyst cabinet\n→\nMY SURVEYS\nMy surveys\n\nFavourites and survey search — everything you can assign to a patient.\n\nА\nProfile not filled "
+      }
+    },
+    {
+      "name": "en text settings",
+      "state": {
+        "cyr": [
+          "А"
+        ],
+        "attrs": [],
+        "sample": "HealthDiary\nSurvey platform\nHome\nPatients\nMy surveys\nSettings\nА\nProfile not filled in\nAnalyst cabinet\n→\nSETTINGS\nCabinet settings\n\nNotifications, appearance and the analyst account.\n\nА\nProfile not filled in\nAnalyst cabin"
+      }
+    },
+    {
+      "name": "en text profile",
+      "state": {
+        "cyr": [
+          "А"
+        ],
+        "attrs": [],
+        "sample": "HealthDiary\nSurvey platform\nHome\nPatients\nMy surveys\nSettings\nА\nProfile not filled in\nAnalyst cabinet\n→\nANALYST PROFILE\nAnalyst profile\n\nName, specialty, clinic and contacts — what the cabinet shows.\n\nА\nProfile not fille"
+      }
+    },
+    {
+      "name": "profile save no session",
+      "state": {
+        "calls": [],
+        "href": "http://127.0.0.1:8765/analytics.html",
+        "status": "Сохранено локально — войдите, чтобы отправить на сервер",
+        "toast": "Сохранено локально — войдите, чтобы отправить на сервер",
+        "stored": "{\"firstName\":\"Тест\",\"lastName\":\"Профиль\",\"profession\":\"\",\"position\":\"\",\"workplace\":\"\",\"city\":\"\",\"email\":\"\",\"phone\":\"\",\"bio\":\"\",\"photo\":\"\"}",
+        "header": "Тест Профиль"
+      }
+    },
+    {
+      "name": "profile save mock 401",
+      "state": {
+        "status": "Сохранено локально, ждёт синхронизации",
+        "toast": "Сессия истекла — профиль сохранён локально",
+        "stored": "{\"firstName\":\"Мок\",\"lastName\":\"Сорок-один\",\"profession\":\"\",\"position\":\"\",\"workplace\":\"\",\"city\":\"\",\"email\":\"\",\"phone\":\"\",\"bio\":\"\",\"photo\":\"\"}",
+        "hrefNow": "http://127.0.0.1:8765/analytics.html",
+        "hrefAfter": "http://127.0.0.1:8765/login.html"
+      }
+    }
+  ],
+  "console": {
+    "demo-1440-home": [],
+    "demo-1440-patients": [],
+    "demo-1440-library": [],
+    "demo-1440-settings": [],
+    "demo-390-home": [],
+    "demo-390-patients": [],
+    "demo-390-library": [],
+    "demo-390-settings": [],
+    "offline-patients": [
+      "LOG Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "offline-home": [
+      "LOG Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "en-profile": [],
+    "profile-save-no-session": []
+  }
+}

@@ -1,0 +1,12 @@
+/* HealthDiary CSS entry point.
+ * Import order is deliberate: the original stylesheet accumulated later override layers.
+ * Keep these imports in order unless a full cascade/regression check is performed.
+ */
+@import url("01-core-dashboard-builder.css");
+@import url("02-auth-roles-create-analytics.css");
+@import url("03-platform-and-builder-foundation.css");
+@import url("04-profile-and-global-refinements.css");
+@import url("05-design-system-and-canvas.css");
+@import url("06-builder-connections.css");
+@import url("07-question-settings-and-scoring.css");
+@import url("08-medical-dialogs-and-final-overrides.css");

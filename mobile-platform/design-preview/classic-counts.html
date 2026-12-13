@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>HealthDiary — «Классический гербарий», количество листьев</title>
+<style>
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_semibold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Gelasio'; src: url('../app/src/main/res/font/gelasio_bold.ttf'); font-weight: 700; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #EBE8E1; font-family: 'Fira', 'Segoe UI', sans-serif; color: #2B2C29; padding: 20px 22px; }
+
+  h1 { font-family: 'Gelasio', Georgia, serif; font-size: 20px; margin: 0 0 4px; }
+  .sub { font-size: 12px; color: #6B6E66; margin: 0 0 14px; max-width: 1180px; line-height: 1.45; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 340px); gap: 18px; }
+  .cell { width: 340px; }
+  .cap { display: flex; align-items: baseline; gap: 8px; margin: 0 2px 6px; }
+  .cap b { font-size: 13px; font-weight: 600; }
+  .cap i { font-style: normal; font-size: 10.5px; color: #7A7D74; }
+
+  .panel { position: relative; width: 340px; height: 588px; border-radius: 18px; overflow: hidden;
+           box-shadow: 0 8px 22px rgba(50,55,45,.13); background: #FCFAF5; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  .ghost { position: absolute; left: 17px; right: 17px; border-radius: 14px;
+           background: rgba(255, 253, 248, .96); border: 1px solid rgba(231, 225, 212, .95); }
+  .ghost.pale { background: rgba(233, 241, 235, .94); border-color: rgba(207, 220, 210, .9); }
+</style>
+</head>
+<body>
+
+<h1>«Классический гербарий» — только количество листьев</h1>
+<p class="sub">
+  Бумага, тушь, толщина линии и заливка одинаковые во всех ячейках — меняется только число листьев.
+  Листья добавляются по одному в том порядке, в котором набирается композиция: сначала крупные по углам.
+</p>
+
+<div class="grid" id="grid"></div>
+
+<script src="variants-data.js"></script>
+<script>
+/* 16 «мест» под листья по периметру — от крупных угловых к мелким деталям */
+const CLASSIC_SLOTS = [
+  L(0.00, 0.99, 0.46, 0.20, -34, 1.00),  // 1  нижний левый, крупный
+  L(0.93, 0.03, 0.44, 0.19, 148, 0.95),   // 2  верхний правый, крупный
+  L(0.89, 0.94, 0.32, 0.14, -146, 0.90),  // 3  нижний правый
+  L(0.02, 0.22, 0.24, 0.10, -26, 0.80),   // 4  верхний левый
+  L(0.03, 0.66, 0.34, 0.14, -62, 0.90),   // 5  левый средний
+  L(0.46, 1.00, 0.24, 0.10, -6, 0.78),    // 6  нижний центр
+  L(0.93, 0.42, 0.30, 0.13, 104, 0.82),   // 7  правый средний
+  L(0.31, 0.01, 0.20, 0.09, 16, 0.68),    // 8  верхний центр
+  L(0.80, 0.70, 0.17, 0.08, 50, 0.55),    // 9  правый внутренний
+  L(0.05, 0.86, 0.20, 0.09, -50, 0.70),   // 10 нижний левый, мелкий
+  L(0.94, 0.20, 0.21, 0.09, 128, 0.70),   // 11 верхний правый, мелкий
+  L(0.14, 1.01, 0.17, 0.08, 30, 0.55),    // 12 нижний, у левого края
+  L(0.96, 0.80, 0.15, 0.07, 86, 0.50),    // 13 правый нижний, мелкий
+  L(0.58, 0.12, 0.15, 0.07, -14, 0.45),   // 14 верхний, ближе к центру
+  L(0.62, 1.02, 0.16, 0.07, -22, 0.50),   // 15 нижний, ближе к центру
+  L(0.10, 0.40, 0.14, 0.06, -84, 0.45)    // 16 левый, совсем мелкий
+];
+
+const CLASSIC_COUNTS = [3, 4, 6, 8, 10, 12, 14, 16];
+
+/* «Классический»: бумага #FCFAF5 → #F2E8D4, тушь #578759, 1.6 px, заливка 10 % */
+function classicWith(count) {
+  return {
+    id: 'c' + count,
+    name: count + ' листьев',
+    note: count <= 4 ? 'минимум' : count >= 14 ? 'густо' : '',
+    stops: ['#FCFAF5', '#F8F2E6', '#F2E8D4'],
+    orbs: [
+      { x: .12, y: .03, r: .62, c: '255,253,246', a: .28 },
+      { x: .94, y: .08, r: .60, c: '205,198,164', a: .08 },
+      { x: .97, y: 1.02, r: .95, c: '166,178,132', a: .11 }
+    ],
+    leafColor: '#578759',
+    veins: 'line',
+    shape: 'broad',
+    blur: 0,
+    strokeWidth: 1.6,
+    strokeAlpha: 0.62,
+    fillAlpha: 0.10,
+    stems: [],
+    leaves: CLASSIC_SLOTS.slice(0, count)
+  };
+}
+
+const grid = document.getElementById('grid');
+
+CLASSIC_COUNTS.forEach(n => {
+  const v = classicWith(n);
+  const cell = document.createElement('div');
+  cell.className = 'cell';
+  cell.innerHTML = `
+    <div class="cap"><b>${v.name}</b><i>${v.note}</i></div>
+    <div class="panel">
+      <canvas></canvas>
+      <div class="ghost pale" style="top:96px;height:70px"></div>
+      <div class="ghost" style="top:192px;height:62px"></div>
+      <div class="ghost" style="top:282px;height:62px"></div>
+    </div>`;
+  grid.appendChild(cell);
+  drawBackground(cell.querySelector('canvas'), v);
+});
+</script>
+</body>
+</html>

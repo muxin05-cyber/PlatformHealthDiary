@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>HealthDiary — карточка опроса, выбранный вариант</title>
+<style>
+  @font-face { font-family: 'Gelasio'; src: url('../app/src/main/res/font/gelasio_bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Fira'; src: url('../app/src/main/res/font/fira_sans_medium.ttf'); font-weight: 500; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #EBE8E1; font-family: 'Fira', 'Segoe UI', sans-serif; color: #292B28; padding: 20px 22px 26px; }
+
+  h1 { font-family: 'Gelasio', Georgia, serif; font-size: 21px; margin: 0 0 4px; }
+  .sub { font-size: 12px; color: #6B6E66; margin: 0 0 16px; max-width: 900px; line-height: 1.45; }
+
+  .wrap { display: flex; gap: 24px; align-items: flex-start; }
+  .slice { position: relative; width: 430px; border-radius: 24px; overflow: hidden; padding: 16px 22px 20px;
+           box-shadow: 0 12px 30px rgba(50,55,45,.15); }
+  .slice canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .slice > * { position: relative; }
+
+  .sec { font-family: 'Gelasio', Georgia, serif; font-size: 18px; font-weight: 700; margin: 2px 0 10px; }
+  .sec.today { color: #466957; }
+  .sec.over { color: #9C5D4E; }
+  .sec.done { color: #6F947F; }
+
+  .card { display: flex; align-items: center; gap: 12px; min-height: 76px; border-radius: 20px; padding: 13px 13px 13px 15px; margin-bottom: 13px; box-shadow: 0 2px 6px rgba(90,80,60,.10); }
+  .circle { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; background: #FFFDF8; display: grid; place-items: center; }
+  .arrow { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; background: #FFFDF8; display: grid; place-items: center; }
+  .title { font-size: 18px; line-height: 24px; font-weight: 500; color: #292B28; }
+  .meta { font-size: 12px; color: #646660; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta b { color: #466957; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<h1>Карточка опроса — выбранный вариант («стрелка в круге»)</h1>
+<p class="sub">
+  Внедрено в приложение (v252). Пастельная подложка по состоянию, иконка в белом кружке слева,
+  действие — стрелка в кружке справа; текстового статуса и кнопки «Начать/Пройти» больше нет.
+</p>
+
+<div class="wrap" id="wrap"></div>
+
+<script src="variants-data.js"></script>
+<script>
+const BG = {
+  stops: ['#FCFAF5', '#F8F2E6', '#F2E8D4'],
+  orbs: [
+    { x: .12, y: .03, r: .62, c: '255,253,246', a: .28 },
+    { x: .94, y: .08, r: .60, c: '205,198,164', a: .08 },
+    { x: .97, y: 1.02, r: .95, c: '166,178,132', a: .11 }
+  ],
+  leafColor: '#578759', veins: 'line', shape: 'broad', blur: 0,
+  strokeWidth: 1.6, strokeAlpha: 0.62, fillAlpha: 0.10, stems: [],
+  leaves: [
+    L(0.02, 0.98, 0.42, 0.18, -34, 1.00),
+    L(0.94, 0.10, 0.40, 0.17, 148, 0.95),
+    L(0.92, 0.95, 0.30, 0.13, -146, 0.90)
+  ]
+};
+
+const I = {
+  doc: c => `<svg width="20" height="20" viewBox="0 0 22 22"><rect x="4" y="3" width="14" height="16" rx="3" fill="none" stroke="${c}" stroke-width="1.6"/><path d="M7.4 8h7.2M7.4 11.4h7.2M7.4 14.8h4.4" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  clock: c => `<svg width="20" height="20" viewBox="0 0 22 22"><circle cx="11" cy="11" r="7.4" fill="none" stroke="${c}" stroke-width="1.6"/><path d="M11 6.4V11l3.2 2.2" stroke="${c}" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>`,
+  check: c => `<svg width="20" height="20" viewBox="0 0 22 22"><circle cx="11" cy="11" r="7.6" fill="none" stroke="${c}" stroke-width="1.6"/><path d="m7.4 11.2 2.4 2.4 4.8-4.8" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  play: c => `<svg width="20" height="20" viewBox="0 0 22 22"><path d="M8.4 5.6 16 11l-7.6 5.4z" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  chev: c => `<svg width="18" height="18" viewBox="0 0 20 20"><path d="m7.5 4.5 5.5 5.5-5.5 5.5" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+
+const card = (s, tint, accent, icon) => `
+  <div class="card" style="background:${tint}">
+    <div class="circle">${icon(accent)}</div>
+    <div style="min-width:0;flex:1">
+      <div class="title">${s.title}</div>
+      <div class="meta"><b>${s.cat}</b> · ${s.date}</div>
+    </div>
+    <div class="arrow">${I.chev(accent)}</div>
+  </div>`;
+
+const TODAY = { title: 'голова', cat: 'Неврология', date: '20.11.2026 · 09:00' };
+const OVER = { title: 'голова', cat: 'Неврология', date: '19.11.2026 · 09:00' };
+const DONE = { title: 'голова', cat: 'Неврология', date: '18.11.2026 · 09:00' };
+
+const slices = [
+  {
+    name: 'Сегодня',
+    html: `<div class="sec today">Сегодня</div>` +
+          card(TODAY, '#F4F0E7', '#466957', I.doc) +
+          `<div class="sec today">В процессе</div>` +
+          card(TODAY, '#F4F0E7', '#466957', I.play)
+  },
+  {
+    name: 'Просрочено / пройдено',
+    html: `<div class="sec over">Просроченные</div>` +
+          card(OVER, '#F8F0EA', '#9C5D4E', I.clock) +
+          `<div class="sec done">Пройденные</div>` +
+          card(DONE, '#EEF3EF', '#6F947F', I.check)
+  }
+];
+
+const wrap = document.getElementById('wrap');
+
+slices.forEach(s => {
+  const slice = document.createElement('div');
+  slice.className = 'slice';
+  slice.innerHTML = `<canvas></canvas><div>${s.html}</div>`;
+  wrap.appendChild(slice);
+  const canvas = slice.querySelector('canvas');
+  requestAnimationFrame(() => drawBackground(canvas, BG));
+});
+</script>
+</body>
+</html>

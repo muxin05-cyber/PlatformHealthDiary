@@ -1,0 +1,370 @@
+{
+  "steps": [
+    {
+      "name": "initial",
+      "value": {
+        "value": "0",
+        "focused": false,
+        "model": [
+          0,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "arrowUpFrom3",
+      "value": {
+        "value": "4",
+        "focused": true,
+        "model": [
+          4,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "arrowDownFrom4",
+      "value": {
+        "value": "2",
+        "focused": true,
+        "model": [
+          2,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "arrowDownToZero",
+      "value": {
+        "value": "0",
+        "focused": true,
+        "model": [
+          0,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "arrowDownStaysZero",
+      "value": {
+        "value": "0",
+        "focused": true,
+        "model": [
+          0,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "arrowUpStaysMax",
+      "value": {
+        "value": "1000",
+        "focused": true,
+        "model": [
+          1000,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "typedMinus5",
+      "value": {
+        "value": "5",
+        "focused": true,
+        "model": [
+          5,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "typedDecimal",
+      "value": {
+        "value": "2",
+        "focused": true,
+        "model": [
+          2,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "typedLetters",
+      "value": {
+        "value": "2",
+        "focused": true,
+        "model": [
+          2,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "pasteSanitize",
+      "value": {
+        "-5": {
+          "prevented": true,
+          "value": "5",
+          "model": 5
+        },
+        "2.5": {
+          "prevented": true,
+          "value": "2",
+          "model": 2
+        },
+        "+5": {
+          "prevented": true,
+          "value": "5",
+          "model": 5
+        },
+        "1e3": {
+          "prevented": true,
+          "value": "13",
+          "model": 13
+        },
+        "abc": {
+          "prevented": true,
+          "value": "9",
+          "model": 13
+        }
+      }
+    },
+    {
+      "name": "clampHigh",
+      "value": {
+        "value": "1500",
+        "focused": true,
+        "model": [
+          1000,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "normal",
+      "value": {
+        "value": "7",
+        "focused": true,
+        "model": [
+          7,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "hintTotal",
+      "value": "Сумма баллов: 10"
+    },
+    {
+      "name": "emptyWhileTyping",
+      "value": {
+        "value": "",
+        "focused": true,
+        "model": [
+          0,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "emptyAfterBlur",
+      "value": {
+        "value": "0",
+        "focused": false,
+        "model": [
+          0,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "afterRerender",
+      "value": {
+        "value": "12",
+        "focused": false,
+        "model": [
+          12,
+          1,
+          2
+        ],
+        "sameNode": true,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        }
+      }
+    },
+    {
+      "name": "definition",
+      "value": {
+        "weights": [
+          12,
+          1,
+          2
+        ],
+        "allIntegers": true
+      }
+    },
+    {
+      "name": "yesnoField",
+      "value": {
+        "count": 2,
+        "attrs": {
+          "min": "0",
+          "max": "1000",
+          "step": "1",
+          "inputmode": "numeric"
+        },
+        "before": [
+          3,
+          0
+        ],
+        "after": [
+          2,
+          0
+        ],
+        "value": "2"
+      }
+    },
+    {
+      "name": "savedDefinitionWeights",
+      "value": [
+        12,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "savedDefinitionIntegers",
+      "value": true
+    },
+    {
+      "name": "afterReload",
+      "value": {
+        "value": "12",
+        "model": [
+          12,
+          1,
+          2
+        ],
+        "adaptive": true,
+        "weightInputs": 3,
+        "thresholdVisible": true
+      }
+    },
+    {
+      "name": "pageErrorsReloaded",
+      "value": []
+    },
+    {
+      "name": "pageErrors",
+      "value": []
+    }
+  ]
+}

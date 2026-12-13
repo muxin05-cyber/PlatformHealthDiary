@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Монохромный слой адаптивной иконки (тематические иконки Android 13+).
+
+    Система берёт альфу этого слоя и закрашивает своим цветом, поэтому
+    здесь те же контуры эмблемы, но белым и толще: тонкий контур
+    в монохромном режиме выглядит бледной сеточкой.
+
+    Геометрия и группа — как в ic_launcher_foreground.xml.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:pivotX="31"
+        android:pivotY="30"
+        android:scaleX="1.2"
+        android:scaleY="1.2"
+        android:translateX="23"
+        android:translateY="24">
+
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M16 42C16 25 27 13 48 11C47 31 37 44 20 48"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="5.5" />
+
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M17 49C27 38 34 28 44 17"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="5.5" />
+
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M28 38C22 38 17 35 14 30"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="5.5" />
+    </group>
+</vector>
