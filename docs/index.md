@@ -43,6 +43,18 @@
 - `registries/documents.md` — реестр документов со статусами (CURRENT/REFERENCE/HISTORICAL/SUPERSEDED/ARCHIVED).
 - `registries/issues.md` — подтверждённые открытые дефекты и техдолг.
 
+## DSH Skills (`.dsh/skills/`)
+
+Повторяемые пошаговые процедуры; загружаются при вызове, выбирать по `description`.
+
+- `hd-project-orientation` — ориентирование по проекту.
+- `hd-specify-change` — спецификация B/C.
+- `hd-implement-change` — реализация в scope.
+- `hd-constructor-edit` — безопасная правка конструктора.
+- `hd-run-verification` — запуск проверок.
+- `hd-verify-change` — независимая проверка diff.
+- `hd-documentation-maintenance` — сопровождение доков/реестров.
+
 ## Существующие документы (без перемещений)
 
 - `HealthDiary_Constructor/CONTEXT.md` — подробный источник правды по конструктору (читается по заголовкам).
